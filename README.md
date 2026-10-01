@@ -66,7 +66,7 @@ Torneo Multiversal.
 
 ### Equipo asignado
 
-**TEAM_ID:** `[Completar con el ID del personaje asignado]`
+**TEAM_ID:** `Jean Grey`
 
 El personaje asignado identifica al Team que utilizará el grupo durante todo el
 Trabajo Práctico.
@@ -119,7 +119,7 @@ de los diez integrantes.
 | ---: | --- | --- | --- | --- |
 | 1 | `[Completar]` | R2 — Historia y Rivales | Equipo | Individual |
 | 2 | `[Completar]` | R3 — Configurar Equipo | Equipo | Individual |
-| 3 | `[Completar]` | R5 — Fase de Grupos | Camino | Individual |
+| 3 | `Juan Manuel Ganem` | R5 — Fase de Grupos | Camino | Individual |
 | 4 | `[Completar]` | R6 — Fase Eliminatoria | Camino | Individual |
 | 5 | `[Completar]` | R7 — Camino del Equipo | Camino | Individual |
 | 6 | `[Completar]` | R8 — Preparar Batalla Final | Batalla Final | Individual |
