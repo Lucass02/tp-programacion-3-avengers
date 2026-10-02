@@ -118,7 +118,7 @@ de los diez integrantes.
 | # | Integrante | Funcionalidad | Sección | Responsabilidad |
 | ---: | --- | --- | --- | --- |
 | 1 | `[Completar]` | R2 — Historia y Rivales | Equipo | Individual |
-| 2 | `[Completar]` | R3 — Configurar Equipo | Equipo | Individual |
+| 2 | `Lucas Paolo]` | R3 — Configurar Equipo | Equipo | Individual |
 | 3 | `Juan Manuel Ganem` | R5 — Fase de Grupos | Camino | Individual |
 | 4 | `Lara Orona` | R6 — Fase Eliminatoria | Camino | Individual |
 | 5 | `[Completar]` | R7 — Camino del Equipo | Camino | Individual |
