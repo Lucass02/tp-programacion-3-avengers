@@ -126,7 +126,7 @@ de los diez integrantes.
 | 7 | `[Completar; idealmente, Tech Lead]` | R9 — Batalla Final | Batalla Final | Grupal |
 | 8 | `David Gomez Medrano` | R10 — Eventos en Vivo | Batalla Final | Individual |
 | 9 | `Juan Rivarola` | R11 — Estado del Equipo | Batalla Final | Individual |
-| 10 | `[Completar]` | R12 — Estadísticas y Premios | Resultados | Individual |
+| 10 | `Juan Diaz` | R12 — Estadísticas y Premios | Resultados | Individual |
 | 11 | `[Completar]` | R13 — Historial | Resultados | Individual |
 
 > **R9 — Batalla Final es obligatoria para la aprobación del TP y responsabilidad
