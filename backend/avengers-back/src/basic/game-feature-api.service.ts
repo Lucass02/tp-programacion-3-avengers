@@ -18,6 +18,7 @@ import {
 } from './model/game-api/journey.model';
 import { TeamProfileApi } from './model/game-api/team-profile.model';
 import { TeamConfigurationReadApi } from './model/game-api/team-configuration.model';
+import { FinalStageApi, FinalStageEventsApi } from './model/game-api/final-stage.model';
 
 @Injectable()
 export class GameFeatureApiService {
@@ -147,6 +148,14 @@ export class GameFeatureApiService {
   }
   currentStages(teamId: string) {
     return this.api.get<JourneyStagesApi>(`/teams/${teamId}/journeys/current/stages`);
+  }
+
+  finalStage(teamId: string, lang: string) {
+    return this.api.get<FinalStageApi>(`/teams/${teamId}/journeys/current/final-stage`, { lang });
+  }
+
+  finalStageEvents(teamId: string, lang: string) {
+    return this.api.get<FinalStageEventsApi>(`/teams/${teamId}/journeys/current/final-stage/events`, { lang });
   }
 
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
