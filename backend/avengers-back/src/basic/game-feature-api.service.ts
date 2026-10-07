@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { GameApiService } from './game-api.service';
+import { JourneyStagesApi } from './model/game-api/journey-stages.model';
 import {
   FinalAssignedTeamCatalogApi,
   FinalCurrentJourneyApi,
@@ -143,6 +144,9 @@ export class GameFeatureApiService {
 
   currentTeams(teamId: string) {
     return this.api.get<FinalJourneyTeamsApi>(`/teams/${teamId}/journeys/current/teams`);
+  }
+  currentStages(teamId: string) {
+    return this.api.get<JourneyStagesApi>(`/teams/${teamId}/journeys/current/stages`);
   }
 
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
