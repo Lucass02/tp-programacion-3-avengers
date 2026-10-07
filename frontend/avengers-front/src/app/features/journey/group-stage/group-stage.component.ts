@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { I18nService } from '../../../core/services/i18n.service';
+import { GroupStageViewModel } from './model/group-stage-view-model.interface';
 import { GroupStageService } from './service/group-stage.service';
 
 @Component({
@@ -8,9 +10,16 @@ import { GroupStageService } from './service/group-stage.service';
   standalone: false,
 })
 export class GroupStageComponent implements OnInit {
-  constructor(private readonly groupstageService: GroupStageService) {}
+  constructor(
+    private readonly groupStageService: GroupStageService,
+    readonly i18nService: I18nService,
+  ) {}
+
+  get pageState(): GroupStageViewModel {
+    return this.groupStageService.getViewModel();
+  }
 
   ngOnInit(): void {
-    this.groupstageService.initialize();
+    this.groupStageService.initialize();
   }
 }
