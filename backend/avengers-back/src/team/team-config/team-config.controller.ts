@@ -1,11 +1,20 @@
-import { Controller } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { Controller, Get } from '@nestjs/common';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { AbstractController } from '../../basic/abstract.controller';
+import { ResponseObject } from '../../basic/response-object.interface';
+import { TeamConfigModel } from './model/team-config.model';
 import { TeamConfigService } from './team-config.service';
 
 @ApiTags('team-config')
 @Controller('my-team/configuration')
-export class TeamConfigController {
-  constructor(private readonly teamconfigService: TeamConfigService) {}
+export class TeamConfigController extends AbstractController {
+  constructor(private readonly teamConfigService: TeamConfigService) {
+    super();
+  }
 
-  // TODO: Add the feature endpoints during the student implementation.
+  @Get()
+  @ApiOperation({ summary: 'Read the current configuration of the assigned Team.' })
+  async getConfiguration(): Promise<ResponseObject<TeamConfigModel>> {
+    return this.createOkResponse(await this.teamConfigService.getConfiguration());
+  }
 }
