@@ -1,0 +1,21 @@
+export interface LiveEventLineApi {
+  type: string;
+  speakerId: string | null;
+  text: string;
+  lineSequence: number;
+}
+export interface LiveEventApi {
+  sequence: number;
+  turn: number;
+  phase: string;
+  eventCode: string;
+  messageCode: string;
+  lines: LiveEventLineApi[];
+}
+export interface LiveEventsApi {
+  status: string;
+  phaseLabel: string;
+  normalTurn: number;
+  turnState: string;
+  events: LiveEventApi[];
+}
