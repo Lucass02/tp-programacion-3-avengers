@@ -168,4 +168,9 @@ export class GameFeatureApiService {
       targetScope: ability.targetScope,
     };
   }
+
+  async getKnockoutStage(teamId: string) {
+    return await this.api.get(`/teams/${teamId}/journeys/current/stages`);
+  }
+  
 }
