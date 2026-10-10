@@ -1,3 +1,4 @@
 <main class="student-feature-shell">
-  <app-feature-pending></app-feature-pending>
+  <h1>Preliminary Round Data</h1>
+  <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
 </main>
