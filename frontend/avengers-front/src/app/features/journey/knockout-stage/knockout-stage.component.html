@@ -1,4 +1,21 @@
 <main class="student-feature-shell">
-  <h1>Preliminary Round Data</h1>
+  <h1>{{ i18nService.t('r6.title') }}</h1>
+
+  <app-loading-state
+    *ngIf="pageState.status === 'loading'"
+    [message]="i18nService.t('loading')"
+  ></app-loading-state>
+
+  <app-error-state
+    *ngIf="pageState.status === 'error'"
+    [message]="pageState.error ?? i18nService.t('error')"
+    [messageCode]="pageState.errorCode ?? null"
+  ></app-error-state>
+
+  <app-empty-state
+    *ngIf="pageState.status === 'empty'"
+    [message]="i18nService.t('empty')"
+  ></app-empty-state>
+
   <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
 </main>
