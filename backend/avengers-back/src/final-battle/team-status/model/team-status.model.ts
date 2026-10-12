@@ -3,5 +3,5 @@ import { FinalStageTeamsApi } from '../../../basic/model/game-api/final-stage-te
 
 export interface TeamStatusModel {
   stage: FinalStageApi;
-  teams: FinalStageTeamsApi;
+  teams: FinalStageTeamsApi | null;
 }

@@ -10,13 +10,12 @@ export class TeamStatusService {
     private readonly game: GameFeatureApiService,
   ) {}
 
-  async getTeamStatus(): Promise<TeamStatusModel> {
+      async getTeamStatus(): Promise<TeamStatusModel> {
     const teamId = this.context.getCurrentTeamId();
     const language = this.context.language;
-    const [stage, teams] = await Promise.all([
-      this.game.finalStage(teamId, language),
-      this.game.finalStageTeams(teamId),
-    ]);
+    const stage = await this.game.finalStage(teamId, language);
+    const teams =
+      stage.status === 'READY' ? null : await this.game.finalStageTeams(teamId);
     return { stage, teams };
   }
 }
