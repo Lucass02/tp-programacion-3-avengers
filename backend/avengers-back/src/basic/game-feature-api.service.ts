@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { GameApiService } from './game-api.service';
+import { JourneyStagesApi } from './model/game-api/journey-stages.model';
 import {
   FinalAssignedTeamCatalogApi,
   FinalCurrentJourneyApi,
@@ -17,6 +18,8 @@ import {
 } from './model/game-api/journey.model';
 import { TeamProfileApi } from './model/game-api/team-profile.model';
 import { TeamConfigurationReadApi } from './model/game-api/team-configuration.model';
+import { FinalStageApi, FinalStageEventsApi } from './model/game-api/final-stage.model';
+import { FinalStageTeamsApi } from './model/game-api/final-stage-teams.model';
 
 @Injectable()
 export class GameFeatureApiService {
@@ -144,7 +147,24 @@ export class GameFeatureApiService {
   currentTeams(teamId: string) {
     return this.api.get<FinalJourneyTeamsApi>(`/teams/${teamId}/journeys/current/teams`);
   }
+  currentStages(teamId: string) {
+    return this.api.get<JourneyStagesApi>(`/teams/${teamId}/journeys/current/stages`);
+  }
 
+  finalStage(teamId: string, lang: string) {
+    return this.api.get<FinalStageApi>(`/teams/${teamId}/journeys/current/final-stage`, { lang });
+  }
+
+  finalStageEvents(teamId: string, lang: string) {
+    return this.api.get<FinalStageEventsApi>(`/teams/${teamId}/journeys/current/final-stage/events`, { lang });
+  }
+
+  finalStageTeams(teamId: string) {
+    return this.api.get<FinalStageTeamsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/teams`,
+    );
+  }
+  
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
     return {
       id: ability.id,
@@ -155,4 +175,9 @@ export class GameFeatureApiService {
       targetScope: ability.targetScope,
     };
   }
+
+  async getKnockoutStage(teamId: string) {
+    return await this.api.get(`/teams/${teamId}/journeys/current/stages`);
+  }
+  
 }
