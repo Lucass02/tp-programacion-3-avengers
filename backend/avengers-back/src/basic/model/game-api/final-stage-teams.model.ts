@@ -26,3 +26,10 @@ export interface FinalStageTeamsApi {
   player: FinalStageSideApi;
   opponent: FinalStageSideApi;
 }
+
+export interface FinalStageTeamsApi {
+  variant: string;
+  attemptId: string;
+  player: FinalStageSideApi;
+  opponent: FinalStageSideApi;
+}
