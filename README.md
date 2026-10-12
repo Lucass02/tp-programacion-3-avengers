@@ -101,7 +101,7 @@ Entre sus responsabilidades se incluyen:
 - Centralizar consultas técnicas y comunicación con la cátedra.
 - Ayudar a destrabar problemas técnicos dentro del equipo.
 
-**Nombre del Tech Lead:** `[Completar con Nombre]`
+**Nombre del Tech Lead:** `David Gomez`
 
 ### Integrantes por funcionalidad
 
@@ -118,15 +118,15 @@ de los diez integrantes.
 | # | Integrante | Funcionalidad | Sección | Responsabilidad |
 | ---: | --- | --- | --- | --- |
 | 1 | `[Completar]` | R2 — Historia y Rivales | Equipo | Individual |
-| 2 | `[Completar]` | R3 — Configurar Equipo | Equipo | Individual |
+| 2 | `Lucas Paolo]` | R3 — Configurar Equipo | Equipo | Individual |
 | 3 | `Juan Manuel Ganem` | R5 — Fase de Grupos | Camino | Individual |
 | 4 | `Lara Orona` | R6 — Fase Eliminatoria | Camino | Individual |
 | 5 | `[Completar]` | R7 — Camino del Equipo | Camino | Individual |
 | 6 | `[Completar]` | R8 — Preparar Batalla Final | Batalla Final | Individual |
-| 7 | `[Completar; idealmente, Tech Lead]` | R9 — Batalla Final | Batalla Final | Grupal |
+| 7 | `David Gomez Medrano` | R9 — Batalla Final | Batalla Final | Grupal |
 | 8 | `David Gomez Medrano` | R10 — Eventos en Vivo | Batalla Final | Individual |
-| 9 | `[Completar]` | R11 — Estado del Equipo | Batalla Final | Individual |
-| 10 | `[Completar]` | R12 — Estadísticas y Premios | Resultados | Individual |
+| 9 | `Juan Rivarola` | R11 — Estado del Equipo | Batalla Final | Individual |
+| 10 | `Juan Diaz` | R12 — Estadísticas y Premios | Resultados | Individual |
 | 11 | `[Completar]` | R13 — Historial | Resultados | Individual |
 
 > **R9 — Batalla Final es obligatoria para la aprobación del TP y responsabilidad
