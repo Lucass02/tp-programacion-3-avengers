@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { TeamConfigViewModel } from './model/team-config-view-model.interface';
 import { TeamConfigService } from './service/team-config.service';
 
 @Component({
@@ -8,9 +9,13 @@ import { TeamConfigService } from './service/team-config.service';
   standalone: false,
 })
 export class TeamConfigComponent implements OnInit {
-  constructor(private readonly teamconfigService: TeamConfigService) {}
+  constructor(private readonly teamConfigService: TeamConfigService) {}
+
+  get pageState(): TeamConfigViewModel {
+    return this.teamConfigService.getViewModel();
+  }
 
   ngOnInit(): void {
-    this.teamconfigService.initialize();
+    this.teamConfigService.initialize();
   }
 }

@@ -1,3 +1,13 @@
 <main class="student-feature-shell">
-  <app-feature-pending></app-feature-pending>
+  <app-loading-state
+   *ngIf="pageState.status === 'loading'"
+   ></app-loading-state>
+
+  <app-error-state
+    *ngIf="pageState.status === 'error'"
+    [message]="pageState.error ?? ''"
+    [messageCode]="pageState.errorCode ?? null"
+  ></app-error-state>
+
+  <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
 </main>
