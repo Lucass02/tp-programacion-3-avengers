@@ -23,6 +23,7 @@ export interface TeamStatusSideApi {
 
 export interface TeamStatusTeamsApi {
   variant: string;
+  attemptId: string;
   player: TeamStatusSideApi;
   opponent: TeamStatusSideApi;
 }
@@ -50,5 +51,5 @@ export interface TeamStatusStageApi {
 
 export interface TeamStatusApi {
   stage: TeamStatusStageApi;
-  teams: TeamStatusTeamsApi;
+  teams: TeamStatusTeamsApi | null;
 }
