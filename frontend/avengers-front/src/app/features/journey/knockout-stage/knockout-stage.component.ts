@@ -13,4 +13,8 @@ export class KnockoutStageComponent implements OnInit {
   ngOnInit(): void {
     this.knockoutstageService.initialize();
   }
+
+  get pageState(): any {
+    return this.knockoutstageService.getViewModel();
+  }
 }
