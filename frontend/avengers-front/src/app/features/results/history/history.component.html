@@ -1,3 +1,9 @@
 <main class="student-feature-shell">
-  <app-feature-pending></app-feature-pending>
+  <h1>Historial</h1>
+
+  <p *ngIf="pageState.status === 'loading'">Cargando...</p>
+  <p *ngIf="pageState.status === 'error'">Error: {{ pageState.error }}</p>
+  <p *ngIf="pageState.status === 'empty'">Todavía no hay recorridos completados.</p>
+
+  <pre *ngIf="pageState.data">{{ pageState.data | json }}</pre>
 </main>
