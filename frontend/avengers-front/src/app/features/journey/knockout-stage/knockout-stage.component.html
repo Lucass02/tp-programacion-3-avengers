@@ -9,21 +9,22 @@
         <h1 id="knockout-stage-title" class="knockout-stage__title">
           {{ translate('r6.title', pageState.lang) }}
         </h1>
-          <p class="knockout-stage__description">
-            {{ translate('r6.subtitle', pageState.lang) }}
-          </p>
+        <p class="knockout-stage__description">
+          {{ translate('r6.subtitle', pageState.lang) }}
+        </p>
       </div>
     </header>
 
-      <div class="knockout-bracket" aria-label="knockout-round-bracket">
-        <section class="knockout-round knockout-round--round-of-16" aria-labelledby="round-of-16-title">
-          <h2 id="round-of-16-title" class="knockout-round__title">
+    <div class="knockout-bracket" aria-label="knockout-round-bracket">
+      <section
+        class="knockout-round knockout-round--round-of-16"
+        aria-labelledby="round-of-16-title"
+      >
+        <h2 id="round-of-16-title" class="knockout-round__title">
           {{ translate('r6.roundOf16', pageState.lang) }}
-          </h2>
+        </h2>
 
         <div class="knockout-round__matches">
-
-          
           <div class="match" data-stage="ROUND_OF_16" data-slot="1">
             <article class="match__card" aria-label="Partido 1">
               <h3 class="match__title">Partido 1</h3>
@@ -133,7 +134,10 @@
         </div>
       </section>
 
-      <section class="knockout-round knockout-round--quarterfinals" aria-labelledby="quarterfinals-title">
+      <section
+        class="knockout-round knockout-round--quarterfinals"
+        aria-labelledby="quarterfinals-title"
+      >
         <h2 id="quarterfinals-title" class="knockout-round__title">
           {{ translate('r6.quarterfinal', pageState.lang) }}
         </h2>
@@ -246,25 +250,25 @@
             </article>
           </li>
         </ol>
-    </section>
-  </div>
+      </section>
+    </div>
 
-  <app-loading-state
-    *ngIf="pageState.status === 'loading'"
-    [message]="i18nService.t('loading')"
-  ></app-loading-state>
+    <app-loading-state
+      *ngIf="pageState.status === 'loading'"
+      [message]="i18nService.t('loading')"
+    ></app-loading-state>
 
-  <app-error-state
-    *ngIf="pageState.status === 'error'"
-    [message]="pageState.error ?? i18nService.t('error')"
-    [messageCode]="pageState.errorCode ?? null"
-  ></app-error-state>
+    <app-error-state
+      *ngIf="pageState.status === 'error'"
+      [message]="pageState.error ?? i18nService.t('error')"
+      [messageCode]="pageState.errorCode ?? null"
+    ></app-error-state>
 
-  <app-empty-state
-    *ngIf="pageState.status === 'empty'"
-    [message]="i18nService.t('empty')"
-  ></app-empty-state>
+    <app-empty-state
+      *ngIf="pageState.status === 'empty'"
+      [message]="i18nService.t('empty')"
+    ></app-empty-state>
 
-  <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
+    <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
   </section>
 </main>
