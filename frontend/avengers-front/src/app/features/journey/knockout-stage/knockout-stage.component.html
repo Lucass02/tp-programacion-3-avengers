@@ -1,244 +1,251 @@
 <main class="knockout-stage-page">
-  <section class="knockout-stage" aria-labelledby="knockout-stage-title"></section>
+  <section class="knockout-stage" aria-labelledby="knockout-stage-title">
     <header class="r6-header">
-      <span class="caption-box">{{ translate('r6.caption', pageState.lang) }}</span>
+      <span class="caption-box">
+        {{ translate('r6.caption', pageState.lang) }}
+      </span>
+
       <div class="r6-title-row">
-        <h1 id="knockout-stage-title" class="knockout-stage__title">{{ translate('r6.title', pageState.lang) }}</h1>
+        <h1 id="knockout-stage-title" class="knockout-stage__title">
+          {{ translate('r6.title', pageState.lang) }}
+        </h1>
           <p class="knockout-stage__description">
-          {{ translate('r6.subtitle', pageState.lang) }}
+            {{ translate('r6.subtitle', pageState.lang) }}
           </p>
       </div>
-  </header>
+    </header>
 
-  <div class="knockout-bracket" aria-label="knockout-round-bracket">
-    <section class="knockout-round knockout-round--round-of-16" aria-labelledby="round-of-16-title">
-      <h2 id="round-of-16-title" class="knockout-round__title">
-        {{ translate('r6.roundOf16', pageState.lang) }}
-      </h2>
+      <div class="knockout-bracket" aria-label="knockout-round-bracket">
+        <section class="knockout-round knockout-round--round-of-16" aria-labelledby="round-of-16-title">
+          <h2 id="round-of-16-title" class="knockout-round__title">
+          {{ translate('r6.roundOf16', pageState.lang) }}
+          </h2>
 
-      <ol class="knockout-round__matches">
-        <li class="match" data-stage="ROUND_OF_16" data-slot="1">
-          <article class="match__card" aria-label="Partido 1">
-            <h3 class="match__title">Partido 1</h3>
+        <div class="knockout-round__matches">
 
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo A</span>
-            </div>
+          
+          <div class="match" data-stage="ROUND_OF_16" data-slot="1">
+            <article class="match__card" aria-label="Partido 1">
+              <h3 class="match__title">Partido 1</h3>
 
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo B</span>
-            </div>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo A</span>
+              </div>
 
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo B</span>
+              </div>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="2">
-          <article class="match__card" aria-label="Partido 2">
-            <h3 class="match__title">Partido 2</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo C</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo D</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </div>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="3">
-          <article class="match__card" aria-label="Partido 3">
-            <h3 class="match__title">Partido 3</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo E</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo F</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="2">
+            <article class="match__card" aria-label="Partido 2">
+              <h3 class="match__title">Partido 2</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo C</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo D</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="4">
-          <article class="match__card" aria-label="Partido 4">
-            <h3 class="match__title">Partido 4</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo G</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo H</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="3">
+            <article class="match__card" aria-label="Partido 3">
+              <h3 class="match__title">Partido 3</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo E</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo F</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="5">
-          <article class="match__card" aria-label="Partido 5">
-            <h3 class="match__title">Partido 5</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo I</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo J</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="4">
+            <article class="match__card" aria-label="Partido 4">
+              <h3 class="match__title">Partido 4</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo G</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo H</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="6">
-          <article class="match__card" aria-label="Partido 6">
-            <h3 class="match__title">Partido 6</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo K</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo L</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="5">
+            <article class="match__card" aria-label="Partido 5">
+              <h3 class="match__title">Partido 5</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo I</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo J</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="7">
-          <article class="match__card" aria-label="Partido 7">
-            <h3 class="match__title">Partido 7</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo M</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo N</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="6">
+            <article class="match__card" aria-label="Partido 6">
+              <h3 class="match__title">Partido 6</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo K</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo L</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="ROUND_OF_16" data-slot="8">
-          <article class="match__card" aria-label="Partido 8">
-            <h3 class="match__title">Partido 8</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Equipo O</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Equipo P</span>
-            </div>
-            <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-          </article>
-        </li>
-      </ol>
-    </section>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="7">
+            <article class="match__card" aria-label="Partido 7">
+              <h3 class="match__title">Partido 7</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo M</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo N</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
 
-    <section class="knockout-round knockout-round--quarterfinals" aria-labelledby="quarterfinals-title">
-      <h2 id="quarterfinals-title" class="knockout-round__title">
-        {{ translate('r6.quarterfinal', pageState.lang) }}
-      </h2>
+          <li class="match" data-stage="ROUND_OF_16" data-slot="8">
+            <article class="match__card" aria-label="Partido 8">
+              <h3 class="match__title">Partido 8</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Equipo O</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Equipo P</span>
+              </div>
+              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
+            </article>
+          </li>
+        </div>
+      </section>
 
-      <ol class="knockout-round__matches">
-        <li class="match" data-stage="QUARTERFINAL" data-slot="1">
-          <article class="match__card" aria-label="Cuarto de final 1">
-            <h3 class="match__title">Partido 9</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <p class="match__status">Pendiente de clasificación</p>
-          </article>
-        </li>
+      <section class="knockout-round knockout-round--quarterfinals" aria-labelledby="quarterfinals-title">
+        <h2 id="quarterfinals-title" class="knockout-round__title">
+          {{ translate('r6.quarterfinal', pageState.lang) }}
+        </h2>
 
-        <li class="match" data-stage="QUARTERFINAL" data-slot="2">
-          <article class="match__card" aria-label="Cuarto de final 2">
-            <h3 class="match__title">Partido 10</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <p class="match__status">Pendiente de clasificación</p>
-          </article>
-        </li>
+        <ol class="knockout-round__matches">
+          <li class="match" data-stage="QUARTERFINAL" data-slot="1">
+            <article class="match__card" aria-label="Cuarto de final 1">
+              <h3 class="match__title">Partido 9</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <p class="match__status">Pendiente de clasificación</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="QUARTERFINAL" data-slot="3">
-          <article class="match__card" aria-label="Cuarto de final 3">
-            <h3 class="match__title">Partido 11</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <p class="match__status">Pendiente de clasificación</p>
-          </article>
-        </li>
+          <li class="match" data-stage="QUARTERFINAL" data-slot="2">
+            <article class="match__card" aria-label="Cuarto de final 2">
+              <h3 class="match__title">Partido 10</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <p class="match__status">Pendiente de clasificación</p>
+            </article>
+          </li>
 
-        <li class="match" data-stage="QUARTERFINAL" data-slot="4">
-          <article class="match__card" aria-label="Cuarto de final 4">
-            <h3 class="match__title">Partido 12</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <p class="match__status">Pendiente de clasificación</p>
-          </article>
-        </li>
-      </ol>
-    </section>
+          <li class="match" data-stage="QUARTERFINAL" data-slot="3">
+            <article class="match__card" aria-label="Cuarto de final 3">
+              <h3 class="match__title">Partido 11</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <p class="match__status">Pendiente de clasificación</p>
+            </article>
+          </li>
 
-    <section class="knockout-round knockout-round--semifinals" aria-labelledby="semifinals-title">
-      <h2 id="semifinals-title" class="knockout-round__title">
-        {{ translate('r6.semifinal', pageState.lang) }}
-      </h2>
+          <li class="match" data-stage="QUARTERFINAL" data-slot="4">
+            <article class="match__card" aria-label="Cuarto de final 4">
+              <h3 class="match__title">Partido 12</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <p class="match__status">Pendiente de clasificación</p>
+            </article>
+          </li>
+        </ol>
+      </section>
 
-      <ol class="knockout-round__matches">
-        <li class="match" data-stage="SEMIFINAL" data-slot="1">
-          <article class="match__card" aria-label="Semifinal 1">
-            <h3 class="match__title">Partido 13</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <p class="match__status">Pendiente de clasificación</p>
-          </article>
-        </li>
+      <section class="knockout-round knockout-round--semifinals" aria-labelledby="semifinals-title">
+        <h2 id="semifinals-title" class="knockout-round__title">
+          {{ translate('r6.semifinal', pageState.lang) }}
+        </h2>
 
-        <li class="match" data-stage="SEMIFINAL" data-slot="2">
-          <article class="match__card" aria-label="Semifinal 2">
-            <h3 class="match__title">Partido 14</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Por definir</span>
-            </div>
-            <p class="match__status">Pendiente de clasificación</p>
-          </article>
-        </li>
-      </ol>
-    </section>
+        <ol class="knockout-round__matches">
+          <li class="match" data-stage="SEMIFINAL" data-slot="1">
+            <article class="match__card" aria-label="Semifinal 1">
+              <h3 class="match__title">Partido 13</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <p class="match__status">Pendiente de clasificación</p>
+            </article>
+          </li>
 
-    <section class="knockout-round knockout-round--final" aria-labelledby="final-title">
-      <h2 id="final-title" class="knockout-round__title">
-        {{ translate('r6.final', pageState.lang) }}
-      </h2>
+          <li class="match" data-stage="SEMIFINAL" data-slot="2">
+            <article class="match__card" aria-label="Semifinal 2">
+              <h3 class="match__title">Partido 14</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Por definir</span>
+              </div>
+              <p class="match__status">Pendiente de clasificación</p>
+            </article>
+          </li>
+        </ol>
+      </section>
 
-      <ol class="knockout-round__matches">
-        <li class="match" data-stage="FINAL" data-slot="1">
-          <article class="match__card match__card--final" aria-label="Final">
-            <h3 class="match__title">{{ translate('r6.final', pageState.lang) }}</h3>
-            <div class="match__team" data-team-slot="A">
-              <span class="match__team-name">Finalista 1</span>
-            </div>
-            <div class="match__team" data-team-slot="B">
-              <span class="match__team-name">Finalista 2</span>
-            </div>
-            <p class="match__status">Pendiente</p>
-          </article>
-        </li>
-      </ol>
+      <section class="knockout-round knockout-round--final" aria-labelledby="final-title">
+        <h2 id="final-title" class="knockout-round__title">
+          {{ translate('r6.final', pageState.lang) }}
+        </h2>
+
+        <ol class="knockout-round__matches">
+          <li class="match" data-stage="FINAL" data-slot="1">
+            <article class="match__card match__card--final" aria-label="Final">
+              <h3 class="match__title">{{ translate('r6.final', pageState.lang) }}</h3>
+              <div class="match__team" data-team-slot="A">
+                <span class="match__team-name">Finalista 1</span>
+              </div>
+              <div class="match__team" data-team-slot="B">
+                <span class="match__team-name">Finalista 2</span>
+              </div>
+              <p class="match__status">Pendiente</p>
+            </article>
+          </li>
+        </ol>
     </section>
   </div>
 
@@ -259,4 +266,5 @@
   ></app-empty-state>
 
   <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
+  </section>
 </main>

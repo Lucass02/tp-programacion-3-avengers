@@ -2,22 +2,51 @@
   display: block;
 }
 
+:root {
+  --bg-main: #0b0e14;         
+  --bg-panel: #151a23;        
+  --bg-panel-hover: #1c222e; 
+  --accent-red: #e60012;      
+  --accent-red-glow: rgba(230, 0, 18, 0.4);
+  --text-primary: #ffffff;    
+  --text-secondary: #8892a0; 
+  --border-color: #232b38;   
+  --line-color: #2a3441;    
+  --font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
 .knockout-stage-page {
+  padding: 2rem;
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  background-color: var(--bg-main);
+}
+
+.knockout-stage {
+  width: 100%;
+  max-width: 1600px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 12px 20px 14px;
-  overflow: hidden;
+  gap: 2rem;
 }
 
 .r6-header {
-  flex: 0 0 auto;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #1a2c3a;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .caption-box {
@@ -27,6 +56,7 @@
   border: 1px solid #7e2026;
   border-radius: var(--panel-radius);
   background: var(--color-action);
+  background-color: var(--accent-red);
   color: #fff;
   font-size: calc(10px * var(--ui-font-scale));
   font-weight: 800;
@@ -34,18 +64,211 @@
   text-transform: uppercase;
 }
 
-.r6-title-row .knockout-stage__title {
-  margin: 0;
+.r6-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.r6-title-row,
-.panel-heading-row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  min-width: 0;
+.knockout-stage__title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px var(--accent-red-glow);
 }
 
 .knockout-stage__description {
+  font-size: 1rem;
+  color: var(--text-secondary);
   margin: 4px 0 0;
+}
+
+.knockout-bracket {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 3rem;
+  overflow-x: auto;
+  padding-bottom: 2rem;
+}
+
+.knockout-round {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.knockout-round__title {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.knockout-round__matches {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around; /* Distribuye los partidos equitativamente */
+  flex-grow: 1;
+  gap: 2rem;
+}
+
+.match {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.match__card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-red); /* Acento rojo lateral */
+  border-radius: 4px;
+  padding: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+.match__card:hover {
+  background-color: var(--bg-panel-hover);
+  border-color: var(--accent-red);
+  box-shadow: 0 0 15px var(--accent-red-glow);
+  transform: translateY(-2px);
+}
+
+.match__title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.match__team {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.match__team:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.match__team-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.match__status {
+  font-size: 0.75rem;
+  color: var(--accent-red);
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.knockout-round:not(.knockout-round--final) .match::after {
+  content: '';
+  position: absolute;
+  right: -1.5rem; /* La mitad del gap definido en .knockout-bracket */
+  top: 50%;
+  width: 1.5rem;
+  height: 2px;
+  background-color: var(--line-color);
+  z-index: 1;
+}
+
+.knockout-round:not(.knockout-round--final)::after {
+  content: '';
+  position: absolute;
+  right: -1.5rem;
+  top: 25%; /* Ajusta esto si la llave no queda perfectamente alineada */
+  bottom: 25%;
+  width: 2px;
+  background-color: var(--line-color);
+  z-index: 1;
+}
+
+.knockout-round--final .match__card {
+  border-left: 4px solid #ffd700; /* Acento dorado para la final */
+  background: linear-gradient(145deg, var(--bg-panel) 0%, #1a1a1a 100%);
+}
+
+.knockout-round--final .match__card:hover {
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.knockout-round--final .match__status {
+  color: #ffd700;
+}
+
+.knockout-round--final .match__title {
+  color: #ffd700;
+}
+
+app-loading-state, app-error-state, app-empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  background-color: var(--bg-panel);
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .knockout-stage__title {
+    font-size: 2rem;
+  }
+  
+  .knockout-bracket {
+    gap: 2rem;
+  }
+  
+  .knockout-round:not(.knockout-round--final) .match::after {
+    right: -1rem;
+    width: 1rem;
+  }
+  
+  .knockout-round:not(.knockout-round--final)::after {
+    right: -1rem;
+  }
 }
