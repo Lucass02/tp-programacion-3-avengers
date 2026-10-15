@@ -63,7 +63,7 @@
       [message]="pageState.refreshError"
     ></app-error-state>
 
-    <div [attr.aria-busy]="pageState.refreshing">
+    <div class="group-stage__content" [attr.aria-busy]="pageState.refreshing">
       <section
         *ngIf="selectedGroup as group"
         class="group-stage__standings"
