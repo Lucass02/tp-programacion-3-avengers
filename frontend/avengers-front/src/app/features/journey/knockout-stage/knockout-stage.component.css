@@ -25,7 +25,8 @@ body {
 }
 
 .knockout-stage-page {
-  padding: 2rem;
+  padding: 1rem;
+  flex-direction: column;
   min-height: 100vh;
   box-sizing: border-box;
   display: flex;
@@ -42,11 +43,10 @@ body {
 }
 
 .r6-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  flex: 0 0 auto;
+  height: 15vh;
+  padding-bottom: 20vh;
+  padding-left: 1vw;
 }
 
 .caption-box {
@@ -86,6 +86,13 @@ body {
   margin: 4px 0 0;
 }
 
+.knockout-bracket__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
 .knockout-bracket {
   display: flex;
   flex-direction: row;
@@ -120,9 +127,9 @@ body {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: flex;
+  display: block;
   flex-direction: column;
-  justify-content: space-around; /* Distribuye los partidos equitativamente */
+  justify-content: space-around;
   flex-grow: 1;
   gap: 2rem;
 }
@@ -204,7 +211,7 @@ body {
 .knockout-round:not(.knockout-round--final) .match::after {
   content: '';
   position: absolute;
-  right: -1.5rem; /* La mitad del gap definido en .knockout-bracket */
+  right: -1.5rem;
   top: 50%;
   width: 1.5rem;
   height: 2px;
@@ -216,15 +223,15 @@ body {
   content: '';
   position: absolute;
   right: -1.5rem;
-  top: 25%; /* Ajusta esto si la llave no queda perfectamente alineada */
-  bottom: 25%;
+  top: 5vh;
+  bottom: 1vh;
   width: 2px;
   background-color: var(--line-color);
   z-index: 1;
 }
 
 .knockout-round--final .match__card {
-  border-left: 4px solid #ffd700; /* Acento dorado para la final */
+  border-left: 4px solid #ffd700;
   background: linear-gradient(145deg, var(--bg-panel) 0%, #1a1a1a 100%);
 }
 
