@@ -1,5 +1,6 @@
 :host {
   display: block;
+  overflow-y: scroll;
 }
 
 :root {
@@ -86,19 +87,11 @@ body {
   margin: 4px 0 0;
 }
 
-.knockout-bracket__scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding-right: 4px;
-  overflow-y: auto;
-}
-
 .knockout-bracket {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   gap: 3rem;
-  overflow-x: auto;
   padding-bottom: 2rem;
 }
 
@@ -192,7 +185,7 @@ body {
 
 .match__team-name {
   white-space: nowrap;
-  overflow: hidden;
+  overflow: visible;
   text-overflow: ellipsis;
   color: var(--text-primary);
 }
