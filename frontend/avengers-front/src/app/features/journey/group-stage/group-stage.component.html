@@ -1,21 +1,167 @@
-<main class="student-feature-shell">
-  <h1>{{ i18nService.t('r5.title') }}</h1>
+<section class="group-stage">
+  <header class="group-stage__header">
+    <p class="group-stage__caption">{{ i18nService.t('r5.caption') }}</p>
+    <h1 class="group-stage__title">{{ i18nService.t('r5.title') }}</h1>
+    <p class="group-stage__subtitle">{{ i18nService.t('r5.subtitle') }}</p>
+  </header>
 
   <app-loading-state
     *ngIf="pageState.status === 'loading'"
     [message]="i18nService.t('loading')"
   ></app-loading-state>
 
-  <app-error-state
-    *ngIf="pageState.status === 'error'"
-    [message]="pageState.error ?? i18nService.t('error')"
-    [messageCode]="pageState.errorCode ?? null"
-  ></app-error-state>
+  <section
+    *ngIf="pageState.status === 'error' && isNoJourney"
+    class="group-stage__notice"
+    aria-labelledby="group-stage-no-journey"
+  >
+    <h2 id="group-stage-no-journey">{{ i18nService.t('r5.noJourney') }}</h2>
+    <p>{{ i18nService.t('r5.noJourneyCopy') }}</p>
+    <a class="button" routerLink="/journey/simulate">{{ i18nService.t('r5.simulateLink') }}</a>
+  </section>
+
+  <ng-container *ngIf="pageState.status === 'error' && !isNoJourney">
+    <app-error-state
+      [message]="pageState.error ?? i18nService.t('error')"
+      [messageCode]="pageState.errorCode ?? null"
+    ></app-error-state>
+    <button type="button" class="button button-secondary" (click)="retry()">
+      {{ i18nService.t('retry') }}
+    </button>
+  </ng-container>
 
   <app-empty-state
     *ngIf="pageState.status === 'empty'"
     [message]="i18nService.t('empty')"
   ></app-empty-state>
 
-  <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
-</main>
+  <ng-container *ngIf="pageState.status === 'data' && pageState.data as data">
+    <nav class="group-stage__groups" [attr.aria-label]="i18nService.t('r5.groups')">
+      <ul>
+        <li *ngFor="let group of data.groups">
+          <button
+            type="button"
+            class="group-stage__group-button"
+            [class.is-selected]="group.groupId === data.selectedGroupId"
+            [attr.aria-current]="group.groupId === data.selectedGroupId ? 'true' : null"
+            (click)="selectGroup(group.groupId)"
+          >
+            {{ i18nService.t('r5.groupLabel', { group: group.groupId }) }}
+            <span class="tag" *ngIf="group.containsPlayerTeam">{{
+              i18nService.t('r5.yourGroup')
+            }}</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <p class="state-card" role="status" *ngIf="pageState.refreshing">
+      {{ i18nService.t('loading') }}
+    </p>
+    <app-error-state
+      *ngIf="pageState.refreshError"
+      [message]="pageState.refreshError"
+    ></app-error-state>
+
+    <div class="group-stage__content" [attr.aria-busy]="pageState.refreshing">
+      <section
+        *ngIf="selectedGroup as group"
+        class="group-stage__standings"
+        aria-labelledby="group-stage-standings-title"
+      >
+        <h2 id="group-stage-standings-title">
+          {{ i18nService.t('r5.standings', { group: group.groupId }) }}
+        </h2>
+        <div class="group-stage__table-scroll">
+          <table aria-labelledby="group-stage-standings-title">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18nService.t('r5.position') }}</th>
+                <th scope="col">{{ i18nService.t('r5.team') }}</th>
+                <th scope="col">{{ i18nService.t('r5.played') }}</th>
+                <th scope="col">{{ i18nService.t('r5.wins') }}</th>
+                <th scope="col">{{ i18nService.t('r5.draws') }}</th>
+                <th scope="col">{{ i18nService.t('r5.losses') }}</th>
+                <th scope="col">{{ i18nService.t('r5.points') }}</th>
+                <th scope="col">{{ i18nService.t('r5.damageFor') }}</th>
+                <th scope="col">{{ i18nService.t('r5.damageAgainst') }}</th>
+                <th scope="col">{{ i18nService.t('r5.damageDiff') }}</th>
+                <th scope="col">{{ i18nService.t('r5.qualified') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let standing of group.standings" [class.is-player]="standing.isPlayerTeam">
+                <td>{{ standing.position }}</td>
+                <th scope="row">
+                  {{ standing.teamName }}
+                  <span class="tag" *ngIf="standing.isPlayerTeam">{{
+                    i18nService.t('r5.playerTeam')
+                  }}</span>
+                </th>
+                <td>{{ standing.played }}</td>
+                <td>{{ standing.wins }}</td>
+                <td>{{ standing.draws }}</td>
+                <td>{{ standing.losses }}</td>
+                <td>{{ standing.points }}</td>
+                <td>{{ standing.damageDealt }}</td>
+                <td>{{ standing.damageReceived }}</td>
+                <td>{{ standing.damageDifference }}</td>
+                <td>
+                  {{
+                    standing.qualified
+                      ? i18nService.t('r5.qualifiedYes')
+                      : i18nService.t('r5.qualifiedNo')
+                  }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="group-stage__encounters" aria-labelledby="group-stage-encounters-title">
+        <h2 id="group-stage-encounters-title">
+          {{ i18nService.t('r5.encounters', { count: data.encounters.length }) }}
+        </h2>
+
+        <p class="state-card" role="status" *ngIf="data.encounters.length === 0">
+          {{ i18nService.t('r5.noEncounters') }}
+        </p>
+
+        <ol class="group-stage__encounter-list" *ngIf="data.encounters.length > 0">
+          <li
+            *ngFor="let encounter of data.encounters"
+            class="group-stage__encounter"
+            [class.is-player]="hasPlayerTeam(encounter)"
+          >
+            <p class="group-stage__encounter-status">
+              {{ statusLabel(encounter) }}
+              <span class="tag" *ngIf="hasPlayerTeam(encounter)">{{
+                i18nService.t('r5.playerTeam')
+              }}</span>
+            </p>
+
+            <ul class="group-stage__encounter-teams">
+              <li *ngFor="let team of [encounter.teamA, encounter.teamB]">
+                <strong>{{ team.teamName }}</strong>
+                <span class="tag" *ngIf="team.isPlayerTeam">{{
+                  i18nService.t('r5.playerTeam')
+                }}</span>
+                <small *ngIf="team.damageDealt !== null">{{
+                  i18nService.t('r5.teamDamage', { team: team.teamName, damage: team.damageDealt })
+                }}</small>
+              </li>
+            </ul>
+
+            <p class="group-stage__encounter-outcome" *ngIf="winnerName(encounter) as winner">
+              <strong>{{ i18nService.t('r5.winner') }}:</strong> {{ winner }}
+            </p>
+            <p class="group-stage__encounter-outcome" *ngIf="isDraw(encounter)">
+              <strong>{{ i18nService.t('r5.draw') }}</strong>
+            </p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </ng-container>
+</section>

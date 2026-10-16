@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { GameApiService } from './game-api.service';
-import { JourneyStagesApi } from './model/game-api/journey-stages.model';
+import { JourneyEncountersApi, JourneyStagesApi } from './model/game-api/journey-stages.model';
 import {
   FinalAssignedTeamCatalogApi,
   FinalCurrentJourneyApi,
@@ -150,6 +150,10 @@ export class GameFeatureApiService {
   currentStages(teamId: string) {
     return this.api.get<JourneyStagesApi>(`/teams/${teamId}/journeys/current/stages`);
   }
+
+  currentEncounters(teamId: string, stageId: string) {
+    return this.api.get<JourneyEncountersApi>(`/teams/${teamId}/journeys/current/encounters`,{ stageId },);
+    }
 
   finalStage(teamId: string, lang: string) {
     return this.api.get<FinalStageApi>(`/teams/${teamId}/journeys/current/final-stage`, { lang });
