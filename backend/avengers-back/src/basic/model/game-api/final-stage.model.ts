@@ -28,6 +28,7 @@ export interface FinalStageEventApi {
   phase: string;
   eventCode: string;
   messageCode: string;
+  values: FinalStageEventValuesApi;
   narrative: FinalStageNarrativeApi;
 }
 export interface FinalStageNarrativeApi {
@@ -38,4 +39,21 @@ export interface FinalStageNarrativeLineApi {
   speakerId: string | null;
   text: string;
   lineSequence: number;
+}
+
+export interface FinalStageEventValuesApi {
+  actorIdentityId?: string;
+  playerTeamId?: string;
+  opponentTeamId?: string;
+  actorHeroId?: string;
+  targetSideCode?: string;
+  actionName?: string;
+  actionCode?: string;
+  targetHeroIds?: string[];
+  targetId?: string;
+  amount?: number;
+  damage?: number;
+  energy?: number;
+  apChange?: number;
+  abilityPoints?: number;
 }
