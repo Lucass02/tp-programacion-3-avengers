@@ -31,7 +31,7 @@ export class LiveEventsService {
         phase: event.phase,
         eventCode: event.eventCode,
         messageCode: event.messageCode,
-        lines: event.narrative.lines,
+        lines: event.narrative?.lines ?? [],
       })),
     };
   }
