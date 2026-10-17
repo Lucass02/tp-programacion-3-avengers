@@ -31,6 +31,10 @@
           <dt>{{ i18nService.t('r11.turn') }}</dt>
           <dd>{{ data.normalTurn }}</dd>
         </div>
+        <div *ngIf="data.outcomeCode as outcome">
+          <dt>{{ i18nService.t('r9.result') }}</dt>
+          <dd>{{ outcomeLabel(outcome) }}</dd>
+        </div>
       </dl>
       <button type="button" class="button button-secondary" (click)="refresh()">
         {{ i18nService.t('r9.refresh') }}

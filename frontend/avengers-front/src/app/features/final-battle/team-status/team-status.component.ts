@@ -40,6 +40,21 @@ export class TeamStatusComponent implements OnInit {
     return hero.condition;
   }
 
+    outcomeLabel(code: string): string {
+    switch (code) {
+      case 'VICTORY':
+        return this.i18nService.t('r6.victory');
+      case 'DEFEAT':
+        return this.i18nService.t('r6.defeat');
+      case 'ABANDON':
+        return this.i18nService.t('r6.abandon');
+      case 'DRAW':
+        return this.i18nService.t('r6.draw');
+      default:
+        return code;
+    }
+  }
+
   trackByHeroId(_index: number, hero: TeamStatusHeroApi): string {
     return hero.heroId;
   }
