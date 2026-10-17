@@ -1,8 +1,16 @@
 export interface KnockoutStageApi {
   attemptId: string;
-  groups: GroupApi[];
-  knockout: KnockoutRoundApi[];
+  groupStage: GroupStageApi;
+  knockout: KnockoutApi;
   finalists: FinalistsApi;
+}
+
+export interface GroupStageApi {
+  groups: GroupApi[];
+}
+
+export interface KnockoutApi {
+  rounds: KnockoutRoundApi[];
 }
 
 export interface GroupApi {
