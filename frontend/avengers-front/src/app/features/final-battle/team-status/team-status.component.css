@@ -13,7 +13,7 @@
   overflow-y: auto;
 }
 
-/* Encabezado */
+
 .team-status__caption {
   margin: 0;
   color: var(--color-gold);
@@ -34,7 +34,7 @@
   color: var(--color-muted);
 }
 
-/* Barra de fase, turno y actualizar */
+
 .team-status__toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -66,7 +66,7 @@
   font-weight: 700;
 }
 
-/* Aviso: la Final todavía no empezó */
+
 .team-status__notice {
   display: flex;
   flex-direction: column;
@@ -87,7 +87,7 @@
   color: var(--color-muted);
 }
 
-/* Los dos equipos, lado a lado */
+
 .team-status__sides {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -130,7 +130,7 @@
   font-weight: 700;
 }
 
-/* Estrategia y contadores del equipo */
+
 .team-status__facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
@@ -141,7 +141,7 @@
   background: var(--color-panel-raised);
 }
 
-/* Grupos: en combate y reserva */
+
 .team-status__group {
   display: flex;
   flex-direction: column;
@@ -204,7 +204,7 @@
   color: var(--color-danger);
 }
 
-/* Energía y puntos de habilidad */
+
 .team-status__resources {
   display: flex;
   flex-direction: column;
@@ -260,7 +260,11 @@
   background: var(--color-gold);
 }
 
-/* Pantallas angostas: un equipo debajo del otro */
+.team-status > .button {
+  align-self: flex-start;
+}
+
+
 @media (max-width: 1000px) {
   .team-status__sides {
     grid-template-columns: 1fr;
