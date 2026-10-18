@@ -10,6 +10,7 @@ export interface LiveEventApi {
   phase: string;
   eventCode: string;
   messageCode: string;
+  values: LiveEventValuesApi;
   lines: LiveEventLineApi[];
 }
 export interface LiveEventsApi {
@@ -18,4 +19,14 @@ export interface LiveEventsApi {
   normalTurn: number;
   turnState: string;
   events: LiveEventApi[];
+}
+export interface LiveEventValuesApi {
+  actorHeroId?: string;
+  targetId?: string;
+  amount?: number;
+  damage?: number;
+  healing?: number;
+  apChange?: number;
+  abilityPoints?: number;
+  actionName?: string;
 }
