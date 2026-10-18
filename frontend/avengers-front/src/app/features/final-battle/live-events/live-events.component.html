@@ -1,5 +1,36 @@
-<main class="student-feature-shell">
-  <pre>{{ pageState.status }}</pre>
-  <pre>{{ pageState.data | json }}</pre>
-  <pre>{{ pageState.errorCode }}</pre>
-</main>
+<section class="live-events">
+  <header class="live-events__header">
+    <p class="live-events__caption">{{ i18nService.t('r10.caption') }}</p>
+    <h1 class="live-events__title">{{ i18nService.t('r10.title') }}</h1>
+    <p class="live-events__subtitle">{{ i18nService.t('r10.subtitle') }}</p>
+  </header>
+
+  <app-loading-state
+    *ngIf="pageState.status === 'loading'"
+    [message]="i18nService.t('loading')"
+  ></app-loading-state>
+
+  <section
+    *ngIf="pageState.status === 'error' && isNoJourney"
+    class="live-events__notice"
+    aria-labelledby="live-events-no-journey"
+  >
+    <h2 id="live-events-no-journey">{{ i18nService.t('r10.noBattle') }}</h2>
+    <p>{{ i18nService.t('r10.noBattleCopy') }}</p>
+    <a class="button" routerLink="/journey/simulate">{{ i18nService.t('r10.simulateLink') }}</a>
+  </section>
+
+   <ng-container *ngIf="pageState.status === 'error' && !isNoJourney">
+    <app-error-state
+      [message]="pageState.error ?? i18nService.t('error')"
+      [messageCode]="pageState.errorCode ?? null"
+    ></app-error-state>
+    <button type="button" class="button button-secondary" (click)="refresh()">
+      {{ i18nService.t('retry') }}
+    </button>
+  </ng-container>
+
+  <app-empty-state
+    *ngIf="pageState.status === 'empty'"
+    [message]="i18nService.t('r10.emptyEvents')"
+  ></app-empty-state>

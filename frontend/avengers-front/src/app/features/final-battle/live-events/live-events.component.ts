@@ -11,16 +11,19 @@ import { I18nService, AppCopyKey } from '../../../core/services/i18n.service';
 
 export class LiveEventsComponent implements OnInit {
   constructor(
-    private readonly liveEventsService: LiveEventsService,  
-    private readonly i18nService: I18nService
+    private readonly liveEventsService: LiveEventsService,
+    readonly i18nService: I18nService,
   ) { }
 
   get pageState(): LiveEventsViewModel {
     return this.liveEventsService.getViewModel();
   }
-  get noBattle(): boolean {
+  get isNoJourney(): boolean {
     return this.pageState.errorCode === 'JOURNEY_REQUIRED' && this.pageState.status === 'error';
-  } 
+  }
+  refresh(): void {
+    return this.liveEventsService.initialize();
+  }
   ngOnInit(): void {
     this.liveEventsService.initialize();
   }
