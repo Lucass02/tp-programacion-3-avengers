@@ -10,6 +10,7 @@ export interface LiveEventModel {
   phase: string;
   eventCode: string;
   messageCode: string;
+  values: LiveEventValuesModel;
   lines: LiveEventLineModel[];
 }
 export interface LiveEventsModel {
@@ -18,4 +19,14 @@ export interface LiveEventsModel {
   normalTurn: number;
   turnState: string;
   events: LiveEventModel[];
+}
+export interface LiveEventValuesModel {
+  actorHeroId?: string;
+  targetId?: string;
+  amount?: number;
+  damage?: number;
+  healing?: number;
+  apChange?: number;
+  abilityPoints?: number;
+  actionName?: string;
 }

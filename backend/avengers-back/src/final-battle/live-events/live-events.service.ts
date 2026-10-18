@@ -32,6 +32,16 @@ export class LiveEventsService {
         eventCode: event.eventCode,
         messageCode: event.messageCode,
         lines: event.narrative?.lines ?? [],
+        values: {
+          actorHeroId: event.values.actorHeroId,
+          targetId: event.values.targetId,
+          amount: event.values.amount,
+          damage: event.values.damage,
+          healing: event.values.healing,
+          apChange: event.values.apChange,
+          abilityPoints: event.values.abilityPoints,
+          actionName: event.values.actionName,
+      }
       })),
     };
   }
