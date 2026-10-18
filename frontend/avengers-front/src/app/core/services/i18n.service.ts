@@ -375,6 +375,15 @@ export type AppCopyKey =
   | 'r10.target'
   | 'r10.eventType'
   | 'r10.simulateLink'
+  | 'r10.status'
+  | 'r10.statusReady'
+  | 'r10.statusActive'
+  | 'r10.statusCompleted'
+  | 'r10.action'
+  | 'r10.damage'
+  | 'r10.healing'
+  | 'r10.apChange'
+  | 'r10.abilityPoints'
   | 'r11.caption'
   | 'r11.title'
   | 'r11.subtitle'
@@ -807,6 +816,15 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r10.target': 'TARGET',
     'r10.eventType': 'EVENT',
     'r10.simulateLink': 'SIMULATE JOURNEY',
+    'r10.status': 'STATUS',
+    'r10.statusReady': 'READY',
+    'r10.statusActive': 'ACTIVE',
+    'r10.statusCompleted': 'COMPLETED',
+    'r10.action': 'ACTION',
+    'r10.damage': 'DAMAGE',
+    'r10.healing': 'HEALING',
+    'r10.apChange': 'AP CHANGE',
+    'r10.abilityPoints': 'AP',
     'r11.caption': 'FINAL BATTLE',
     'r11.title': 'TEAM STATUS',
     'r11.subtitle': 'Current tactical state from both sides of the Final Battle.',
@@ -1241,6 +1259,15 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r10.target': 'OBJETIVO',
     'r10.eventType': 'EVENTO',
     'r10.simulateLink': 'SIMULAR BATALLAS',
+    'r10.status': 'ESTADO',
+    'r10.statusReady': 'LISTA',
+    'r10.statusActive': 'ACTIVA',
+    'r10.statusCompleted': 'COMPLETADA',
+    'r10.action': 'ACCIÓN',
+    'r10.damage': 'DAÑO',
+    'r10.healing': 'CURACIÓN',
+    'r10.apChange': 'CAMBIO DE AP',
+    'r10.abilityPoints': 'AP',
     'r11.caption': 'BATALLA FINAL',
     'r11.title': 'ESTADO DEL EQUIPO',
     'r11.subtitle': 'Estado táctico actual de ambos lados de la Batalla Final.',
