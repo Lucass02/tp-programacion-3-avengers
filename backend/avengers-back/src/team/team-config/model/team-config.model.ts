@@ -2,16 +2,37 @@ import { CombatStrategy } from '../../../basic/model/game-api/team-configuration
 
 export interface TeamConfigModel {
   teamId: string;
-  configuration: TeamConfigurationModel;
+  leaderId: string;
+  strategy: CombatStrategy;
+  members: TeamMemberModel[];
+  catalog: CatalogHeroModel[];
+  strategies: StrategyOptionModel[];
   currentAttempt: TeamConfigAttemptModel | null;
   editability: TeamConfigEditabilityModel;
 }
 
-export interface TeamConfigurationModel {
-  leaderId: string;
-  companionIds: string[];
-  activeHeroIds: string[];
-  strategy: CombatStrategy;
+export interface TeamMemberModel {
+  heroId: string;
+  displayName: string;
+  primaryRole: string;
+  isLeader: boolean;
+  isActive: boolean;
+}
+
+export interface CatalogHeroModel {
+  heroId: string;
+  displayName: string;
+  primaryRole: string;
+  secondaryRole: string;
+  eligibility: string;
+  inTeam: boolean;
+}
+
+export interface StrategyOptionModel {
+  code: CombatStrategy;
+  label: string;
+  description: string;
+  selected: boolean;
 }
 
 export interface TeamConfigAttemptModel {

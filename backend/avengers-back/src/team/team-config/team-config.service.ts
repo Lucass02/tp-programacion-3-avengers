@@ -1,7 +1,25 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
+import { ErrorCode } from '../../basic/error/error-code.enum';
+import { ApiErrorMappingRule, ApiErrorStatusMap, ErrorUtils } from '../../basic/error/error.utils';
 import { GameFeatureApiService } from '../../basic/game-feature-api.service';
 import { ApplicationContextService } from '../../basic/services/application-context.service';
 import { TeamConfigModel } from './model/team-config.model';
+
+const TEAM_CONFIG_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
+  [HttpStatus.NOT_FOUND]: {
+    messageCode: ErrorCode.TEAM_CONFIGURATION_UNAVAILABLE,
+    message: 'Team configuration is not available right now.',
+  },
+  [HttpStatus.CONFLICT]: {
+    messageCode: ErrorCode.TEAM_CONFIGURATION_UNAVAILABLE,
+    message: 'Team configuration is not available right now.',
+  },
+};
+
+const TEAM_CONFIG_API_ERROR_FALLBACK: ApiErrorMappingRule = {
+  messageCode: ErrorCode.TEAM_CONFIGURATION_UNAVAILABLE,
+  message: 'Unable to load the team configuration right now.',
+};
 
 @Injectable()
 export class TeamConfigService {
@@ -12,6 +30,61 @@ export class TeamConfigService {
 
   async getConfiguration(): Promise<TeamConfigModel> {
     const teamId = this.context.getCurrentTeamId();
-    return this.game.configuration(teamId);
+    const language = this.context.language;
+
+    try {
+      const [configuration, heroCatalog, strategyCatalog] = await Promise.all([
+        this.game.configuration(teamId),
+        this.game.heroes(language),
+        this.game.strategies(language),
+      ]);
+      const { leaderId, companionIds, activeHeroIds, strategy } = configuration.configuration;
+      const memberIds = [leaderId, ...companionIds];
+
+      const members = memberIds.map((heroId) => {
+        const hero = heroCatalog.heroes.find((item) => item.id === heroId);
+        return {
+          heroId,
+          displayName: hero?.displayName ?? heroId,
+          primaryRole: hero?.roles.primary ?? '',
+          isLeader: heroId === leaderId,
+          isActive: activeHeroIds.includes(heroId),
+        };
+      });
+
+      const catalog = heroCatalog.heroes.map((hero) => ({
+        heroId: hero.id,
+        displayName: hero.displayName,
+        primaryRole: hero.roles.primary,
+        secondaryRole: hero.roles.secondary,
+        eligibility: hero.eligibility,
+        inTeam: memberIds.includes(hero.id),
+      }));
+
+      const strategies = strategyCatalog.strategies.map((definition) => ({
+        code: definition.code,
+        label: definition.label,
+        description: definition.description,
+        selected: definition.code === strategy,
+      }));
+
+      const result: TeamConfigModel = {
+        teamId: configuration.teamId,
+        leaderId,
+        strategy,
+        members,
+        catalog,
+        strategies,
+        currentAttempt: configuration.currentAttempt,
+        editability: configuration.editability,
+      };
+      return result;
+    } catch (error) {
+      ErrorUtils.mapGameApiError(
+        error,
+        TEAM_CONFIG_API_ERROR_STATUS_MAP,
+        TEAM_CONFIG_API_ERROR_FALLBACK,
+      );
+    }
   }
 }
