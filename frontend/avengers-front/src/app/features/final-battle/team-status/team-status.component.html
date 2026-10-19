@@ -1,5 +1,165 @@
-<main class="student-feature-shell">
-  <pre>{{ pageState.status }}</pre>
-  <pre>{{ pageState.error }}</pre>
-  <pre>{{ pageState.data | json }}</pre>
-</main>
+<section class="team-status">
+  <header class="team-status__header">
+    <p class="team-status__caption">{{ i18nService.t('r11.caption') }}</p>
+    <h1 class="team-status__title">{{ i18nService.t('r11.title') }}</h1>
+    <p class="team-status__subtitle">{{ i18nService.t('r11.subtitle') }}</p>
+  </header>
+
+  <app-loading-state
+    *ngIf="pageState.status === 'loading'"
+    [message]="i18nService.t('loading')"
+  ></app-loading-state>
+
+  <ng-container *ngIf="pageState.status === 'error'">
+    <app-error-state
+      [message]="pageState.error ?? i18nService.t('error')"
+      [messageCode]="pageState.errorCode ?? null"
+    ></app-error-state>
+    <button type="button" class="button button-secondary" (click)="refresh()">
+      {{ i18nService.t('retry') }}
+    </button>
+  </ng-container>
+
+  <ng-container *ngIf="pageState.status === 'data' && pageState.data as data">
+    <div class="team-status__toolbar">
+      <dl class="team-status__summary">
+        <div>
+          <dt>{{ i18nService.t('r11.phase') }}</dt>
+          <dd>{{ data.phaseLabel }}</dd>
+        </div>
+        <div>
+          <dt>{{ i18nService.t('r11.turn') }}</dt>
+          <dd>{{ data.normalTurn }}</dd>
+        </div>
+        <div *ngIf="data.outcomeCode as outcome">
+          <dt>{{ i18nService.t('r9.result') }}</dt>
+          <dd>{{ outcomeLabel(outcome) }}</dd>
+        </div>
+      </dl>
+      <button type="button" class="button button-secondary" (click)="refresh()">
+        {{ i18nService.t('r9.refresh') }}
+      </button>
+    </div>
+
+    <section
+      *ngIf="!data.player"
+      class="team-status__notice"
+      aria-labelledby="team-status-waiting"
+    >
+      <h2 id="team-status-waiting">{{ i18nService.t('r11.noBattle') }}</h2>
+      <p>{{ i18nService.t('r11.waitingForStart') }}</p>
+    </section>
+
+    <div class="team-status__sides">
+      <ng-container *ngIf="data.player as player">
+        <ng-container
+          *ngTemplateOutlet="
+            sideTemplate;
+            context: { $implicit: player, label: i18nService.t('r11.playerSide'), isPlayer: true }
+          "
+        ></ng-container>
+      </ng-container>
+      <ng-container *ngIf="data.opponent as opponent">
+        <ng-container
+          *ngTemplateOutlet="
+            sideTemplate;
+            context: { $implicit: opponent, label: i18nService.t('r11.opponentSide'), isPlayer: false }
+          "
+        ></ng-container>
+      </ng-container>
+    </div>
+  </ng-container>
+</section>
+
+<ng-template #sideTemplate let-side let-label="label" let-isPlayer="isPlayer">
+  <section
+    class="team-status__side"
+    [class.is-player]="isPlayer"
+    [attr.aria-labelledby]="side.teamId + '-title'"
+  >
+    <header class="team-status__side-header">
+      <h2 class="team-status__side-title" [id]="side.teamId + '-title'">{{ label }}</h2>
+      <p class="team-status__leader">{{ side.leaderName }}</p>
+    </header>
+
+    <dl class="team-status__facts">
+      <div>
+        <dt>{{ i18nService.t('r11.strategy') }}</dt>
+        <dd>{{ side.strategyCode }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18nService.t('r11.teamActions') }}</dt>
+        <dd>{{ side.teamActionsRemaining }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18nService.t('r11.leaderUses') }}</dt>
+        <dd>{{ side.leaderAbilityUsesRemaining }}</dd>
+      </div>
+    </dl>
+
+    <section class="team-status__group">
+      <h3>{{ i18nService.t('r11.active') }}</h3>
+      <ng-container
+        *ngTemplateOutlet="heroesTemplate; context: { $implicit: side.activeHeroes }"
+      ></ng-container>
+    </section>
+
+    <section class="team-status__group">
+      <h3>{{ i18nService.t('r11.reserve') }}</h3>
+      <ng-container
+        *ngTemplateOutlet="heroesTemplate; context: { $implicit: side.reserveHeroes }"
+      ></ng-container>
+    </section>
+  </section>
+</ng-template>
+
+<ng-template #heroesTemplate let-heroes>
+  <ul class="team-status__heroes">
+    <li
+      *ngFor="let hero of heroes; trackBy: trackByHeroId"
+      class="team-status__hero"
+      [class.is-unavailable]="hero.condition !== 'AVAILABLE'"
+    >
+      <img
+        class="team-status__portrait"
+        [src]="artwork.portraitPath(hero.heroId)"
+        [alt]="hero.displayName"
+        width="56"
+        height="56"
+        (error)="artwork.useFallback($event)"
+      />
+      <div class="team-status__hero-body">
+        <p class="team-status__hero-name">
+          <strong>{{ hero.displayName }}</strong>
+          <span class="tag">{{ conditionLabel(hero) }}</span>
+        </p>
+        <dl class="team-status__resources">
+          <div>
+            <dt>{{ i18nService.t('r11.energy') }}</dt>
+            <dd>
+              <meter
+                min="0"
+                [max]="hero.maximumEnergy"
+                [value]="hero.currentEnergy"
+                [attr.aria-label]="i18nService.t('r11.energy')"
+              ></meter>
+              <span>{{ hero.currentEnergy }} / {{ hero.maximumEnergy }}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>{{ i18nService.t('r11.abilityPoints') }}</dt>
+            <dd>
+              <meter
+                min="0"
+                [max]="hero.maximumAbilityPoints"
+                [value]="hero.currentAbilityPoints"
+                [attr.aria-label]="i18nService.t('r11.abilityPoints')"
+              ></meter>
+              <span>{{ hero.currentAbilityPoints }} / {{ hero.maximumAbilityPoints }}</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </li>
+  </ul>
+</ng-template>
