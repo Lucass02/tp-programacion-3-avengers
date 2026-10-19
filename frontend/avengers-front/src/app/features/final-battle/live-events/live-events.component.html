@@ -1,3 +1,4 @@
+
 <section class="live-events">
   <header class="live-events__header">
     <p class="live-events__caption">{{ i18nService.t('r10.caption') }}</p>
@@ -20,8 +21,9 @@
         <span>{{ i18nService.t('r10.turn', { turn: data.normalTurn }) }}</span>
       </li>
     </ul>
+    <button type="button" (click)="refresh()">{{ i18nService.t('r10.refresh') }}</button>
   </section>
-
+  
   <section *ngIf="pageState.status === 'data' && pageState.data as data" class="live-events__events"
     aria-labelledby="live-events-title">
     <h2 id="live-events-title">{{ i18nService.t('r10.events') }}</h2>

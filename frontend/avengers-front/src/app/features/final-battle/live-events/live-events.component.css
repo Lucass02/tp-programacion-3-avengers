@@ -5,3 +5,7 @@
 .student-feature-shell {
   min-height: 100%;
 }
+.live-events__events {
+  max-height: 60vh;
+  overflow-y: auto;
+}
