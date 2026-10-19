@@ -5,32 +5,82 @@
     <p class="live-events__subtitle">{{ i18nService.t('r10.subtitle') }}</p>
   </header>
 
-  <app-loading-state
-    *ngIf="pageState.status === 'loading'"
-    [message]="i18nService.t('loading')"
-  ></app-loading-state>
+  <section *ngIf="(pageState.status === 'data' || pageState.status === 'empty') && pageState.data as data"
+    class="live-events__status">
+    <ul>
+      <li>
+        <span>{{ i18nService.t('r10.status') }}</span>
+        <strong>{{ statusLabel(data.status) }}</strong>
+      </li>
+      <li>
+        <span>{{ i18nService.t('r10.phase') }}</span>
+        <strong>{{ data.phaseLabel }}</strong>
+      </li>
+      <li>
+        <span>{{ i18nService.t('r10.turn', { turn: data.normalTurn }) }}</span>
+      </li>
+    </ul>
+  </section>
 
-  <section
-    *ngIf="pageState.status === 'error' && isNoJourney"
-    class="live-events__notice"
-    aria-labelledby="live-events-no-journey"
-  >
+  <section *ngIf="pageState.status === 'data' && pageState.data as data" class="live-events__events"
+    aria-labelledby="live-events-title">
+    <h2 id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
+    <ol>
+      <li *ngFor="let event of data.events" class="live-events__event">
+        <p>
+          <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
+          <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
+        </p>
+        <p *ngFor="let line of event.lines">{{ line.text }}</p>
+        <dl>
+          <div *ngIf="event.values.actorHeroId">
+            <dt>{{ i18nService.t('r10.actor') }}</dt>
+            <dd>{{ event.values.actorHeroId }}</dd>
+          </div>
+          <div *ngIf="event.values.targetId">
+            <dt>{{ i18nService.t('r10.target') }}</dt>
+            <dd>{{ event.values.targetId }}</dd>
+          </div>
+          <div *ngIf="event.values.actionName">
+            <dt>{{ i18nService.t('r10.action') }}</dt>
+            <dd>{{ event.values.actionName }}</dd>
+          </div>
+          <div *ngIf="event.values.healing !== undefined">
+            <dt>{{ i18nService.t('r10.healing') }}</dt>
+            <dd>{{ event.values.healing }}</dd>
+          </div>
+          <div *ngIf="event.values.apChange !== undefined">
+            <dt>{{ i18nService.t('r10.apChange') }}</dt>
+            <dd>{{ event.values.apChange }}</dd>
+          </div>
+          <div *ngIf="event.values.abilityPoints !== undefined">
+            <dt>{{ i18nService.t('r10.abilityPoints') }}</dt>
+            <dd>{{ event.values.abilityPoints }}</dd>
+          </div>
+          <div *ngIf="event.values.damage !== undefined">
+            <dt>{{ i18nService.t('r10.damage') }}</dt>
+            <dd>{{ event.values.damage }}</dd>
+          </div>
+        </dl>
+      </li>
+    </ol>
+  </section>
+
+  <app-loading-state *ngIf="pageState.status === 'loading'" [message]="i18nService.t('loading')"></app-loading-state>
+
+  <section *ngIf="pageState.status === 'error' && isNoJourney" class="live-events__notice"
+    aria-labelledby="live-events-no-journey">
     <h2 id="live-events-no-journey">{{ i18nService.t('r10.noBattle') }}</h2>
     <p>{{ i18nService.t('r10.noBattleCopy') }}</p>
     <a class="button" routerLink="/journey/simulate">{{ i18nService.t('r10.simulateLink') }}</a>
   </section>
 
-   <ng-container *ngIf="pageState.status === 'error' && !isNoJourney">
-    <app-error-state
-      [message]="pageState.error ?? i18nService.t('error')"
-      [messageCode]="pageState.errorCode ?? null"
-    ></app-error-state>
+  <ng-container *ngIf="pageState.status === 'error' && !isNoJourney">
+    <app-error-state [message]="pageState.error ?? i18nService.t('error')"
+      [messageCode]="pageState.errorCode ?? null"></app-error-state>
     <button type="button" class="button button-secondary" (click)="refresh()">
       {{ i18nService.t('retry') }}
     </button>
   </ng-container>
 
-  <app-empty-state
-    *ngIf="pageState.status === 'empty'"
-    [message]="i18nService.t('r10.emptyEvents')"
-  ></app-empty-state>
+  <app-empty-state *ngIf="pageState.status === 'empty'" [message]="i18nService.t('r10.emptyEvents')"></app-empty-state>

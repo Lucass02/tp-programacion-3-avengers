@@ -27,4 +27,16 @@ export class LiveEventsComponent implements OnInit {
   ngOnInit(): void {
     this.liveEventsService.initialize();
   }
+  statusLabel(status: string): string {
+    switch (status) {
+      case 'READY':
+        return this.i18nService.t('r10.statusReady');
+      case 'ACTIVE':
+        return this.i18nService.t('r10.statusActive');
+      case 'COMPLETED':
+        return this.i18nService.t('r10.statusCompleted');
+      default:
+        return status;
+    }
+  }
 }
