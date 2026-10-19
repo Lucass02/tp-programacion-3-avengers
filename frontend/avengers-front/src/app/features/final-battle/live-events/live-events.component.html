@@ -7,28 +7,35 @@
   </header>
 
   <section *ngIf="(pageState.status === 'data' || pageState.status === 'empty') && pageState.data as data"
-    class="live-events__status">
+    class="live-events__status-box">
     <ul>
       <li>
-        <span>{{ i18nService.t('r10.status') }}</span>
-        <strong>{{ statusLabel(data.status) }}</strong>
+        <div class="live-events__status-item">
+        <span class="live-events__status-label">{{ i18nService.t('r10.status') }}</span>
+        <strong class="live-events__status-value">{{ statusLabel(data.status) }}</strong>
+        </div>
       </li>
       <li>
-        <span>{{ i18nService.t('r10.phase') }}</span>
-        <strong>{{ data.phaseLabel }}</strong>
+        <div class="live-events__status-item">
+        <span class="live-events__status-label">{{ i18nService.t('r10.phase') }}</span>
+        <strong class="live-events__status-value">{{ data.phaseLabel }}</strong>
+        </div>
       </li>
       <li>
-        <span>{{ i18nService.t('r10.turn', { turn: data.normalTurn }) }}</span>
+        <div class="live-events__status-item">
+        <span class="live-events__status-label">{{ i18nService.t('r10.turn', { turn: data.normalTurn }) }}</span>
+       </div>
       </li>
     </ul>
-    <button type="button" (click)="refresh()">{{ i18nService.t('r10.refresh') }}</button>
+    <button class="live-events__refresh-button" type="button" (click)="refresh()">{{ i18nService.t('r10.refresh') }}</button>
   </section>
   
-  <section *ngIf="pageState.status === 'data' && pageState.data as data" class="live-events__events"
+  <section *ngIf="pageState.status === 'data' && pageState.data as data"
     aria-labelledby="live-events-title">
-    <h2 id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
+    <h2 class="live-events__section-header" id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
+    <div class="live-events__events-list">
     <ol>
-      <li *ngFor="let event of data.events" class="live-events__event">
+      <li *ngFor="let event of data.events">
         <p>
           <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
           <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
@@ -66,6 +73,7 @@
         </dl>
       </li>
     </ol>
+    </div>
   </section>
 
   <app-loading-state *ngIf="pageState.status === 'loading'" [message]="i18nService.t('loading')"></app-loading-state>
