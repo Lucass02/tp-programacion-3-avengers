@@ -6,6 +6,7 @@ import {
   EncounterApi,
   KnockoutRoundApi,
   KnockoutStageCode,
+  KnockoutMatchApi
 } from './model/knockout-stage-api.interface';
 
 type RoundViewMode = 'bracket' | 'encounters';
@@ -86,15 +87,15 @@ export class KnockoutStageComponent implements OnInit {
     return encounter.encounterId;
   }
 
-  trackMatch(_index: number, match: any): number {
+  trackMatch(_index: number, match: KnockoutMatchApi): number {
     return match?.slot || _index;
   }
 
-  groupMatchesIntoPairs(matches: any[]): any[][] {
+  groupMatchesIntoPairs(matches: KnockoutMatchApi[]): KnockoutMatchApi[][] {
     if (!matches || !Array.isArray(matches)) {
       return [];
     }
-    const pairs: any[][] = [];
+    const pairs: KnockoutMatchApi[][] = [];
     for (let i = 0; i < matches.length; i += 2) {
       pairs.push(matches.slice(i, i + 2));
     }

@@ -52,7 +52,7 @@ export interface KnockoutMatchApi {
   encounterId: string;
   teamAId: string;
   teamBId: string;
-  winnerTeamId: string;
+  winnerTeamId: string | null;
   nextStageCode: KnockoutStageCode;
   nextSlot: number;
 }
