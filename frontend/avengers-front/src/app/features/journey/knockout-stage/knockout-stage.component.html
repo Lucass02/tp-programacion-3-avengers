@@ -18,49 +18,150 @@
       <section
         *ngFor="let round of pageState.data.knockout.rounds"
         class="knockout-round"
-        [ngClass]="'knockout-round--' + getStageInfo(round?.stageCode).cssClass"
+        [ngClass]="[
+          'knockout-round--' + getStageInfo(round?.stageCode).cssClass,
+          getRoundViewMode(round?.stageCode) === 'encounters' ? 'knockout-round--encounters' : '',
+        ]"
         [attr.aria-labelledby]="round?.stageCode + '-title'"
       >
         <ng-container *ngIf="round?.stageCode">
-          <h2 [id]="round.stageCode + '-title'" class="knockout-round__title">
-            {{ translate(getStageInfo(round.stageCode).titleKey, pageState.lang) }}
-          </h2>
+          <button
+            type="button"
+            [id]="round.stageCode + '-title'"
+            class="knockout-round__title knockout-round__title--toggle"
+            [class.knockout-round__title--static]="!isToggleable(round.stageCode)"
+            [attr.aria-expanded]="
+              isToggleable(round.stageCode)
+                ? getRoundViewMode(round.stageCode) === 'encounters'
+                : null
+            "
+            [attr.aria-controls]="round.stageCode + '-content'"
+            [disabled]="!isToggleable(round.stageCode)"
+            (click)="toggleRoundView(round.stageCode)"
+          >
+            <span>
+              {{ translate(getStageInfo(round.stageCode).titleKey, pageState.lang) }}
+            </span>
+            <span
+              *ngIf="isToggleable(round.stageCode)"
+              class="knockout-round__toggle-icon"
+              [class.is-open]="getRoundViewMode(round.stageCode) === 'encounters'"
+              aria-hidden="true"
+            >
+              ▾
+            </span>
+          </button>
 
-          <div class="knockout-round__matches">
-            <div class="match-pair" *ngFor="let pair of groupMatchesIntoPairs(round.matches)">
-              <div
-                class="match"
-                *ngFor="let match of pair; trackBy: trackMatch"
-                [attr.data-stage]="round.stageCode"
-                [attr.data-slot]="match?.slot"
-              >
-                <article
-                  class="match__card"
-                  [ngClass]="{ 'match__card--final': round.stageCode === 'FINAL_STAGE' }"
-                  [attr.aria-label]="'Partido ' + match.slot"
+          <div [id]="round.stageCode + '-content'" class="knockout-round__content">
+            <ng-container *ngIf="getRoundViewMode(round.stageCode) === 'bracket'">
+              <div class="knockout-round__matches">
+                <div class="match-pair" *ngFor="let pair of groupMatchesIntoPairs(round.matches)">
+                  <div
+                    class="match"
+                    *ngFor="let match of pair; trackBy: trackMatch"
+                    [attr.data-stage]="round.stageCode"
+                    [attr.data-slot]="match?.slot"
+                  >
+                    <article
+                      class="match__card"
+                      [ngClass]="{ 'match__card--final': round.stageCode === 'FINAL_STAGE' }"
+                      [attr.aria-label]="'Partido ' + match.slot"
+                    >
+                      <h3 class="match__title">Partido {{ match?.slot }}</h3>
+
+                      <div class="match__team" data-team-slot="A">
+                        <span class="match__team-name">
+                          {{ match.teamAId ? match.teamAId : 'Por definir' }}
+                        </span>
+                      </div>
+
+                      <div class="match__team" data-team-slot="B">
+                        <span class="match__team-name">
+                          {{ match.teamBId ? match.teamBId : 'Por definir' }}
+                        </span>
+                      </div>
+
+                      <p class="match__status">
+                        {{
+                          match?.winnerTeamId
+                            ? 'Finalizado'
+                            : translate('r6.pending', pageState.lang)
+                        }}
+                      </p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="getRoundViewMode(round.stageCode) === 'encounters'">
+              <div class="knockout-round__encounters">
+                <p
+                  *ngIf="getEncountersForStage(round.stageCode).length === 0"
+                  class="knockout-round__encounters-empty"
                 >
-                  <h3 class="match__title">Partido {{ match?.slot }}</h3>
+                  No hay encuentros registrados para esta etapa.
+                </p>
 
-                  <div class="match__team" data-team-slot="A">
-                    <span class="match__team-name">
-                      {{ match.teamAId ? match.teamAId : 'Por definir' }}
+                <article
+                  *ngFor="
+                    let encounter of getEncountersForStage(round.stageCode);
+                    trackBy: trackEncounter
+                  "
+                  class="encounter-card"
+                >
+                  <header class="encounter-card__header">
+                    <span class="encounter-card__id"> Encuentro {{ encounter.encounterId }} </span>
+                    <span
+                      class="encounter-card__badge"
+                      [ngClass]="
+                        encounter.winnerTeamId
+                          ? 'encounter-card__badge--done'
+                          : 'encounter-card__badge--pending'
+                      "
+                    >
+                      {{
+                        encounter.winnerTeamId
+                          ? 'Finalizado'
+                          : translate('r6.pending', pageState.lang)
+                      }}
                     </span>
-                  </div>
+                  </header>
 
-                  <div class="match__team" data-team-slot="B">
-                    <span class="match__team-name">
-                      {{ match.teamBId ? match.teamBId : 'Por definir' }}
-                    </span>
-                  </div>
+                  <div class="encounter-card__faceoff">
+                    <div
+                      class="encounter-card__team"
+                      [class.encounter-card__team--winner]="
+                        !!encounter.winnerTeamId && encounter.winnerTeamId === encounter.teamAId
+                      "
+                    >
+                      <span class="encounter-card__team-name">
+                        {{ encounter.teamAId || 'Por definir' }}
+                      </span>
+                      <span class="encounter-card__damage">
+                        {{ getDamageDealt(encounter, encounter.teamAId) }} daño
+                      </span>
+                    </div>
 
-                  <p class="match__status">
-                    {{
-                      match?.winnerTeamId ? 'Finalizado' : translate('r6.pending', pageState.lang)
-                    }}
-                  </p>
+                    <span class="encounter-card__vs">VS</span>
+
+                    <div
+                      class="encounter-card__team"
+                      [class.encounter-card__team--winner]="
+                        !!encounter.winnerTeamId && encounter.winnerTeamId === encounter.teamBId
+                      "
+                    >
+                      <span class="encounter-card__team-name">
+                        {{ encounter.teamBId || 'Por definir' }}
+                      </span>
+                      <span class="encounter-card__damage">
+                        {{ getDamageDealt(encounter, encounter.teamBId) }} daño
+                      </span>
+                    </div>
+                  </div>
                 </article>
               </div>
-            </div>
+            </ng-container>
           </div>
         </ng-container>
       </section>

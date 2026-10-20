@@ -2,7 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { KnockoutStageService } from './service/knockout-stage.service';
 import { KnockoutStageViewModel } from './model/knockout-stage-view-model.interface';
 import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18n.service';
-import { KnockoutRoundApi } from './model/knockout-stage-api.interface';
+import {
+  EncounterApi,
+  KnockoutRoundApi,
+  KnockoutStageCode,
+} from './model/knockout-stage-api.interface';
+
+type RoundViewMode = 'bracket' | 'encounters';
 
 @Component({
   selector: 'app-knockout-stage',
@@ -15,7 +21,21 @@ export class KnockoutStageComponent implements OnInit {
     private readonly knockoutstageService: KnockoutStageService,
     readonly i18nService: I18nService,
   ) {}
-  
+
+  readonly roundViewMode: Record<KnockoutStageCode, RoundViewMode> = {
+    ROUND_OF_16: 'bracket',
+    QUARTERFINAL: 'bracket',
+    SEMIFINAL: 'bracket',
+    FINAL_STAGE: 'bracket',
+  };
+
+  private readonly stageToEncounterKey: Record<KnockoutStageCode, string | null> = {
+    ROUND_OF_16: 'round-of-16',
+    QUARTERFINAL: 'quarterfinal',
+    SEMIFINAL: 'semifinal',
+    FINAL_STAGE: null,
+  };
+
   translate(
     key: AppCopyKey,
     lang: AppLanguage,
@@ -26,6 +46,44 @@ export class KnockoutStageComponent implements OnInit {
 
   ngOnInit(): void {
     this.knockoutstageService.initialize();
+  }
+
+  isToggleable(stageCode: KnockoutStageCode | undefined): boolean {
+    return !!stageCode && this.stageToEncounterKey[stageCode] !== null;
+  }
+
+  getRoundViewMode(stageCode: KnockoutStageCode | undefined): RoundViewMode {
+    return stageCode ? (this.roundViewMode[stageCode] ?? 'bracket') : 'bracket';
+  }
+
+  toggleRoundView(stageCode: KnockoutStageCode | undefined): void {
+    if (!stageCode || !this.isToggleable(stageCode)) {
+      return;
+    }
+    this.roundViewMode[stageCode] =
+      this.roundViewMode[stageCode] === 'bracket' ? 'encounters' : 'bracket';
+  }
+
+  getEncountersForStage(stageCode: KnockoutStageCode | undefined): EncounterApi[] {
+    if (!stageCode) {
+      return [];
+    }
+    const key = this.stageToEncounterKey[stageCode];
+    if (!key) {
+      return [];
+    }
+    return this.pageState.data?.encounters?.encounters?.[key] ?? [];
+  }
+
+  getDamageDealt(encounter: EncounterApi, teamId: string): number {
+    if (!teamId) {
+      return 0;
+    }
+    return encounter.damageByTeam?.find((d) => d.teamId === teamId)?.damageDealt ?? 0;
+  }
+
+  trackEncounter(_index: number, encounter: EncounterApi): string {
+    return encounter.encounterId;
   }
 
   trackMatch(_index: number, match: any): number {
@@ -67,19 +125,10 @@ export class KnockoutStageComponent implements OnInit {
   }
 
   get knockoutRounds(): KnockoutRoundApi[] {
-    const data = this.pageState.data;
-    if (!data) {
-      return [];
-    }
-    const knockout = data.knockout;
-    if (Array.isArray(knockout)) {
-      return knockout;
-    }
-    return Object.values(knockout);
+    return this.pageState.data?.knockout?.rounds || [];
   }
 
   get pageState(): KnockoutStageViewModel {
-    const data = this.knockoutstageService.getViewModel();
-    return data;
+    return this.knockoutstageService.getViewModel();
   }
 }

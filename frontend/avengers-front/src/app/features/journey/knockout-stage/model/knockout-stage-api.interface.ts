@@ -3,6 +3,7 @@ export interface KnockoutStageApi {
   groupStage: GroupStageApi;
   knockout: KnockoutApi;
   finalists: FinalistsApi;
+  encounters: EncountersApi;
 }
 
 export interface GroupStageApi {
@@ -59,3 +60,38 @@ export interface FinalistsApi {
   playerTeamId: string;
   opponentTeamId: string;
 }
+
+export interface EncountersApi {
+  attemptId: string;
+  encounters: Record<string, EncounterApi[]>
+}
+
+export interface EncounterApi {
+  encounterId: string;
+  stageId: string;
+  stageCode: string;
+  groupId: string | null;
+  teamAId: string;
+  teamBId: string;
+  winnerTeamId: string | null;
+  resolutionCode: string;
+  rivalEncounter: boolean;
+  results: EncounterResultApi[];
+  damageByTeam: TeamDamageApi[];
+}
+
+export interface EncounterResultApi {
+  teamId: string;
+  resultCode: string;
+}
+
+export interface TeamDamageApi {
+  teamId: string;
+  damageDealt: number;
+}
+
+export type StageIds =
+  | 'round-of-16'
+  | 'quarterfinal'
+  | 'semifinal'
+  | 'final_stage';

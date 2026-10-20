@@ -171,8 +171,8 @@ export class GameFeatureApiService {
     );
   }
   
-  async knockoutStage(teamId: string) {
-    return await this.api.get<KnockoutStageApi>(`/teams/${teamId}/journeys/current/stages`);
+  knockoutStage(teamId: string) {
+    return this.api.get<KnockoutStageApi>(`/teams/${teamId}/journeys/current/stages`);
   }
 
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
