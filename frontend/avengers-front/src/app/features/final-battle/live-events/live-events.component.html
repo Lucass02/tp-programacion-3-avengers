@@ -5,8 +5,8 @@
     <p class="live-events__subtitle">{{ i18nService.t('r10.subtitle') }}</p>
   </header>
 
-  <div *ngIf="(pageState.status === 'data' || pageState.status === 'empty') && pageState.data as data"
-    class="live-events__status-box">
+  <section *ngIf="(pageState.status === 'data' || pageState.status === 'empty') && pageState.data as data"
+    class="live-events__status-box" [attr.aria-label]="i18nService.t('r10.status')">
     <ul class="live-events__status-list">
       <li>
         <div class="live-events__status-item">
@@ -28,7 +28,7 @@
     </ul>
     <button class="live-events__refresh-button" type="button" (click)="refresh()">{{ i18nService.t('r10.refresh')
       }}</button>
-  </div>
+  </section>
 
   <section *ngIf="pageState.status === 'data' && pageState.data as data" aria-labelledby="live-events-title">
     <h2 class="live-events__section-header" id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
