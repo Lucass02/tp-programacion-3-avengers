@@ -15,6 +15,7 @@ export interface LiveEventApi {
 }
 export interface LiveEventsApi {
   status: string;
+  outcomeCode: string | null;
   phaseLabel: string;
   normalTurn: number;
   turnState: string;

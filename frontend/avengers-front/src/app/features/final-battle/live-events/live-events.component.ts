@@ -39,4 +39,16 @@ export class LiveEventsComponent implements OnInit {
         return status;
     }
   }
+  outcomeLabel(outcomeCode: string): string {
+    switch (outcomeCode) {
+      case 'VICTORY':
+        return this.i18nService.t('r10.victory');
+      case 'DEFEAT':
+        return this.i18nService.t('r10.defeat');
+      case 'ABANDON':
+        return this.i18nService.t('r10.abandon');
+      default:
+        return outcomeCode;
+    }
+  }
 }

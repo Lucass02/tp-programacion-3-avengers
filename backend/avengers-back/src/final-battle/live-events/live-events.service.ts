@@ -16,7 +16,7 @@ export class LiveEventsService {
   async getLiveEvents(): Promise<LiveEventsModel> {
     const teamId = this.context.getCurrentTeamId();
     const language = this.context.language;
-    const [stage, events] = await Promise.all([
+    const [stage, events,] = await Promise.all([
       this.game.finalStage(teamId, language),
       this.game.finalStageEvents(teamId, language)
     ]);
