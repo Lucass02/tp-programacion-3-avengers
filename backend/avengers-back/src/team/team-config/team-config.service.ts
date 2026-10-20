@@ -4,6 +4,7 @@ import { ApiErrorMappingRule, ApiErrorStatusMap, ErrorUtils } from '../../basic/
 import { GameFeatureApiService } from '../../basic/game-feature-api.service';
 import { ApplicationContextService } from '../../basic/services/application-context.service';
 import { TeamConfigModel } from './model/team-config.model';
+import { TeamConfigQueryRequest } from './request/team-config-query.request';
 
 const TEAM_CONFIG_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
   [HttpStatus.NOT_FOUND]: {
@@ -28,9 +29,12 @@ export class TeamConfigService {
     private readonly game: GameFeatureApiService,
   ) {}
 
-  async getConfiguration(): Promise<TeamConfigModel> {
+  async getConfiguration(request: TeamConfigQueryRequest): Promise<TeamConfigModel> {
     const teamId = this.context.getCurrentTeamId();
     const language = this.context.language;
+    const searchTerm = request.searchTerm?.trim() ?? '';
+    const normalizedSearchTerm = searchTerm.toLocaleLowerCase();
+    const role = request.role ?? 'ALL';
 
     try {
       const [configuration, heroCatalog, strategyCatalog] = await Promise.all([
@@ -61,6 +65,16 @@ export class TeamConfigService {
         inTeam: memberIds.includes(hero.id),
       }));
 
+      const filteredCatalog = catalog.filter((hero) => {
+        const matchesSearch =
+          !normalizedSearchTerm ||
+          hero.displayName.toLocaleLowerCase().includes(normalizedSearchTerm) ||
+          hero.heroId.toLocaleLowerCase().includes(normalizedSearchTerm);
+        const matchesRole =
+          role === 'ALL' || hero.primaryRole === role || hero.secondaryRole === role;
+        return matchesSearch && matchesRole;
+      });
+
       const strategies = strategyCatalog.strategies.map((definition) => ({
         code: definition.code,
         label: definition.label,
@@ -73,7 +87,10 @@ export class TeamConfigService {
         leaderId,
         strategy,
         members,
-        catalog,
+        catalog: filteredCatalog,
+        totalHeroes: heroCatalog.count,
+        visibleHeroes: filteredCatalog.length,
+        appliedFilters: { searchTerm, role },
         strategies,
         currentAttempt: configuration.currentAttempt,
         editability: configuration.editability,

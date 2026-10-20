@@ -6,6 +6,9 @@ export interface TeamConfigModel {
   strategy: CombatStrategy;
   members: TeamMemberModel[];
   catalog: CatalogHeroModel[];
+  totalHeroes: number;
+  visibleHeroes: number;
+  appliedFilters: { searchTerm: string; role: string };
   strategies: StrategyOptionModel[];
   currentAttempt: TeamConfigAttemptModel | null;
   editability: TeamConfigEditabilityModel;
