@@ -20,7 +20,7 @@ export class KnockoutStageService {
     const [stage, encounters, teamNames] = await Promise.all([
       this.game.knockoutStage(teamId),
       this.getEncounters(),
-      this.getTeamNames(teamId),
+      this.getTeamNames(teamId).catch(() => ({} as Record<string, string>)),
     ]);
 
     const apiResult: KnockoutStageApiProcessed = {

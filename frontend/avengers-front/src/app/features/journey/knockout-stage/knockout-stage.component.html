@@ -112,7 +112,7 @@
                   *ngIf="getEncountersForStage(round.stageCode).length === 0"
                   class="knockout-round__encounters-empty"
                 >
-                  No hay encuentros registrados para esta etapa.
+                  {{ translate('r6.noEncounters', pageState.lang) }}
                 </p>
 
                 <article
@@ -255,6 +255,6 @@
 
   <app-empty-state
     *ngIf="pageState.status === 'empty'"
-    [message]="i18nService.t('empty')"
+    [message]="translate('r6.noJourneyCopy', pageState.lang)"
   ></app-empty-state>
 </main>
