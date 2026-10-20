@@ -158,6 +158,12 @@
   justify-content: center;
 }
 
+.match-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 .match__card {
   background-color: var(--bg-panel);
   border: 1px solid var(--border-color);
