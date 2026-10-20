@@ -4,6 +4,7 @@ export interface KnockoutStageApi {
   knockout: KnockoutApi;
   finalists: FinalistsApi;
   encounters: EncountersApi;
+  teamNames: Record<string, string>;
 }
 
 export interface GroupStageApi {

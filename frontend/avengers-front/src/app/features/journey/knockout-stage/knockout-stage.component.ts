@@ -131,4 +131,20 @@ export class KnockoutStageComponent implements OnInit {
   get pageState(): KnockoutStageViewModel {
     return this.knockoutstageService.getViewModel();
   }
+
+  getTeamName(teamId: string | null | undefined): string {
+    if (!teamId) {
+      return 'Por definir';
+    }
+    return this.pageState.data?.teamNames?.[teamId] ?? teamId;
+  }
+
+  private readonly PLAYER_TEAM_NAME = 'Jean Grey Team';
+
+  isPlayerTeam(teamId: string | null | undefined): boolean {
+    if (!teamId) {
+      return false;
+    }
+    return this.pageState.data?.teamNames?.[teamId] === this.PLAYER_TEAM_NAME;
+  }
 }

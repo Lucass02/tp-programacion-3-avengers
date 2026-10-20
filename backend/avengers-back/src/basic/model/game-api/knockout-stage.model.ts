@@ -10,7 +10,8 @@ export interface KnockoutStageApiProcessed {
   groupStage: GroupApi[];
   knockout: KnockoutRoundApi[];
   finalists: FinalistsApi;
-  encounters: EncountersApi
+  encounters: EncountersApi;
+  teamNames: Record<string, string>;
 }
 
 export interface GroupApi {

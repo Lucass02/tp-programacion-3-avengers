@@ -71,13 +71,25 @@
 
                       <div class="match__team" data-team-slot="A">
                         <span class="match__team-name">
-                          {{ match.teamAId ? match.teamAId : 'Por definir' }}
+                          {{ getTeamName(match.teamAId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(match.teamAId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
                         </span>
                       </div>
 
                       <div class="match__team" data-team-slot="B">
                         <span class="match__team-name">
-                          {{ match.teamBId ? match.teamBId : 'Por definir' }}
+                          {{ getTeamName(match.teamBId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(match.teamBId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
                         </span>
                       </div>
 
@@ -135,8 +147,16 @@
                         !!encounter.winnerTeamId && encounter.winnerTeamId === encounter.teamAId
                       "
                     >
-                      <span class="encounter-card__team-name">
-                        {{ encounter.teamAId || 'Por definir' }}
+                      <span class="encounter-card__team-label">
+                        <span class="encounter-card__team-name">
+                          {{ getTeamName(encounter.teamAId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(encounter.teamAId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
+                        </span>
                       </span>
                       <span class="encounter-card__damage">
                         {{ getDamageDealt(encounter, encounter.teamAId) }} daño
@@ -151,8 +171,16 @@
                         !!encounter.winnerTeamId && encounter.winnerTeamId === encounter.teamBId
                       "
                     >
-                      <span class="encounter-card__team-name">
-                        {{ encounter.teamBId || 'Por definir' }}
+                      <span class="encounter-card__team-label">
+                        <span class="encounter-card__team-name">
+                          {{ getTeamName(encounter.teamBId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(encounter.teamBId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
+                        </span>
                       </span>
                       <span class="encounter-card__damage">
                         {{ getDamageDealt(encounter, encounter.teamBId) }} daño
@@ -182,13 +210,25 @@
 
               <div class="match__team" data-team-slot="A">
                 <span class="match__team-name">
-                  {{ pageState.data.finalists.playerTeamId }}
+                  {{ getTeamName(pageState.data.finalists.playerTeamId) }}
+                </span>
+                <span
+                  *ngIf="isPlayerTeam(pageState.data.finalists.playerTeamId)"
+                  class="team-badge team-badge--player"
+                >
+                  {{ translate('r6.yourTeam', pageState.lang) }}
                 </span>
               </div>
 
               <div class="match__team" data-team-slot="B">
                 <span class="match__team-name">
-                  {{ pageState.data.finalists.opponentTeamId }}
+                  {{ getTeamName(pageState.data.finalists.opponentTeamId) }}
+                </span>
+                <span
+                  *ngIf="isPlayerTeam(pageState.data.finalists.opponentTeamId)"
+                  class="team-badge team-badge--player"
+                >
+                  {{ translate('r6.yourTeam', pageState.lang) }}
                 </span>
               </div>
 
