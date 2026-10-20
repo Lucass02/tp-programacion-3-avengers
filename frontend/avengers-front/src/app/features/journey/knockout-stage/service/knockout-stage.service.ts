@@ -4,6 +4,7 @@ import { BaseApiService } from '../../../../core/services/base-api.service';
 import { AppContextService } from '../../../../core/services/app-context.service';
 import { KnockoutStageViewModel } from '../model/knockout-stage-view-model.interface';
 import { ApiError, toApiError } from '../../../../core/models/api-error.interface';
+import { KnockoutStageApi } from '../model/knockout-stage-api.interface';
 
 @Injectable({ providedIn: 'root' })
 export class KnockoutStageService extends BaseApiService {
@@ -32,13 +33,13 @@ export class KnockoutStageService extends BaseApiService {
     this.pageState.error = null;
     this.pageState.errorCode = null;
     
-    this.getData<any>('/journey/knockout-stage')
+    this.getData<KnockoutStageApi>('/journey/knockout-stage')
     .subscribe({
       next: (data) => {
         this.pageState.data = data;
         this.pageState.status = 'data';
       },
-      error: (error: unknown) => {
+      error: (error) => {
         const apiError: ApiError = toApiError(error);
         this.pageState.status = 'error';
         this.pageState.error = apiError.message;

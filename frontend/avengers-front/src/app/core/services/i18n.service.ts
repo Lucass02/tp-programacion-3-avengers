@@ -198,6 +198,7 @@ export type AppCopyKey =
   | 'r6.noJourney'
   | 'r6.noJourneyCopy'
   | 'r6.simulateLink'
+  |'r6.noEncounters'
   | 'r6.stages'
   | 'r6.roundOf16'
   | 'r6.quarterfinal'
@@ -644,6 +645,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r6.noJourney': 'NO CURRENT JOURNEY',
     'r6.noJourneyCopy': 'Simulate a Journey to view its Knockout Stage.',
     'r6.simulateLink': 'SIMULATE JOURNEY',
+    'r6.noEncounters' : 'No encounters registered for this stage.',
     'r6.stages': 'Knockout stages',
     'r6.roundOf16': 'ROUND OF 16',
     'r6.quarterfinal': 'QUARTERFINALS',
@@ -1090,6 +1092,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r6.noJourney': 'NO HAY UN CAMINO ACTUAL',
     'r6.noJourneyCopy': 'Simulá un Camino para consultar su Fase Eliminatoria.',
     'r6.simulateLink': 'SIMULAR BATALLAS',
+    'r6.noEncounters' : 'No hay encuentros registrados para esta etapa.',
     'r6.stages': 'Etapas eliminatorias',
     'r6.roundOf16': 'OCTAVOS DE FINAL',
     'r6.quarterfinal': 'CUARTOS DE FINAL',
