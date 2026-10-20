@@ -22,6 +22,7 @@ export class LiveEventsService {
     ]);
     return {
       status: stage.status,
+      outcomeCode: stage.completion?.outcomeCode ?? null,
       phaseLabel: stage.phaseLabel,
       normalTurn: stage.normalTurn,
       turnState: stage.turnState,

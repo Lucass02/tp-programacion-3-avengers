@@ -14,7 +14,8 @@ export interface  FinalStageApi {
 }
 export interface FinalStageCompletionApi {
   outcomeCode: string;
-  terminalReasonCode: string;
+  endingCode: string;
+  terminalReasonCode: string | null;
   endingEventSequences: number[];
 }
 export interface FinalStageEventsApi {

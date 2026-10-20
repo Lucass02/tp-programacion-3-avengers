@@ -15,6 +15,7 @@ export interface LiveEventModel {
 }
 export interface LiveEventsModel {
   status: string;
+  outcomeCode: string | null;
   phaseLabel: string;
   normalTurn: number;
   turnState: string;
