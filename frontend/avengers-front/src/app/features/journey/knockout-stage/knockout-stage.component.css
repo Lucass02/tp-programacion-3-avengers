@@ -21,7 +21,6 @@
   box-sizing: border-box;
   display: flex;
   justify-content: center;
-  background-color: var(--bg-main);
 }
 
 .r6-header {
@@ -145,11 +144,12 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  display: block;
+  display: flexbox;
   flex-direction: column;
   justify-content: space-around;
   flex-grow: 1;
   gap: 2rem;
+  position: relative;
 }
 
 .match {
@@ -232,6 +232,17 @@
   letter-spacing: 0.5px;
 }
 
+.knockout-round:not(.knockout-round--final):not(.knockout-round--encounters) .knockout-round__matches::after {
+  content: '';
+  position: absolute;
+  right: -1.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--line-color);
+  z-index: 1;
+}
+
 .knockout-round:not(.knockout-round--final) .match::after {
   content: '';
   position: absolute;
@@ -239,17 +250,6 @@
   top: 50%;
   width: 1.5rem;
   height: 2px;
-  background-color: var(--line-color);
-  z-index: 1;
-}
-
-.knockout-round:not(.knockout-round--final):not(.knockout-round--encounters)::after {
-  content: '';
-  position: absolute;
-  right: -1.5rem;
-  top: 5vh;
-  bottom: 1vh;
-  width: 2px;
   background-color: var(--line-color);
   z-index: 1;
 }
@@ -462,7 +462,7 @@ app-empty-state {
     width: 1rem;
   }
 
-  .knockout-round:not(.knockout-round--final):not(.knockout-round--encounters)::after {
+  .knockout-round:not(.knockout-round--final):not(.knockout-round--encounters) .knockout-round__matches::after {
     right: -1rem;
   }
 }
