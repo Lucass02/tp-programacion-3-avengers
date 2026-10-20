@@ -8,7 +8,7 @@
 
   <section *ngIf="(pageState.status === 'data' || pageState.status === 'empty') && pageState.data as data"
     class="live-events__status-box">
-    <ul>
+    <ul class="live-events__status-list">
       <li>
         <div class="live-events__status-item">
         <span class="live-events__status-label">{{ i18nService.t('r10.status') }}</span>
@@ -33,15 +33,14 @@
   <section *ngIf="pageState.status === 'data' && pageState.data as data"
     aria-labelledby="live-events-title">
     <h2 class="live-events__section-header" id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
-    <div class="live-events__events-list">
-    <ol>
-      <li *ngFor="let event of data.events">
-        <p>
+    <ol class="live-events__events-list">
+      <li class="live-events__event" *ngFor="let event of data.events">
+        <p class="live-events__event-head">
           <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
           <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
         </p>
-        <p *ngFor="let line of event.lines">{{ line.text }}</p>
-        <dl>
+        <p class="live-events__line" *ngFor="let line of event.lines">{{ line.text }}</p>
+        <dl class="live-events__values">
           <div *ngIf="event.values.actorHeroId">
             <dt>{{ i18nService.t('r10.actor') }}</dt>
             <dd>{{ event.values.actorHeroId }}</dd>
@@ -73,7 +72,6 @@
         </dl>
       </li>
     </ol>
-    </div>
   </section>
 
   <app-loading-state *ngIf="pageState.status === 'loading'" [message]="i18nService.t('loading')"></app-loading-state>
