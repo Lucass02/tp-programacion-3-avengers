@@ -34,10 +34,12 @@ export class LiveEventsService {
     const teamId = this.context.getCurrentTeamId();
     const language = this.context.language;
     try {
-      const [stage, events] = await Promise.all([
+      const [stage, events, catalog] = await Promise.all([
         this.game.finalStage(teamId, language),
-        this.game.finalStageEvents(teamId, language)
+        this.game.finalStageEvents(teamId, language),
+        this.game.heroes(language)
       ]);
+      const heroNames = new Map(catalog.heroes.map((hero) => [hero.id, hero.displayName]));
       return {
         status: stage.status,
         outcomeCode: stage.completion?.outcomeCode ?? null,
@@ -52,7 +54,9 @@ export class LiveEventsService {
           messageCode: event.messageCode,
           lines: event.narrative?.lines ?? [],
           values: {
+            actorName: this.heroName(event.values.actorHeroId, heroNames),
             actorHeroId: event.values.actorHeroId,
+            targetName: this.heroName(event.values.targetId, heroNames),
             targetId: event.values.targetId,
             amount: event.values.amount,
             damage: event.values.damage,
@@ -71,5 +75,11 @@ export class LiveEventsService {
         LIVE_EVENTS_API_ERROR_FALLBACK,
       );
     }
+  }
+  private heroName(id: string | undefined, names: Map<string, string>): string | undefined {
+    if (!id) {
+      return undefined;
+    }
+    return names.get(id) ?? id;
   }
 }

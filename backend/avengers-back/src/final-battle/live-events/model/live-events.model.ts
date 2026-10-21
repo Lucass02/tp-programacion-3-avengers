@@ -23,7 +23,9 @@ export interface LiveEventsModel {
 }
 export interface LiveEventValuesModel {
   actorHeroId?: string;
+  actorName?: string;
   targetId?: string;
+  targetName?: string;
   amount?: number;
   damage?: number;
   healing?: number;
