@@ -14,8 +14,8 @@
           <strong class="live-events__status-value">{{ statusLabel(data.status) }}</strong>
         </div>
       </li>
-       <li>
-        <div *ngIf="data.outcomeCode" class="live-events__status-item">
+       <li *ngIf="data.outcomeCode">
+        <div class="live-events__status-item">
           <span class="live-events__status-label">{{ i18nService.t('r10.result') }}</span>
           <strong class="live-events__status-value">{{ outcomeLabel(data.outcomeCode) }}</strong>
         </div>

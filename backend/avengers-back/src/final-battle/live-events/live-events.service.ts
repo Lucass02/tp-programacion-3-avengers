@@ -1,8 +1,25 @@
 import { ApplicationContextService } from '../../basic/services/application-context.service';
-import { Injectable } from '@nestjs/common';
-
+import { Injectable, HttpStatus } from '@nestjs/common';
+import { ErrorCode } from '../../basic/error/error-code.enum';
+import { ApiErrorMappingRule, ApiErrorStatusMap, ErrorUtils } from '../../basic/error/error.utils';
 import { GameFeatureApiService } from '../../basic/game-feature-api.service';
 import { LiveEventsModel } from './model/live-events.model';
+
+const LIVE_EVENTS_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
+  [HttpStatus.NOT_FOUND]: {
+    messageCode: ErrorCode.FINAL_STAGE_UNAVAILABLE,
+    message: 'Live Events are not available right now.',
+  },
+  [HttpStatus.CONFLICT]: {
+    messageCode: ErrorCode.FINAL_STAGE_UNAVAILABLE,
+    message: 'Live Events are not available right now.',
+  },
+};
+
+const LIVE_EVENTS_API_ERROR_FALLBACK: ApiErrorMappingRule = {
+  messageCode: ErrorCode.FINAL_STAGE_UNAVAILABLE,
+  message: 'Unable to load the live events right now.',
+};
 
 
 @Injectable()
@@ -16,34 +33,43 @@ export class LiveEventsService {
   async getLiveEvents(): Promise<LiveEventsModel> {
     const teamId = this.context.getCurrentTeamId();
     const language = this.context.language;
-    const [stage, events,] = await Promise.all([
-      this.game.finalStage(teamId, language),
-      this.game.finalStageEvents(teamId, language)
-    ]);
-    return {
-      status: stage.status,
-      outcomeCode: stage.completion?.outcomeCode ?? null,
-      phaseLabel: stage.phaseLabel,
-      normalTurn: stage.normalTurn,
-      turnState: stage.turnState,
-      events: events.events.map((event) => ({
-        sequence: event.sequence,
-        turn: event.turn,
-        phase: event.phase,
-        eventCode: event.eventCode,
-        messageCode: event.messageCode,
-        lines: event.narrative?.lines ?? [],
-        values: {
-          actorHeroId: event.values.actorHeroId,
-          targetId: event.values.targetId,
-          amount: event.values.amount,
-          damage: event.values.damage,
-          healing: event.values.healing,
-          apChange: event.values.apChange,
-          abilityPoints: event.values.abilityPoints,
-          actionName: event.values.actionName,
-      }
-      })),
-    };
+    try {
+      const [stage, events] = await Promise.all([
+        this.game.finalStage(teamId, language),
+        this.game.finalStageEvents(teamId, language)
+      ]);
+      return {
+        status: stage.status,
+        outcomeCode: stage.completion?.outcomeCode ?? null,
+        phaseLabel: stage.phaseLabel,
+        normalTurn: stage.normalTurn,
+        turnState: stage.turnState,
+        events: events.events.map((event) => ({
+          sequence: event.sequence,
+          turn: event.turn,
+          phase: event.phase,
+          eventCode: event.eventCode,
+          messageCode: event.messageCode,
+          lines: event.narrative?.lines ?? [],
+          values: {
+            actorHeroId: event.values.actorHeroId,
+            targetId: event.values.targetId,
+            amount: event.values.amount,
+            damage: event.values.damage,
+            healing: event.values.healing,
+            apChange: event.values.apChange,
+            abilityPoints: event.values.abilityPoints,
+            actionName: event.values.actionName,
+          }
+        })),
+      };
+    }
+    catch (error) {
+      ErrorUtils.mapGameApiError(
+        error,
+        LIVE_EVENTS_API_ERROR_STATUS_MAP,
+        LIVE_EVENTS_API_ERROR_FALLBACK,
+      );
+    }
   }
 }
