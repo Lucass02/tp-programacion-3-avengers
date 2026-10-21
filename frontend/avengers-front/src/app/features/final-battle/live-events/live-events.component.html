@@ -50,19 +50,20 @@
         <div class="live-events__event-top">
           <p class="live-events__event-head">
             <span class="live-events__tag-turn">{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
+            <span class="live-events__tag" [attr.title]="i18nService.t('r10.eventType')">{{ event.eventCode }}</span>
           </p>
           <dl class="live-events__values">
-            <div *ngIf="event.values.actorName">
+            <div *ngIf="event.values.actorName" class="live-events__value--actor">
               <dt>{{ i18nService.t('r10.actor') }}</dt>
               <dd>{{ event.values.actorName }}</dd>
             </div>
-            <div *ngIf="event.values.targetName">
-              <dt>{{ i18nService.t('r10.target') }}</dt>
-              <dd>{{ event.values.targetName }}</dd>
-            </div>
-            <div *ngIf="event.values.actionName">
+            <div *ngIf="event.values.actionName" class="live-events__value--action">
               <dt>{{ i18nService.t('r10.action') }}</dt>
               <dd>{{ event.values.actionName }}</dd>
+            </div>
+            <div *ngIf="event.values.targetName" class="live-events__value--target">
+              <dt>{{ i18nService.t('r10.target') }}</dt>
+              <dd>{{ event.values.targetName }}</dd>
             </div>
             <div *ngIf="event.values.healing !== undefined" class="live-events__value--healing">
               <dt>{{ i18nService.t('r10.healing') }}</dt>
@@ -81,9 +82,6 @@
               <dd>{{ event.values.damage }}</dd>
             </div>
           </dl>
-          <p class="live-events__event-head">
-            <span class="live-events__tag" [attr.title]="i18nService.t('r10.eventType')">{{ event.eventCode }}</span>
-          </p>
         </div>
         <p class="live-events__line" *ngFor="let line of event.lines"><strong class="live-events__speaker"
             *ngIf="line.speakerName">{{ line.speakerName }}:</strong>
