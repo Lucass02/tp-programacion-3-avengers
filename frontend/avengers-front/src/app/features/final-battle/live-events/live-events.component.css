@@ -229,3 +229,21 @@
   padding: 0.1rem 0.5rem;
   border-radius: 2px;
 }
+
+.live-events__jump-button {
+  display: block;
+  margin: 0;
+  background-color: #111c33;
+  color: #e2e8f0;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  padding: 0.35rem 1rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.live-events__actions {
+  display: flex;
+  gap: 0.5rem;
+}

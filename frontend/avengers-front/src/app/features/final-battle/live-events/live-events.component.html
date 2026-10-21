@@ -32,13 +32,20 @@
         </div>
       </li>
     </ul>
-    <button class="live-events__refresh-button" type="button" (click)="refresh()">{{ i18nService.t('r10.refresh')
-      }}</button>
+    <div class="live-events__actions">
+      <button *ngIf="pageState.status === 'data'" type="button" class="live-events__jump-button"
+        (click)="scrollToEnd()">
+        {{ i18nService.t('r10.goToEnd') }}
+      </button>
+      <button class="live-events__refresh-button" type="button" (click)="refresh()">
+        {{ i18nService.t('r10.refresh') }}
+      </button>
+    </div>
   </section>
 
   <section *ngIf="pageState.status === 'data' && pageState.data as data" aria-labelledby="live-events-title">
     <h2 class="live-events__section-header" id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
-    <ol class="live-events__events-list">
+    <ol #lista class="live-events__events-list">
       <li class="live-events__event" *ngFor="let event of data.events; trackBy: trackBySequence">
         <div class="live-events__event-top">
           <p class="live-events__event-head">
@@ -57,24 +64,24 @@
               <dt>{{ i18nService.t('r10.action') }}</dt>
               <dd>{{ event.values.actionName }}</dd>
             </div>
-            <div *ngIf="event.values.healing !== undefined" class="live-events__value--healing dd">
+            <div *ngIf="event.values.healing !== undefined" class="live-events__value--healing">
               <dt>{{ i18nService.t('r10.healing') }}</dt>
               <dd>{{ event.values.healing }}</dd>
             </div>
-            <div *ngIf="event.values.apChange !== undefined" class="live-events__value--ap dd">
+            <div *ngIf="event.values.apChange !== undefined" class="live-events__value--ap">
               <dt>{{ i18nService.t('r10.apChange') }}</dt>
               <dd>{{ event.values.apChange }}</dd>
             </div>
-            <div *ngIf="event.values.abilityPoints !== undefined" class="live-events__value--ap dd">
+            <div *ngIf="event.values.abilityPoints !== undefined" class="live-events__value--ap">
               <dt>{{ i18nService.t('r10.abilityPoints') }}</dt>
               <dd>{{ event.values.abilityPoints }}</dd>
             </div>
-            <div *ngIf="event.values.damage !== undefined" class="live-events__value--damage dd">
+            <div *ngIf="event.values.damage !== undefined" class="live-events__value--damage">
               <dt>{{ i18nService.t('r10.damage') }}</dt>
               <dd>{{ event.values.damage }}</dd>
             </div>
           </dl>
-           <p class="live-events__event-head">
+          <p class="live-events__event-head">
             <span class="live-events__tag" [attr.title]="i18nService.t('r10.eventType')">{{ event.eventCode }}</span>
           </p>
         </div>
