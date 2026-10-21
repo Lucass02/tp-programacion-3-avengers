@@ -1,0 +1,50 @@
+{
+  "serverTime": "2026-10-21T13:19:08.777Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "f1094f6a-374c-444f-bba5-6fd06edc979f",
+    "variant": "TOURNAMENT_FINAL",
+    "status": "READY",
+    "phase": "TOURNAMENT_FINAL",
+    "phaseLabel": "Final del Torneo",
+    "normalTurn": 0,
+    "turnState": "AWAITING_START",
+    "completion": null,
+    "player": {
+      "teamId": "jean-grey",
+      "teamName": "Jean Grey Team",
+      "leaderId": "",
+      "strategyCode": "",
+      "strategyLabel": "",
+      "synergyCode": "",
+      "teamActionsRemaining": 0,
+      "leaderAbilityUsesRemaining": 0,
+      "strategyChangesRemaining": 0,
+      "heroes": [],
+      "vacantActiveHeroIds": []
+    },
+    "opponent": {
+      "teamId": "generated-08",
+      "teamName": "Rocket Raccoon Team",
+      "leaderId": "",
+      "strategyCode": "",
+      "strategyLabel": "",
+      "synergyCode": "",
+      "teamActionsRemaining": 0,
+      "leaderAbilityUsesRemaining": 0,
+      "strategyChangesRemaining": 0,
+      "heroes": [],
+      "vacantActiveHeroIds": []
+    },
+    "doom": null,
+    "opponentAlignmentCode": null,
+    "revealEventSequence": null,
+    "actions": [],
+    "inventory": [],
+    "events": []
+  }
+}
