@@ -41,40 +41,42 @@
     <ol class="live-events__events-list">
       <li class="live-events__event" *ngFor="let event of data.events">
         <div class="live-events__event-top">
-        <p class="live-events__event-head">
-          <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
-          <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
-        </p>
-        <dl class="live-events__values">
-          <div *ngIf="event.values.actorName">
-            <dt>{{ i18nService.t('r10.actor') }}</dt>
-            <dd>{{ event.values.actorName }}</dd>
-          </div>
-          <div *ngIf="event.values.targetName">
-            <dt>{{ i18nService.t('r10.target') }}</dt>
-            <dd>{{ event.values.targetName }}</dd>
-          </div>
-          <div *ngIf="event.values.actionName">
-            <dt>{{ i18nService.t('r10.action') }}</dt>
-            <dd>{{ event.values.actionName }}</dd>
-          </div>
-          <div *ngIf="event.values.healing !== undefined">
-            <dt>{{ i18nService.t('r10.healing') }}</dt>
-            <dd>{{ event.values.healing }}</dd>
-          </div>
-          <div *ngIf="event.values.apChange !== undefined">
-            <dt>{{ i18nService.t('r10.apChange') }}</dt>
-            <dd>{{ event.values.apChange }}</dd>
-          </div>
-          <div *ngIf="event.values.abilityPoints !== undefined">
-            <dt>{{ i18nService.t('r10.abilityPoints') }}</dt>
-            <dd>{{ event.values.abilityPoints }}</dd>
-          </div>
-          <div *ngIf="event.values.damage !== undefined">
-            <dt>{{ i18nService.t('r10.damage') }}</dt>
-            <dd>{{ event.values.damage }}</dd>
-          </div>
-        </dl>
+          <p class="live-events__event-head">
+            <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
+          </p>
+          <dl class="live-events__values">
+            <div *ngIf="event.values.actorName">
+              <dt>{{ i18nService.t('r10.actor') }}</dt>
+              <dd>{{ event.values.actorName }}</dd>
+            </div>
+            <div *ngIf="event.values.targetName">
+              <dt>{{ i18nService.t('r10.target') }}</dt>
+              <dd>{{ event.values.targetName }}</dd>
+            </div>
+            <div *ngIf="event.values.actionName">
+              <dt>{{ i18nService.t('r10.action') }}</dt>
+              <dd>{{ event.values.actionName }}</dd>
+            </div>
+            <div *ngIf="event.values.healing !== undefined">
+              <dt>{{ i18nService.t('r10.healing') }}</dt>
+              <dd>{{ event.values.healing }}</dd>
+            </div>
+            <div *ngIf="event.values.apChange !== undefined">
+              <dt>{{ i18nService.t('r10.apChange') }}</dt>
+              <dd>{{ event.values.apChange }}</dd>
+            </div>
+            <div *ngIf="event.values.abilityPoints !== undefined">
+              <dt>{{ i18nService.t('r10.abilityPoints') }}</dt>
+              <dd>{{ event.values.abilityPoints }}</dd>
+            </div>
+            <div *ngIf="event.values.damage !== undefined">
+              <dt>{{ i18nService.t('r10.damage') }}</dt>
+              <dd>{{ event.values.damage }}</dd>
+            </div>
+          </dl>
+           <p class="live-events__event-head">
+            <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
+          </p>
         </div>
         <p class="live-events__line" *ngFor="let line of event.lines"><strong class="live-events__speaker"
             *ngIf="line.speakerName">{{ line.speakerName }}:</strong>
