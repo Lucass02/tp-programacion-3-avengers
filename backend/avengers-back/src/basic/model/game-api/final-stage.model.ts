@@ -1,4 +1,4 @@
-export interface FinalStageApi {
+export interface  FinalStageApi {
   variant: string;
   attemptId: string;
   status: string;
@@ -14,7 +14,8 @@ export interface FinalStageApi {
 }
 export interface FinalStageCompletionApi {
   outcomeCode: string;
-  terminalReasonCode: string;
+  endingCode: string;
+  terminalReasonCode: string | null;
   endingEventSequences: number[];
 }
 export interface FinalStageEventsApi {
@@ -28,7 +29,8 @@ export interface FinalStageEventApi {
   phase: string;
   eventCode: string;
   messageCode: string;
-  narrative: FinalStageNarrativeApi;
+  values: FinalStageEventValuesApi;
+  narrative: FinalStageNarrativeApi | null;
 }
 export interface FinalStageNarrativeApi {
   lines: FinalStageNarrativeLineApi[];
@@ -38,4 +40,32 @@ export interface FinalStageNarrativeLineApi {
   speakerId: string | null;
   text: string;
   lineSequence: number;
+}
+
+export interface FinalStageEventValuesApi {
+  actorIdentityId?: string;
+  actorHeroId?: string;
+  actorSideCode?: string;
+  targetHeroIds?: string[];
+  targetId?: string;
+  targetHeroId?: string;
+  amount?: number;
+  damage?: number;
+  healing?: number;
+  apChange?: number;
+  abilityPoints?: number;
+  energy?: number;
+  actionName?: string;
+  actionCode?: string;
+  strategyCode?: string;
+  itemName?: string;
+  effectCode?: string;
+  statCode?: string;
+  targetSideCode?: string;
+  previousIdentityId?: string;
+  speakerTeamId?: string;
+  playerTeamId?: string;
+  opponentTeamId?: string;
+  alignmentCode?: string;
+  nextNormalTurn?: number;
 }
