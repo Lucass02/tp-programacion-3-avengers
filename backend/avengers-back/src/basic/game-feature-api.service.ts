@@ -21,6 +21,7 @@ import { TeamConfigurationReadApi } from './model/game-api/team-configuration.mo
 import { FinalStageApi, FinalStageEventsApi } from './model/game-api/final-stage.model';
 import { FinalStageTeamsApi } from './model/game-api/final-stage-teams.model';
 import { StrategyReferenceApi } from './model/game-api/strategy-reference.model';
+import { KnockoutStageApi } from './model/game-api/knockout-stage.model';
 
 @Injectable()
 export class GameFeatureApiService {
@@ -148,6 +149,7 @@ export class GameFeatureApiService {
   currentTeams(teamId: string) {
     return this.api.get<FinalJourneyTeamsApi>(`/teams/${teamId}/journeys/current/teams`);
   }
+
   currentStages(teamId: string) {
     return this.api.get<JourneyStagesApi>(`/teams/${teamId}/journeys/current/stages`);
   }
@@ -174,6 +176,10 @@ export class GameFeatureApiService {
   return this.api.get<StrategyReferenceApi>('/reference/strategies', { lang });
   }
   
+  knockoutStage(teamId: string) {
+    return this.api.get<KnockoutStageApi>(`/teams/${teamId}/journeys/current/stages`);
+  }
+
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
     return {
       id: ability.id,
@@ -185,8 +191,6 @@ export class GameFeatureApiService {
     };
   }
 
-  async getKnockoutStage(teamId: string) {
-    return await this.api.get(`/teams/${teamId}/journeys/current/stages`);
-  }
+  
   
 }
