@@ -14,12 +14,12 @@
           <strong class="live-events__status-value">{{ statusLabel(data.status) }}</strong>
         </div>
       </li>
-       <li *ngIf="data.outcomeCode">
+      <li *ngIf="data.outcomeCode">
         <div class="live-events__status-item">
           <span class="live-events__status-label">{{ i18nService.t('r10.result') }}</span>
           <strong class="live-events__status-value">{{ outcomeLabel(data.outcomeCode) }}</strong>
         </div>
-      </li>    
+      </li>
       <li>
         <div class="live-events__status-item">
           <span class="live-events__status-label">{{ i18nService.t('r10.phase') }}</span>
@@ -44,7 +44,10 @@
           <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
           <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
         </p>
-        <p class="live-events__line" *ngFor="let line of event.lines">{{ line.text }}</p>
+        <p class="live-events__line" *ngFor="let line of event.lines"><strong class="live-events__speaker"
+            *ngIf="line.speakerName">{{ line.speakerName }}:</strong>
+          {{ line.text }}
+        </p>
         <dl class="live-events__values">
           <div *ngIf="event.values.actorName">
             <dt>{{ i18nService.t('r10.actor') }}</dt>
@@ -97,4 +100,3 @@
   </ng-container>
 
   <app-empty-state *ngIf="pageState.status === 'empty'" [message]="i18nService.t('r10.emptyEvents')"></app-empty-state>
-  
