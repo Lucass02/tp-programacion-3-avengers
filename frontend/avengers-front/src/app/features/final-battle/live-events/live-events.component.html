@@ -14,12 +14,12 @@
           <strong class="live-events__status-value">{{ statusLabel(data.status) }}</strong>
         </div>
       </li>
-       <li>
-        <div *ngIf="data.outcomeCode" class="live-events__status-item">
+      <li *ngIf="data.outcomeCode">
+        <div class="live-events__status-item">
           <span class="live-events__status-label">{{ i18nService.t('r10.result') }}</span>
           <strong class="live-events__status-value">{{ outcomeLabel(data.outcomeCode) }}</strong>
         </div>
-      </li>    
+      </li>
       <li>
         <div class="live-events__status-item">
           <span class="live-events__status-label">{{ i18nService.t('r10.phase') }}</span>
@@ -40,19 +40,19 @@
     <h2 class="live-events__section-header" id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
     <ol class="live-events__events-list">
       <li class="live-events__event" *ngFor="let event of data.events">
+        <div class="live-events__event-top">
         <p class="live-events__event-head">
           <span>{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
           <span>{{ i18nService.t('r10.eventType') }}: {{ event.eventCode }}</span>
         </p>
-        <p class="live-events__line" *ngFor="let line of event.lines">{{ line.text }}</p>
         <dl class="live-events__values">
-          <div *ngIf="event.values.actorHeroId">
+          <div *ngIf="event.values.actorName">
             <dt>{{ i18nService.t('r10.actor') }}</dt>
-            <dd>{{ event.values.actorHeroId }}</dd>
+            <dd>{{ event.values.actorName }}</dd>
           </div>
-          <div *ngIf="event.values.targetId">
+          <div *ngIf="event.values.targetName">
             <dt>{{ i18nService.t('r10.target') }}</dt>
-            <dd>{{ event.values.targetId }}</dd>
+            <dd>{{ event.values.targetName }}</dd>
           </div>
           <div *ngIf="event.values.actionName">
             <dt>{{ i18nService.t('r10.action') }}</dt>
@@ -75,6 +75,11 @@
             <dd>{{ event.values.damage }}</dd>
           </div>
         </dl>
+        </div>
+        <p class="live-events__line" *ngFor="let line of event.lines"><strong class="live-events__speaker"
+            *ngIf="line.speakerName">{{ line.speakerName }}:</strong>
+          {{ line.text }}
+        </p>
       </li>
     </ol>
   </section>
@@ -97,4 +102,3 @@
   </ng-container>
 
   <app-empty-state *ngIf="pageState.status === 'empty'" [message]="i18nService.t('r10.emptyEvents')"></app-empty-state>
-  

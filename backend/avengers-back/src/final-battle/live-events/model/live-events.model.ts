@@ -1,6 +1,7 @@
 export interface LiveEventLineModel {
   type: string;
   speakerId: string | null;
+  speakerName?: string;
   text: string;
   lineSequence: number;
 }
@@ -23,7 +24,9 @@ export interface LiveEventsModel {
 }
 export interface LiveEventValuesModel {
   actorHeroId?: string;
+  actorName?: string;
   targetId?: string;
+  targetName?: string;
   amount?: number;
   damage?: number;
   healing?: number;
