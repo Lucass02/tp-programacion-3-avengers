@@ -21,6 +21,17 @@ import { TeamConfigurationReadApi } from './model/game-api/team-configuration.mo
 import { FinalStageApi, FinalStageEventsApi } from './model/game-api/final-stage.model';
 import { FinalStageTeamsApi } from './model/game-api/final-stage-teams.model';
 import { KnockoutStageApi } from './model/game-api/knockout-stage.model';
+import {
+  FinalBattleActionsApi,
+  FinalBattleCommandApi,
+  FinalBattleEventsApi,
+  FinalBattleInventoryApi,
+  FinalBattlePowerUpCatalogApi,
+  FinalBattleReceiptApi,
+  FinalBattleStateApi,
+  FinalBattleStrategyCatalogApi,
+  FinalBattleTeamsApi,
+} from './model/game-api/final-battle.model';
 
 @Injectable()
 export class GameFeatureApiService {
@@ -175,6 +186,49 @@ export class GameFeatureApiService {
     return this.api.get<KnockoutStageApi>(`/teams/${teamId}/journeys/current/stages`);
   }
 
+  finalBattleState(teamId: string, lang: string) {
+    return this.api.get<FinalBattleStateApi>(`/teams/${teamId}/journeys/current/final-stage`, {
+      lang,
+    });
+  }
+
+  finalBattleTeams(teamId: string) {
+    return this.api.get<FinalBattleTeamsApi>(`/teams/${teamId}/journeys/current/final-stage/teams`);
+  }
+
+  finalBattleActions(teamId: string, lang: string, actionCode?: string) {
+    return this.api.get<FinalBattleActionsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/actions`,
+      { lang, actionCode },
+    );
+  }
+
+  finalBattleEvents(teamId: string, lang: string) {
+    return this.api.get<FinalBattleEventsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/events`,
+      { lang },
+    );
+  }
+
+  playFinalBattle(teamId: string, command: FinalBattleCommandApi, lang: string) {
+    return this.api.post<FinalBattleReceiptApi>(
+      `/teams/${teamId}/journeys/current/final-stage/play`,
+      command,
+      { lang },
+    );
+  }
+
+  finalBattleInventory(teamId: string) {
+    return this.api.get<FinalBattleInventoryApi>(`/teams/${teamId}/journeys/current/inventory`);
+  }
+
+  powerUpCatalog(teamId: string, lang: string) {
+    return this.api.get<FinalBattlePowerUpCatalogApi>('/reference/power-ups', { lang, teamId });
+  }
+
+  strategyCatalog(teamId: string, lang: string) {
+    return this.api.get<FinalBattleStrategyCatalogApi>('/reference/strategies', { lang, teamId });
+  }
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
     return {
       id: ability.id,
