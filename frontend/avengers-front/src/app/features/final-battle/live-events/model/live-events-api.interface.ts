@@ -23,7 +23,9 @@ export interface LiveEventsApi {
 }
 export interface LiveEventValuesApi {
   actorHeroId?: string;
+  actorName?: string;
   targetId?: string;
+  targetName?: string;
   amount?: number;
   damage?: number;
   healing?: number;

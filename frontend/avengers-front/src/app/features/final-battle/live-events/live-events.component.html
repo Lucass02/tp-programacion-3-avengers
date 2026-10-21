@@ -46,13 +46,13 @@
         </p>
         <p class="live-events__line" *ngFor="let line of event.lines">{{ line.text }}</p>
         <dl class="live-events__values">
-          <div *ngIf="event.values.actorHeroId">
+          <div *ngIf="event.values.actorName">
             <dt>{{ i18nService.t('r10.actor') }}</dt>
-            <dd>{{ event.values.actorHeroId }}</dd>
+            <dd>{{ event.values.actorName }}</dd>
           </div>
-          <div *ngIf="event.values.targetId">
+          <div *ngIf="event.values.targetName">
             <dt>{{ i18nService.t('r10.target') }}</dt>
-            <dd>{{ event.values.targetId }}</dd>
+            <dd>{{ event.values.targetName }}</dd>
           </div>
           <div *ngIf="event.values.actionName">
             <dt>{{ i18nService.t('r10.action') }}</dt>
