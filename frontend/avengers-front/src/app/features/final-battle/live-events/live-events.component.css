@@ -171,4 +171,15 @@
   align-items: flex-start;
   gap: 0.5rem;
 }
-.live-events__speaker { color: var(--live-events-accent); margin-right: 0.4rem; }
+
+.live-events__speaker {
+  color: var(--live-events-accent);
+  margin-right: 0.4rem;
+}
+.live-events__event-top {
+ display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem 2rem;
+}
