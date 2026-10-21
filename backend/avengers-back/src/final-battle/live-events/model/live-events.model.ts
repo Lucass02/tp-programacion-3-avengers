@@ -1,6 +1,7 @@
 export interface LiveEventLineModel {
   type: string;
   speakerId: string | null;
+  speakerName?: string;
   text: string;
   lineSequence: number;
 }

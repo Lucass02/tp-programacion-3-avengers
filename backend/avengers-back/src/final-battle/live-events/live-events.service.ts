@@ -52,7 +52,13 @@ export class LiveEventsService {
           phase: event.phase,
           eventCode: event.eventCode,
           messageCode: event.messageCode,
-          lines: event.narrative?.lines ?? [],
+          lines: (event.narrative?.lines ?? []).map((line) => ({
+            type: line.type,
+            speakerId: line.speakerId,
+            speakerName: this.heroName(line.speakerId ?? undefined, heroNames),
+            text: line.text,
+            lineSequence: line.lineSequence,
+          })),
           values: {
             actorName: this.heroName(event.values.actorHeroId, heroNames),
             actorHeroId: event.values.actorHeroId,
