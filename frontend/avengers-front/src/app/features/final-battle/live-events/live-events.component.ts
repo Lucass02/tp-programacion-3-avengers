@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { LiveEventsService } from './service/live-events.service';
 import { LiveEventsViewModel } from './model/live-events-view-model.interface';
 import { I18nService } from '../../../core/services/i18n.service';
+import { LiveEventApi } from './model/live-events-api.interface';
 @Component({
   selector: 'app-live-events',
   templateUrl: './live-events.component.html',
@@ -22,6 +23,9 @@ export class LiveEventsComponent implements OnInit {
     return this.pageState.errorCode === 'JOURNEY_REQUIRED' && this.pageState.status === 'error';
   }
   refresh(): void {
+    this.liveEventsService.refresh();
+  }
+  retry(): void {
     this.liveEventsService.initialize();
   }
   ngOnInit(): void {
@@ -51,4 +55,7 @@ export class LiveEventsComponent implements OnInit {
         return outcomeCode;
     }
   }
+  trackBySequence(_index: number, event: LiveEventApi): number {
+  return event.sequence;
+}
 }

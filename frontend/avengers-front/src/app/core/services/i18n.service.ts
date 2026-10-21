@@ -390,6 +390,7 @@ export type AppCopyKey =
   | 'r10.victory'
   | 'r10.defeat'
   | 'r10.abandon'
+  | 'r10.goToEnd'
   | 'r11.caption'
   | 'r11.title'
   | 'r11.subtitle'
@@ -837,6 +838,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r10.victory' : 'VICTORY',
     'r10.defeat' : 'DEFEAT',
     'r10.abandon' : 'ABANDON',
+    'r10.goToEnd' : 'JUMP TO END',
     'r11.caption': 'FINAL BATTLE',
     'r11.title': 'TEAM STATUS',
     'r11.subtitle': 'Current tactical state from both sides of the Final Battle.',
@@ -1286,6 +1288,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r10.victory' : 'VICTORIA',
     'r10.defeat' : 'DERROTA',
     'r10.abandon' : 'ABANDONO',
+    'r10.goToEnd' : 'IR AL FINAL',
     'r11.caption': 'BATALLA FINAL',
     'r11.title': 'ESTADO DEL EQUIPO',
     'r11.subtitle': 'Estado táctico actual de ambos lados de la Batalla Final.',
