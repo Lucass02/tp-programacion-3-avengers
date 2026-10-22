@@ -1,13 +1,156 @@
-<main class="student-feature-shell">
+<main class="team-config-page">
+  <header class="tc-header">
+    <span class="caption-box">{{ translate('teamConfig.caption', pageState.lang) }}</span>
+    <h1 class="page-title">{{ translate('teamConfig.title', pageState.lang) }}</h1>
+    <p class="page-subtitle">{{ translate('teamConfig.subtitle', pageState.lang) }}</p>
+  </header>
+
   <app-loading-state
-   *ngIf="pageState.status === 'loading'"
-   ></app-loading-state>
+    *ngIf="pageState.status === 'loading' && !pageState.data"
+    [message]="translate('teamConfig.loading', pageState.lang)"
+  ></app-loading-state>
 
   <app-error-state
     *ngIf="pageState.status === 'error'"
-    [message]="pageState.error ?? ''"
+    [message]="pageState.error ?? translate('error', pageState.lang)"
     [messageCode]="pageState.errorCode ?? null"
   ></app-error-state>
+  <button
+    *ngIf="pageState.status === 'error'"
+    type="button"
+    class="button button-secondary retry-button"
+    (click)="retry()"
+  >
+    {{ translate('retry', pageState.lang) }}
+  </button>
 
-  <pre *ngIf="pageState.status === 'data'">{{ pageState.data | json }}</pre>
+  <div class="tc-workspace" *ngIf="pageState.data as config">
+    <p
+      class="locked-notice"
+      role="status"
+      *ngIf="
+        !config.editability.members && !config.editability.formation && !config.editability.strategy
+      "
+    >
+      {{ translate('teamConfig.locked', pageState.lang) }}
+    </p>
+
+    <section class="functional-panel strategy-panel" aria-labelledby="strategy-heading">
+      <h2 class="panel-title" id="strategy-heading">
+        {{ translate('teamConfig.combatStrategy', pageState.lang) }}
+      </h2>
+      <ul class="strategy-list">
+        <li
+          *ngFor="let option of config.strategies; trackBy: trackStrategy"
+          class="strategy-option"
+          [class.selected]="option.selected"
+          [attr.aria-current]="option.selected ? 'true' : null"
+        >
+          <h3 class="strategy-name">{{ option.label }}</h3>
+          <p class="strategy-description">{{ option.description }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="functional-panel team-panel" aria-labelledby="team-heading">
+      <h2 class="panel-title" id="team-heading">
+        {{ translate('teamConfig.yourTeam', pageState.lang) }}
+      </h2>
+
+      <h3 class="formation-title">{{ translate('teamConfig.activeFormation', pageState.lang) }}</h3>
+      <ul class="member-list">
+        <li
+          *ngFor="let member of activeMembers; trackBy: trackMember"
+          class="member-card"
+          [class.leader]="member.isLeader"
+        >
+          <span class="member-name">{{ member.displayName }}</span>
+          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+          <span class="leader-marker" *ngIf="member.isLeader">
+            {{ translate('teamConfig.leader', pageState.lang) }}
+          </span>
+        </li>
+      </ul>
+
+      <h3 class="formation-title">{{ translate('teamConfig.reserve', pageState.lang) }}</h3>
+      <ul class="member-list">
+        <li
+          *ngFor="let member of reserveMembers; trackBy: trackMember"
+          class="member-card"
+          [class.leader]="member.isLeader"
+        >
+          <span class="member-name">{{ member.displayName }}</span>
+          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+          <span class="leader-marker" *ngIf="member.isLeader">
+            {{ translate('teamConfig.leader', pageState.lang) }}
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="functional-panel catalog-panel" aria-labelledby="catalog-heading">
+      <div class="panel-heading-row">
+        <h2 class="panel-title" id="catalog-heading">
+          {{ translate('teamConfig.heroCatalog', pageState.lang) }}
+        </h2>
+        <span class="result-count" aria-live="polite">
+          {{
+            config.visibleHeroes === config.totalHeroes
+              ? translate('heroRoster.heroCount', pageState.lang, { count: config.totalHeroes })
+              : translate('heroRoster.resultCount', pageState.lang, {
+                  visible: config.visibleHeroes,
+                  total: config.totalHeroes,
+                })
+          }}
+        </span>
+      </div>
+
+      <form class="catalog-tools" role="search" (ngSubmit)="$event.preventDefault()">
+        <label class="search-field">
+          <span>{{ translate('teamConfig.searchLabel', pageState.lang) }}</span>
+          <input
+            type="search"
+            name="searchTerm"
+            [ngModel]="pageState.searchTerm"
+            (ngModelChange)="onSearchTermChange($event)"
+            [placeholder]="translate('teamConfig.searchPlaceholder', pageState.lang)"
+          />
+        </label>
+        <div
+          class="role-filters"
+          role="group"
+          [attr.aria-label]="translate('teamConfig.filterByRole', pageState.lang)"
+        >
+          <button
+            *ngFor="let role of roles"
+            type="button"
+            class="filter-button"
+            [class.active]="pageState.roleFilter === role"
+            [attr.aria-pressed]="pageState.roleFilter === role"
+            (click)="onRoleFilterChange(role)"
+          >
+            {{ roleLabel(role, pageState.lang) }}
+          </button>
+        </div>
+      </form>
+
+      <ul class="catalog-grid" *ngIf="config.catalog.length">
+        <li
+          *ngFor="let hero of config.catalog; trackBy: trackCatalogHero"
+          class="catalog-item"
+          [class.in-team]="hero.inTeam"
+        >
+          <span class="hero-name">{{ hero.displayName }}</span>
+          <span class="role-tag">{{ roleLabel(hero.primaryRole, pageState.lang) }}</span>
+          <span class="team-marker" *ngIf="hero.inTeam">
+            {{ translate('teamConfig.teamMarker', pageState.lang) }}
+          </span>
+        </li>
+      </ul>
+      <app-empty-state
+        *ngIf="!config.catalog.length"
+        [message]="translate('teamConfig.noCatalogMatches', pageState.lang)"
+      ></app-empty-state>
+    </section>
+  </div>
 </main>
