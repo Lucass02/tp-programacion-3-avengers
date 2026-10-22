@@ -1,13 +1,16 @@
 import { Injectable } from '@angular/core';
+import { finalize } from 'rxjs';
 import { ApiError, toApiError } from '../../../../core/models/api-error.interface';
 import { ApiService } from '../../../../core/services/api.service';
 import { AppContextService } from '../../../../core/services/app-context.service';
 import { BaseApiService } from '../../../../core/services/base-api.service';
 import { HeroArtworkResolverService } from '../../../../core/services/hero-artwork-resolver.service';
+import { I18nService } from '../../../../core/services/i18n.service';
 import { HeroRosterRoleEnum } from '../../hero-roster/model/hero-roster-role.enum';
 import {
   CatalogHero,
   CombatStrategy,
+  SaveTeamConfigBody,
   TeamConfigApi,
   TeamMember,
 } from '../model/team-config-api.interface';
@@ -33,6 +36,7 @@ export class TeamConfigService extends BaseApiService {
     api: ApiService,
     private readonly artwork: HeroArtworkResolverService,
     private readonly appContextService: AppContextService,
+    private readonly i18nService: I18nService,
   ) {
     super(api);
   }
@@ -142,6 +146,58 @@ export class TeamConfigService extends BaseApiService {
     );
   }
 
+  willReplaceJourney(): boolean {
+    const data = this.pageState.data;
+    const draft = this.pageState.draft;
+    if (!data || !draft || data.currentAttempt?.status !== 'PRE_FINAL') {
+      return false;
+    }
+    return this.companionKey(draft.members) !== this.companionKey(data.members);
+  }
+
+  save(): void {
+    const draft = this.pageState.draft;
+    if (!draft || !this.canSave()) {
+      return;
+    }
+    this.pageState.submitting = true;
+    this.pageState.error = null;
+    this.pageState.errorCode = null;
+    this.pageState.success = null;
+
+    const query = new URLSearchParams({
+      searchTerm: this.pageState.searchTerm,
+      role: this.pageState.roleFilter,
+    });
+
+    this.putData<TeamConfigApi>(
+      `/my-team/configuration?${query.toString()}`,
+      this.buildSaveBody(draft),
+    )
+      .pipe(
+        finalize(() => {
+          this.pageState.submitting = false;
+        }),
+      )
+      .subscribe({
+        next: (value) => {
+          this.pageState.data = value;
+          this.pageState.status = 'data';
+          this.pageState.draft = this.buildDraft(value);
+          this.pageState.selectedHeroId = null;
+          this.pageState.success = value.receipt?.journeyReplaced
+            ? this.i18nService.t('teamConfig.journeyReplaced')
+            : this.i18nService.t('teamConfig.saved');
+          this.appContextService.reload().subscribe({ error: () => undefined });
+        },
+        error: (error: unknown) => {
+          const apiError: ApiError = toApiError(error);
+          this.pageState.error = apiError.message;
+          this.pageState.errorCode = apiError.messageCode;
+        },
+      });
+  }
+
   portraitPath(heroId: string): string {
     return this.artwork.portraitPath(heroId);
   }
@@ -163,6 +219,22 @@ export class TeamConfigService extends BaseApiService {
       .map((member) => `${member.heroId}:${member.isActive}`)
       .sort()
       .join('|');
+  }
+
+  private companionKey(members: TeamMember[]): string {
+    return members
+      .filter((member) => !member.isLeader)
+      .map((member) => member.heroId)
+      .sort()
+      .join('|');
+  }
+
+  private buildSaveBody(draft: TeamConfigDraft): SaveTeamConfigBody {
+    return {
+      companionIds: draft.members.filter((member) => !member.isLeader).map((member) => member.heroId),
+      activeHeroIds: draft.members.filter((member) => member.isActive).map((member) => member.heroId),
+      strategy: draft.strategy,
+    };
   }
 
   private buildDraft(data: TeamConfigApi): TeamConfigDraft {

@@ -35,6 +35,10 @@ export interface TeamConfigEditability {
   strategy: boolean;
 }
 
+export interface TeamConfigReceipt {
+  journeyReplaced: boolean;
+}
+
 export interface TeamConfigApi {
   teamId: string;
   leaderId: string;
@@ -47,4 +51,11 @@ export interface TeamConfigApi {
   strategies: StrategyOption[];
   currentAttempt: TeamConfigAttempt | null;
   editability: TeamConfigEditability;
+  receipt?: TeamConfigReceipt;
+}
+
+export interface SaveTeamConfigBody {
+  companionIds: string[];
+  activeHeroIds: string[];
+  strategy: CombatStrategy;
 }
