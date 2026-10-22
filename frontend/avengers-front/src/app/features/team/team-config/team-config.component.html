@@ -58,32 +58,44 @@
       </h2>
 
       <h3 class="formation-title">{{ translate('teamConfig.activeFormation', pageState.lang) }}</h3>
-      <ul class="member-list">
+      <ul class="member-grid">
         <li
           *ngFor="let member of activeMembers; trackBy: trackMember"
-          class="member-card"
+          class="portrait-cell"
           [class.leader]="member.isLeader"
         >
-          <span class="member-name">{{ member.displayName }}</span>
-          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+          <img
+            [src]="portraitPath(member.heroId)"
+            [alt]="member.displayName"
+            loading="lazy"
+            (error)="imageError($event)"
+          />
           <span class="leader-marker" *ngIf="member.isLeader">
             {{ translate('teamConfig.leader', pageState.lang) }}
           </span>
+          <span class="portrait-name">{{ member.displayName }}</span>
+          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
         </li>
       </ul>
 
       <h3 class="formation-title">{{ translate('teamConfig.reserve', pageState.lang) }}</h3>
-      <ul class="member-list">
+      <ul class="member-grid">
         <li
           *ngFor="let member of reserveMembers; trackBy: trackMember"
-          class="member-card"
+          class="portrait-cell"
           [class.leader]="member.isLeader"
         >
-          <span class="member-name">{{ member.displayName }}</span>
-          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+          <img
+            [src]="portraitPath(member.heroId)"
+            [alt]="member.displayName"
+            loading="lazy"
+            (error)="imageError($event)"
+          />
           <span class="leader-marker" *ngIf="member.isLeader">
             {{ translate('teamConfig.leader', pageState.lang) }}
           </span>
+          <span class="portrait-name">{{ member.displayName }}</span>
+          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
         </li>
       </ul>
     </section>
@@ -134,17 +146,23 @@
         </div>
       </form>
 
-      <ul class="catalog-grid" *ngIf="config.catalog.length">
+      <ul class="portrait-grid" *ngIf="config.catalog.length">
         <li
           *ngFor="let hero of config.catalog; trackBy: trackCatalogHero"
-          class="catalog-item"
+          class="portrait-cell"
           [class.in-team]="hero.inTeam"
         >
-          <span class="hero-name">{{ hero.displayName }}</span>
-          <span class="role-tag">{{ roleLabel(hero.primaryRole, pageState.lang) }}</span>
-          <span class="team-marker" *ngIf="hero.inTeam">
+          <img
+            [src]="portraitPath(hero.heroId)"
+            [alt]="hero.displayName"
+            loading="lazy"
+            (error)="imageError($event)"
+          />
+          <span class="team-marker" *ngIf="hero.inTeam" aria-hidden="true">★</span>
+          <span class="sr-only" *ngIf="hero.inTeam">
             {{ translate('teamConfig.teamMarker', pageState.lang) }}
           </span>
+          <span class="portrait-name">{{ hero.displayName }}</span>
         </li>
       </ul>
       <app-empty-state

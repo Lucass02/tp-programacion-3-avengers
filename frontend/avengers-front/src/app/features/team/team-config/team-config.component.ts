@@ -63,6 +63,14 @@ export class TeamConfigComponent implements OnInit {
     return this.translate(`heroRoster.role.${code.toLowerCase()}` as AppCopyKey, lang);
   }
 
+  portraitPath(heroId: string): string {
+    return this.teamConfigService.portraitPath(heroId);
+  }
+
+  imageError(event: Event): void {
+    this.teamConfigService.imageError(event);
+  }
+
   trackMember(_index: number, member: TeamMember): string {
     return member.heroId;
   }

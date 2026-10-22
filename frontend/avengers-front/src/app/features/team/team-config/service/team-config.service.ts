@@ -3,6 +3,7 @@ import { ApiError, toApiError } from '../../../../core/models/api-error.interfac
 import { ApiService } from '../../../../core/services/api.service';
 import { AppContextService } from '../../../../core/services/app-context.service';
 import { BaseApiService } from '../../../../core/services/base-api.service';
+import { HeroArtworkResolverService } from '../../../../core/services/hero-artwork-resolver.service';
 import { HeroRosterRoleEnum } from '../../hero-roster/model/hero-roster-role.enum';
 import { TeamConfigApi } from '../model/team-config-api.interface';
 import { TeamConfigViewModel } from '../model/team-config-view-model.interface';
@@ -21,6 +22,7 @@ export class TeamConfigService extends BaseApiService {
 
   constructor(
     api: ApiService,
+    private readonly artwork: HeroArtworkResolverService,
     private readonly appContextService: AppContextService,
   ) {
     super(api);
@@ -43,6 +45,14 @@ export class TeamConfigService extends BaseApiService {
   setRoleFilter(roleFilter: HeroRosterRoleEnum): void {
     this.pageState.roleFilter = roleFilter;
     this.loadConfiguration(this.pageState.searchTerm, this.pageState.roleFilter);
+  }
+
+  portraitPath(heroId: string): string {
+    return this.artwork.portraitPath(heroId);
+  }
+
+  imageError(event: Event): void {
+    this.artwork.useFallback(event);
   }
 
   private loadConfiguration(searchTerm: string, roleFilter: HeroRosterRoleEnum): void {
