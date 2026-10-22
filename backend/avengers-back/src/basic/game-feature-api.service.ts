@@ -18,8 +18,13 @@ import {
 } from './model/game-api/journey.model';
 import { TeamProfileApi } from './model/game-api/team-profile.model';
 import { TeamConfigurationReadApi } from './model/game-api/team-configuration.model';
+import {
+  SaveTeamConfigurationApi,
+  SaveTeamConfigurationBodyApi,
+} from './model/game-api/team-configuration-save.model';
 import { FinalStageApi, FinalStageEventsApi } from './model/game-api/final-stage.model';
 import { FinalStageTeamsApi } from './model/game-api/final-stage-teams.model';
+import { StrategyReferenceApi } from './model/game-api/strategy-reference.model';
 import { KnockoutStageApi } from './model/game-api/knockout-stage.model';
 
 @Injectable()
@@ -169,6 +174,14 @@ export class GameFeatureApiService {
     return this.api.get<FinalStageTeamsApi>(
       `/teams/${teamId}/journeys/current/final-stage/teams`,
     );
+  }
+
+  strategies(lang: string) {
+  return this.api.get<StrategyReferenceApi>('/reference/strategies', { lang });
+  }
+
+  saveConfiguration(teamId: string, body: SaveTeamConfigurationBodyApi) {
+  return this.api.put<SaveTeamConfigurationApi>(`/teams/${teamId}/configuration`, body);
   }
   
   knockoutStage(teamId: string) {
