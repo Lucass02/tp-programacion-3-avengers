@@ -1,3 +1,14 @@
+/*
+
+Final stage: READY
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage 
+(GET)
+Devuelve el estado de la final previo a comenzar
+
+*/
+
+
 {
   "serverTime": "2026-10-21T13:19:08.777Z",
   "success": true,
