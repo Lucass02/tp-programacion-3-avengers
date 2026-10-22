@@ -25,13 +25,50 @@
   </button>
 
   <div class="tc-workspace" *ngIf="pageState.data as config">
-    <p
-      class="locked-notice"
-      role="status"
-      *ngIf="
-        !config.editability.members && !config.editability.formation && !config.editability.strategy
-      "
-    >
+    <ng-template #memberCard let-member>
+      <ng-container *ngIf="!member.isLeader; else leaderCard">
+        <button
+          type="button"
+          class="member-select"
+          [disabled]="!canEditFormation"
+          [attr.aria-pressed]="member.heroId === pageState.selectedHeroId"
+          (click)="onMemberSelect(member.heroId)"
+        >
+          <img
+            [src]="portraitPath(member.heroId)"
+            [alt]="member.displayName"
+            loading="lazy"
+            (error)="imageError($event)"
+          />
+          <span class="portrait-name">{{ member.displayName }}</span>
+          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+        </button>
+        <button
+          type="button"
+          class="remove-button"
+          [disabled]="!canEditMembers"
+          [attr.aria-label]="
+            translate('teamConfig.removeHero', pageState.lang, { hero: member.displayName })
+          "
+          (click)="onRemoveCompanion(member.heroId)"
+        >
+          ×
+        </button>
+      </ng-container>
+      <ng-template #leaderCard>
+        <img
+          [src]="portraitPath(member.heroId)"
+          [alt]="member.displayName"
+          loading="lazy"
+          (error)="imageError($event)"
+        />
+        <span class="leader-marker">{{ translate('teamConfig.leader', pageState.lang) }}</span>
+        <span class="portrait-name">{{ member.displayName }}</span>
+        <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+      </ng-template>
+    </ng-template>
+
+    <p class="locked-notice" role="status" *ngIf="isLocked">
       {{ translate('teamConfig.locked', pageState.lang) }}
     </p>
 
@@ -40,14 +77,18 @@
         {{ translate('teamConfig.combatStrategy', pageState.lang) }}
       </h2>
       <ul class="strategy-list">
-        <li
-          *ngFor="let option of config.strategies; trackBy: trackStrategy"
-          class="strategy-option"
-          [class.selected]="option.selected"
-          [attr.aria-current]="option.selected ? 'true' : null"
-        >
-          <h3 class="strategy-name">{{ option.label }}</h3>
-          <p class="strategy-description">{{ option.description }}</p>
+        <li *ngFor="let option of config.strategies; trackBy: trackStrategy">
+          <button
+            type="button"
+            class="strategy-option"
+            [class.selected]="pageState.draft?.strategy === option.code"
+            [attr.aria-pressed]="pageState.draft?.strategy === option.code"
+            [disabled]="!canEditStrategy"
+            (click)="onStrategySelect(option.code)"
+          >
+            <span class="strategy-name">{{ option.label }}</span>
+            <span class="strategy-description">{{ option.description }}</span>
+          </button>
         </li>
       </ul>
     </section>
@@ -56,6 +97,7 @@
       <h2 class="panel-title" id="team-heading">
         {{ translate('teamConfig.yourTeam', pageState.lang) }}
       </h2>
+      <p class="exchange-hint" *ngIf="canEditFormation">{{ exchangeHint() }}</p>
 
       <h3 class="formation-title">{{ translate('teamConfig.activeFormation', pageState.lang) }}</h3>
       <ul class="member-grid">
@@ -63,18 +105,12 @@
           *ngFor="let member of activeMembers; trackBy: trackMember"
           class="portrait-cell"
           [class.leader]="member.isLeader"
+          [class.exchange-selected]="member.heroId === pageState.selectedHeroId"
         >
-          <img
-            [src]="portraitPath(member.heroId)"
-            [alt]="member.displayName"
-            loading="lazy"
-            (error)="imageError($event)"
-          />
-          <span class="leader-marker" *ngIf="member.isLeader">
-            {{ translate('teamConfig.leader', pageState.lang) }}
-          </span>
-          <span class="portrait-name">{{ member.displayName }}</span>
-          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+          <ng-container *ngTemplateOutlet="memberCard; context: { $implicit: member }"></ng-container>
+        </li>
+        <li *ngFor="let slot of vacantActiveSlots; trackBy: trackIndex" class="vacant-cell">
+          {{ translate('teamConfig.selectHeroForSlot', pageState.lang) }}
         </li>
       </ul>
 
@@ -83,21 +119,32 @@
         <li
           *ngFor="let member of reserveMembers; trackBy: trackMember"
           class="portrait-cell"
-          [class.leader]="member.isLeader"
+          [class.exchange-selected]="member.heroId === pageState.selectedHeroId"
         >
-          <img
-            [src]="portraitPath(member.heroId)"
-            [alt]="member.displayName"
-            loading="lazy"
-            (error)="imageError($event)"
-          />
-          <span class="leader-marker" *ngIf="member.isLeader">
-            {{ translate('teamConfig.leader', pageState.lang) }}
-          </span>
-          <span class="portrait-name">{{ member.displayName }}</span>
-          <span class="role-tag">{{ roleLabel(member.primaryRole, pageState.lang) }}</span>
+          <ng-container *ngTemplateOutlet="memberCard; context: { $implicit: member }"></ng-container>
+        </li>
+        <li *ngFor="let slot of vacantReserveSlots; trackBy: trackIndex" class="vacant-cell">
+          {{ translate('teamConfig.selectHeroForSlot', pageState.lang) }}
         </li>
       </ul>
+
+      <div class="save-bar">
+        <p class="pending-note" role="status" *ngIf="vacantCount > 0">
+          {{ translate('teamConfig.pending', pageState.lang) }}
+        </p>
+        <p class="journey-warning" role="status" *ngIf="willReplaceJourney && vacantCount === 0">
+          {{ journeyWarning() }}
+        </p>
+        <p class="save-success" role="status" *ngIf="pageState.success">
+          {{ pageState.success }}
+        </p>
+        <p class="state-card error" role="alert" *ngIf="pageState.error && pageState.status === 'data'">
+          {{ pageState.error }}
+        </p>
+        <button type="button" class="button save-button" [disabled]="!canSave" (click)="onSave()">
+          {{ translate('save', pageState.lang) }}
+        </button>
+      </div>
     </section>
 
     <section class="functional-panel catalog-panel" aria-labelledby="catalog-heading">
@@ -150,19 +197,26 @@
         <li
           *ngFor="let hero of config.catalog; trackBy: trackCatalogHero"
           class="portrait-cell"
-          [class.in-team]="hero.inTeam"
+          [class.in-team]="isInTeam(hero.heroId)"
         >
-          <img
-            [src]="portraitPath(hero.heroId)"
-            [alt]="hero.displayName"
-            loading="lazy"
-            (error)="imageError($event)"
-          />
-          <span class="team-marker" *ngIf="hero.inTeam" aria-hidden="true">★</span>
-          <span class="sr-only" *ngIf="hero.inTeam">
-            {{ translate('teamConfig.teamMarker', pageState.lang) }}
-          </span>
-          <span class="portrait-name">{{ hero.displayName }}</span>
+          <button
+            type="button"
+            class="catalog-add"
+            [disabled]="!canAddHero(hero)"
+            [attr.aria-label]="
+              translate('teamConfig.selectHero', pageState.lang, { hero: hero.displayName })
+            "
+            (click)="onCatalogHeroSelect(hero)"
+          >
+            <img
+              [src]="portraitPath(hero.heroId)"
+              [alt]="hero.displayName"
+              loading="lazy"
+              (error)="imageError($event)"
+            />
+            <span class="portrait-name">{{ hero.displayName }}</span>
+          </button>
+          <span class="team-marker" *ngIf="isInTeam(hero.heroId)" aria-hidden="true">★</span>
         </li>
       </ul>
       <app-empty-state

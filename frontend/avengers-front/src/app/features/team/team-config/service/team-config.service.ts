@@ -47,6 +47,7 @@ export class TeamConfigService extends BaseApiService {
 
   initialize(): void {
     this.pageState.lang = this.appContextService.getCurrentLang();
+    this.pageState.data = null;
     this.pageState.draft = null;
     this.pageState.selectedHeroId = null;
     this.pageState.success = null;
