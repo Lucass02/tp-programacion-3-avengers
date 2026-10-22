@@ -5,6 +5,7 @@ import { GameFeatureApiService } from '../../basic/game-feature-api.service';
 import { ApplicationContextService } from '../../basic/services/application-context.service';
 import { TeamConfigModel } from './model/team-config.model';
 import { TeamConfigQueryRequest } from './request/team-config-query.request';
+import { TeamConfigSaveRequest } from './request/team-config-save.request';
 
 const TEAM_CONFIG_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
   [HttpStatus.NOT_FOUND]: {
@@ -22,6 +23,11 @@ const TEAM_CONFIG_API_ERROR_FALLBACK: ApiErrorMappingRule = {
   message: 'Unable to load the team configuration right now.',
 };
 
+const TEAM_CONFIG_SAVE_API_ERROR_FALLBACK: ApiErrorMappingRule = {
+  messageCode: ErrorCode.TEAM_CONFIGURATION_UNAVAILABLE,
+  message: 'Unable to save the team configuration right now.',
+};
+
 @Injectable()
 export class TeamConfigService {
   constructor(
@@ -29,7 +35,9 @@ export class TeamConfigService {
     private readonly game: GameFeatureApiService,
   ) {}
 
-  async getConfiguration(request: TeamConfigQueryRequest): Promise<TeamConfigModel> {
+  async getConfiguration(
+  request: TeamConfigQueryRequest,
+  receipt?: TeamConfigModel['receipt'],): Promise<TeamConfigModel> {
     const teamId = this.context.getCurrentTeamId();
     const language = this.context.language;
     const searchTerm = request.searchTerm?.trim() ?? '';
@@ -94,6 +102,7 @@ export class TeamConfigService {
         strategies,
         currentAttempt: configuration.currentAttempt,
         editability: configuration.editability,
+        ...(receipt ? { receipt } : {}),
       };
       return result;
     } catch (error) {
@@ -101,6 +110,29 @@ export class TeamConfigService {
         error,
         TEAM_CONFIG_API_ERROR_STATUS_MAP,
         TEAM_CONFIG_API_ERROR_FALLBACK,
+      );
+    }
+  }
+
+  async saveConfiguration(
+  request: TeamConfigSaveRequest,
+  query: TeamConfigQueryRequest,): Promise<TeamConfigModel> {
+    const teamId = this.context.getCurrentTeamId();
+    try {
+      const saved = await this.game.saveConfiguration(teamId, {
+        companionIds: request.companionIds,
+        activeHeroIds: request.activeHeroIds,
+        strategy: request.strategy,
+      });
+      const result: TeamConfigModel = await this.getConfiguration(query, {
+        journeyReplaced: saved.journeyReplaced,
+      });
+      return result;
+    } catch (error) {
+      ErrorUtils.mapGameApiError(
+        error,
+        TEAM_CONFIG_API_ERROR_STATUS_MAP,
+        TEAM_CONFIG_SAVE_API_ERROR_FALLBACK,
       );
     }
   }

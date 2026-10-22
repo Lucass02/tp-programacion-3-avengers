@@ -1,5 +1,9 @@
 import { CombatStrategy } from '../../../basic/model/game-api/team-configuration.model';
 
+export interface TeamConfigReceiptModel {
+  journeyReplaced: boolean;
+}
+
 export interface TeamConfigModel {
   teamId: string;
   leaderId: string;
@@ -12,6 +16,7 @@ export interface TeamConfigModel {
   strategies: StrategyOptionModel[];
   currentAttempt: TeamConfigAttemptModel | null;
   editability: TeamConfigEditabilityModel;
+  receipt?: TeamConfigReceiptModel;
 }
 
 export interface TeamMemberModel {
