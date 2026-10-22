@@ -198,6 +198,7 @@ export type AppCopyKey =
   | 'r6.noJourney'
   | 'r6.noJourneyCopy'
   | 'r6.simulateLink'
+  |'r6.noEncounters'
   | 'r6.stages'
   | 'r6.roundOf16'
   | 'r6.quarterfinal'
@@ -375,6 +376,21 @@ export type AppCopyKey =
   | 'r10.target'
   | 'r10.eventType'
   | 'r10.simulateLink'
+  | 'r10.status'
+  | 'r10.statusReady'
+  | 'r10.statusActive'
+  | 'r10.statusCompleted'
+  | 'r10.action'
+  | 'r10.damage'
+  | 'r10.healing'
+  | 'r10.apChange'
+  | 'r10.abilityPoints'
+  | 'r10.refresh'
+  | 'r10.result'
+  | 'r10.victory'
+  | 'r10.defeat'
+  | 'r10.abandon'
+  | 'r10.goToEnd'
   | 'r11.caption'
   | 'r11.title'
   | 'r11.subtitle'
@@ -630,6 +646,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r6.noJourney': 'NO CURRENT JOURNEY',
     'r6.noJourneyCopy': 'Simulate a Journey to view its Knockout Stage.',
     'r6.simulateLink': 'SIMULATE JOURNEY',
+    'r6.noEncounters' : 'No encounters registered for this stage.',
     'r6.stages': 'Knockout stages',
     'r6.roundOf16': 'ROUND OF 16',
     'r6.quarterfinal': 'QUARTERFINALS',
@@ -807,6 +824,21 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r10.target': 'TARGET',
     'r10.eventType': 'EVENT',
     'r10.simulateLink': 'SIMULATE JOURNEY',
+    'r10.status': 'STATUS',
+    'r10.statusReady': 'READY',
+    'r10.statusActive': 'ACTIVE',
+    'r10.statusCompleted': 'COMPLETED',
+    'r10.action': 'ACTION',
+    'r10.damage': 'DAMAGE',
+    'r10.healing': 'HEALING',
+    'r10.apChange': 'AP CHANGE',
+    'r10.abilityPoints': 'AP',
+    'r10.refresh' : 'REFRESH',
+    'r10.result' : 'RESULT',
+    'r10.victory' : 'VICTORY',
+    'r10.defeat' : 'DEFEAT',
+    'r10.abandon' : 'ABANDON',
+    'r10.goToEnd' : 'JUMP TO END',
     'r11.caption': 'FINAL BATTLE',
     'r11.title': 'TEAM STATUS',
     'r11.subtitle': 'Current tactical state from both sides of the Final Battle.',
@@ -1062,6 +1094,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r6.noJourney': 'NO HAY UN CAMINO ACTUAL',
     'r6.noJourneyCopy': 'Simulá un Camino para consultar su Fase Eliminatoria.',
     'r6.simulateLink': 'SIMULAR BATALLAS',
+    'r6.noEncounters' : 'No hay encuentros registrados para esta etapa.',
     'r6.stages': 'Etapas eliminatorias',
     'r6.roundOf16': 'OCTAVOS DE FINAL',
     'r6.quarterfinal': 'CUARTOS DE FINAL',
@@ -1241,6 +1274,21 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r10.target': 'OBJETIVO',
     'r10.eventType': 'EVENTO',
     'r10.simulateLink': 'SIMULAR BATALLAS',
+    'r10.status': 'ESTADO',
+    'r10.statusReady': 'LISTA',
+    'r10.statusActive': 'ACTIVA',
+    'r10.statusCompleted': 'COMPLETADA',
+    'r10.action': 'ACCIÓN',
+    'r10.damage': 'DAÑO',
+    'r10.healing': 'CURACIÓN',
+    'r10.apChange': 'CAMBIO DE AP',
+    'r10.abilityPoints': 'AP',
+    'r10.refresh': 'ACTUALIZAR',
+    'r10.result' : 'RESULTADO',
+    'r10.victory' : 'VICTORIA',
+    'r10.defeat' : 'DERROTA',
+    'r10.abandon' : 'ABANDONO',
+    'r10.goToEnd' : 'IR AL FINAL',
     'r11.caption': 'BATALLA FINAL',
     'r11.title': 'ESTADO DEL EQUIPO',
     'r11.subtitle': 'Estado táctico actual de ambos lados de la Batalla Final.',

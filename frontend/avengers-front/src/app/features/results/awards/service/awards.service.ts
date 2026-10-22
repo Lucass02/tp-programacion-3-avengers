@@ -6,12 +6,11 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class AwardsService {
-  
- private readonly baseUrl = 'http://localhost:4102/gameCore/results/awards';
+  private readonly apiUrl = 'http://localhost:4102/gameCore/results/awards';
 
   constructor(private readonly http: HttpClient) {}
 
-  getAwards(): Observable<any> {
-    return this.http.get<any>(this.baseUrl);
+  getAwards(lang: string = 'es'): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}?lang=${lang}`);
   }
 }

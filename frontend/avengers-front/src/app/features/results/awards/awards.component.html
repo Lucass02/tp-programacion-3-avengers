@@ -1,18 +1,101 @@
-<section style="padding: 24px; font-family: sans-serif;">
-  <h2>R12 — Estadísticas y Premios</h2>
+<section class="awards-container">
+  <header class="awards-header">
+    <span class="badge">R12</span>
+    <h1>ESTADÍSTICAS Y PREMIOS</h1>
+    <p class="subtitle">Resultado estadístico y Awards oficiales del Journey de Avengers Multiversal War</p>
+  </header>
 
-  <div *ngIf="loading">
-    <p>Cargando datos desde el backend...</p>
+  <!-- Estado: Cargando -->
+  <div *ngIf="loading" class="state-card loading">
+    <div class="spinner"></div>
+    <p>Consultando estadísticas y premios oficiales con la Game API...</p>
   </div>
 
-  <div *ngIf="error" style="color: #e53e3e;">
-    <p>{{ error }}</p>
+  <!-- Estado: Error de Red / Backend -->
+  <div *ngIf="!loading && errorMessage" class="state-card error">
+    <div class="state-icon">⚠️</div>
+    <h3>Error de Comunicación</h3>
+    <p>{{ errorMessage }}</p>
+    <button class="btn-retry" (click)="cargarDatos()">Reintentar</button>
   </div>
 
-  <div *ngIf="!loading && !error">
-    <h3>Datos recibidos de la Game API:</h3>
-    <pre style="background: #1e1e1e; color: #4ade80; padding: 16px; border-radius: 8px; overflow-x: auto;">
-      {{ data | json }}
-    </pre>
+  <!-- Estado: No disponible / Journey Incompleto -->
+  <div *ngIf="!loading && !errorMessage && !data?.available" class="state-card warning">
+    <div class="state-icon">🛡️</div>
+    <h3>{{ data?.state === 'INCOMPLETE' ? 'Journey Incompleto' : 'Estadísticas no disponibles todavía' }}</h3>
+    <p>{{ data?.message }}</p>
+    <span *ngIf="data?.outcome" class="status-pill">Estado actual: {{ data?.outcome }}</span>
+    <p class="subtext">Las estadísticas y Awards se publicarán cuando la Batalla Final alcance un resultado terminal.</p>
+  </div>
+
+  <!-- Estado: Datos Disponibles -->
+  <div *ngIf="!loading && !errorMessage && data?.available" class="results-content">
+    
+    <!-- Resumen del Journey -->
+    <div class="summary-section">
+      <div class="summary-card outcome-card">
+        <span class="label">OUTCOME</span>
+        <h2 [class.victory]="data.outcome === 'VICTORY'" [class.defeat]="data.outcome === 'DEFEAT'">
+          {{ data.outcome }}
+        </h2>
+      </div>
+
+      <div class="summary-card">
+        <span class="label">ENCOUNTERS</span>
+        <span class="value">{{ data.summary?.totalEncounters ?? '-' }}</span>
+      </div>
+
+      <div class="summary-card">
+        <span class="label">VICTORIAS / DERROTAS</span>
+        <span class="value wins-losses">
+          <span class="win">{{ data.summary?.wins ?? 0 }}W</span> - 
+          <span class="loss">{{ data.summary?.losses ?? 0 }}L</span>
+        </span>
+      </div>
+
+      <div class="summary-card">
+        <span class="label">DAÑO TOTAL</span>
+        <span class="value">{{ data.summary?.totalDamageDealt | number }}</span>
+      </div>
+
+      <div class="summary-card">
+        <span class="label">REWARD POINTS</span>
+        <span class="value points">{{ data.summary?.rewardPoints ?? 0 }} pts</span>
+      </div>
+    </div>
+
+    <!-- Sección de Awards Oficiales -->
+    <h2 class="section-title">AWARDS OFICIALES</h2>
+
+    <!-- Sin Awards Publicados -->
+    <div *ngIf="data.awards?.length === 0" class="no-awards-box">
+      <p>El Journey finalizó pero la Game API no reportó Awards oficiales para esta campaña.</p>
+    </div>
+
+    <!-- Cards de Premios -->
+    <div *ngIf="data.awards?.length > 0" class="awards-grid">
+      <article *ngFor="let award of data.awards" class="award-card">
+        <div class="award-portrait-wrapper">
+          <img *ngIf="award.heroPortrait" [src]="award.heroPortrait" [alt]="award.heroName" class="award-portrait" />
+          <div *ngIf="!award.heroPortrait" class="award-portrait placeholder">
+            <span>{{ award.heroName?.charAt(0) || '★' }}</span>
+          </div>
+        </div>
+
+        <div class="award-details">
+          <span class="award-type">{{ award.awardType }}</span>
+          <h3 class="award-title">{{ award.title }}</h3>
+          <h4 class="hero-name">{{ award.heroName || 'Sin héroe asignado' }}</h4>
+          
+          <div *ngIf="award.metricLabel" class="award-metric">
+            <span class="metric-label">{{ award.metricLabel }}:</span>
+            <span class="metric-value">{{ award.metricValue }}</span>
+          </div>
+
+          <p *ngIf="award.reason" class="award-reason">{{ award.reason }}</p>
+        </div>
+      </article>
+    </div>
+
   </div>
 </section>

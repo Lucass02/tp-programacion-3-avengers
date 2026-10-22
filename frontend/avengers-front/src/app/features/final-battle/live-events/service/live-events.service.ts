@@ -23,9 +23,17 @@ export class LiveEventsService extends BaseApiService {
   getViewModel(): LiveEventsViewModel {
     return this.pageState;
   }
-
   initialize(): void {
-    this.pageState.status = 'loading';
+    this.load(true);
+  }
+
+  refresh(): void {
+    this.load(false);
+  }
+  private load(showLoading: boolean): void {
+    if (showLoading) {
+      this.pageState.status = 'loading';
+    }
     this.pageState.error = null;
     this.pageState.errorCode = null;
 

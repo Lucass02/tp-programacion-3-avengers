@@ -7,21 +7,27 @@ import { AwardsService } from './service/awards.service';
   styleUrls: ['./awards.component.css']
 })
 export class AwardsComponent implements OnInit {
-  data: any = null;
   loading: boolean = true;
-  error: string | null = null;
+  data: any = null;
+  errorMessage: string | null = null;
 
   constructor(private readonly awardsService: AwardsService) {}
 
   ngOnInit(): void {
+    this.cargarDatos();
+  }
+
+  cargarDatos(): void {
+    this.loading = true;
+    this.errorMessage = null;
+
     this.awardsService.getAwards().subscribe({
-      next: (response) => {
-        this.data = response;
+      next: (res: any) => {
+        this.data = res;
         this.loading = false;
       },
-      error: (err) => {
-        console.error('Error al consultar premios y estadísticas:', err);
-        this.error = 'Error al cargar los datos desde el backend';
+      error: () => {
+        this.errorMessage = 'No se pudo conectar con el backend de Avengers.';
         this.loading = false;
       }
     });

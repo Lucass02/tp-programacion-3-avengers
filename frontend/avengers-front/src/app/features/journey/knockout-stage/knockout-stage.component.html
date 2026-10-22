@@ -1,250 +1,240 @@
 <main class="knockout-stage-page">
-    <header class="r6-header">
-      <span class="caption-box">
-        {{ translate('r6.caption', pageState.lang) }}
-      </span>
-      <div class="r6-title-row">
-        <h1 id="knockout-stage-title" class="knockout-stage__title">
-          {{ translate('r6.title', pageState.lang) }}
-        </h1>
-        <p class="knockout-stage__description">
-          {{ translate('r6.subtitle', pageState.lang) }}
-        </p>
-      </div>
-    </header>
-  <div class="knockout-bracket__scroll">
-    <div class="knockout-bracket" *ngIf="pageState.status === 'data'">
+  <header class="r6-header">
+    <span class="caption-box">
+      {{ translate('r6.caption', pageState.lang) }}
+    </span>
+    <div class="r6-title-row">
+      <h1 id="knockout-stage-title" class="knockout-stage__title">
+        {{ translate('r6.title', pageState.lang) }}
+      </h1>
+      <p class="knockout-stage__description">
+        {{ translate('r6.subtitle', pageState.lang) }}
+      </p>
+    </div>
+  </header>
+
+  <div>
+    <div class="knockout-bracket" *ngIf="pageState.status === 'data' && pageState.data">
       <section
-        class="knockout-round knockout-round--round-of-16"
-        aria-labelledby="round-of-16-title"
+        *ngFor="let round of pageState.data.knockout.rounds"
+        class="knockout-round"
+        [ngClass]="[
+          'knockout-round--' + getStageInfo(round?.stageCode).cssClass,
+          getRoundViewMode(round?.stageCode) === 'encounters' ? 'knockout-round--encounters' : '',
+        ]"
+        [attr.aria-labelledby]="round?.stageCode + '-title'"
       >
-        <h2 id="round-of-16-title" class="knockout-round__title">
-          {{ translate('r6.roundOf16', pageState.lang) }}
-        </h2>
+        <ng-container *ngIf="round?.stageCode">
+          <button
+            type="button"
+            [id]="round.stageCode + '-title'"
+            class="knockout-round__title knockout-round__title--toggle"
+            [class.knockout-round__title--static]="!isToggleable(round.stageCode)"
+            [attr.aria-expanded]="
+              isToggleable(round.stageCode)
+                ? getRoundViewMode(round.stageCode) === 'encounters'
+                : null
+            "
+            [attr.aria-controls]="round.stageCode + '-content'"
+            [disabled]="!isToggleable(round.stageCode)"
+            (click)="toggleRoundView(round.stageCode)"
+          >
+            <span>
+              {{ translate(getStageInfo(round.stageCode).titleKey, pageState.lang) }}
+            </span>
+            <span
+              *ngIf="isToggleable(round.stageCode)"
+              class="knockout-round__toggle-icon"
+              [class.is-open]="getRoundViewMode(round.stageCode) === 'encounters'"
+              aria-hidden="true"
+            >
+              ▾
+            </span>
+          </button>
 
-        <div class="knockout-round__matches">
-          <div class="match" data-stage="ROUND_OF_16" data-slot="1">
-            <article class="match__card" aria-label="Partido 1">
-              <h3 class="match__title">Partido 1</h3>
+          <div [id]="round.stageCode + '-content'" class="knockout-round__content">
+            <ng-container *ngIf="getRoundViewMode(round.stageCode) === 'bracket'">
+              <div class="knockout-round__matches">
+                <div class="match-pair" *ngFor="let pair of groupMatchesIntoPairs(round.matches)">
+                  <div
+                    class="match"
+                    *ngFor="let match of pair; trackBy: trackMatch"
+                    [attr.data-stage]="round.stageCode"
+                    [attr.data-slot]="match?.slot"
+                  >
+                    <article
+                      class="match__card"
+                      [ngClass]="{ 'match__card--final': round.stageCode === 'FINAL_STAGE' }"
+                      [attr.aria-label]="'Partido ' + match.slot"
+                    >
+                      <h3 class="match__title">Partido {{ match?.slot }}</h3>
 
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo A</span>
+                      <div class="match__team" data-team-slot="A">
+                        <span class="match__team-name">
+                          {{ getTeamName(match.teamAId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(match.teamAId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
+                        </span>
+                      </div>
+
+                      <div class="match__team" data-team-slot="B">
+                        <span class="match__team-name">
+                          {{ getTeamName(match.teamBId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(match.teamBId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
+                        </span>
+                      </div>
+
+                      <p class="match__status">
+                        {{
+                          match?.winnerTeamId
+                            ? 'Finalizado'
+                            : translate('r6.pending', pageState.lang)
+                        }}
+                      </p>
+                    </article>
+                  </div>
+                </div>
               </div>
+            </ng-container>
 
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo B</span>
+            <ng-container *ngIf="getRoundViewMode(round.stageCode) === 'encounters'">
+              <div class="knockout-round__encounters">
+                <p
+                  *ngIf="getEncountersForStage(round.stageCode).length === 0"
+                  class="knockout-round__encounters-empty"
+                >
+                  {{ translate('r6.noEncounters', pageState.lang) }}
+                </p>
+
+                <article
+                  *ngFor="
+                    let encounter of getEncountersForStage(round.stageCode);
+                    trackBy: trackEncounter
+                  "
+                  class="encounter-card"
+                >
+                  <header class="encounter-card__header">
+                    <span class="encounter-card__id"> Encuentro {{ encounter.encounterId }} </span>
+                    <span
+                      class="encounter-card__badge"
+                      [ngClass]="
+                        encounter.winnerTeamId
+                          ? 'encounter-card__badge--done'
+                          : 'encounter-card__badge--pending'
+                      "
+                    >
+                      {{
+                        encounter.winnerTeamId
+                          ? 'Finalizado'
+                          : translate('r6.pending', pageState.lang)
+                      }}
+                    </span>
+                  </header>
+
+                  <div class="encounter-card__faceoff">
+                    <div
+                      class="encounter-card__team"
+                      [class.encounter-card__team--winner]="
+                        !!encounter.winnerTeamId && encounter.winnerTeamId === encounter.teamAId
+                      "
+                    >
+                      <span class="encounter-card__team-label">
+                        <span class="encounter-card__team-name">
+                          {{ getTeamName(encounter.teamAId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(encounter.teamAId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
+                        </span>
+                      </span>
+                      <span class="encounter-card__damage">
+                        {{ getDamageDealt(encounter, encounter.teamAId) }} daño
+                      </span>
+                    </div>
+
+                    <span class="encounter-card__vs">VS</span>
+
+                    <div
+                      class="encounter-card__team"
+                      [class.encounter-card__team--winner]="
+                        !!encounter.winnerTeamId && encounter.winnerTeamId === encounter.teamBId
+                      "
+                    >
+                      <span class="encounter-card__team-label">
+                        <span class="encounter-card__team-name">
+                          {{ getTeamName(encounter.teamBId) }}
+                        </span>
+                        <span
+                          *ngIf="isPlayerTeam(encounter.teamBId)"
+                          class="team-badge team-badge--player"
+                        >
+                          {{ translate('r6.yourTeam', pageState.lang) }}
+                        </span>
+                      </span>
+                      <span class="encounter-card__damage">
+                        {{ getDamageDealt(encounter, encounter.teamBId) }} daño
+                      </span>
+                    </div>
+                  </div>
+                </article>
               </div>
-
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
+            </ng-container>
           </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="2">
-            <article class="match__card" aria-label="Partido 2">
-              <h3 class="match__title">Partido 2</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo C</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo D</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="3">
-            <article class="match__card" aria-label="Partido 3">
-              <h3 class="match__title">Partido 3</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo E</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo F</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="4">
-            <article class="match__card" aria-label="Partido 4">
-              <h3 class="match__title">Partido 4</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo G</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo H</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="5">
-            <article class="match__card" aria-label="Partido 5">
-              <h3 class="match__title">Partido 5</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo I</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo J</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="6">
-            <article class="match__card" aria-label="Partido 6">
-              <h3 class="match__title">Partido 6</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo K</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo L</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="7">
-            <article class="match__card" aria-label="Partido 7">
-              <h3 class="match__title">Partido 7</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo M</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo N</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="ROUND_OF_16" data-slot="8">
-            <article class="match__card" aria-label="Partido 8">
-              <h3 class="match__title">Partido 8</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Equipo O</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Equipo P</span>
-              </div>
-              <p class="match__status">{{ translate('r6.pending', pageState.lang) }}</p>
-            </article>
-          </div>
-        </div>
+        </ng-container>
       </section>
 
       <section
-        class="knockout-round knockout-round--quarterfinals"
-        aria-labelledby="quarterfinals-title"
+        class="knockout-round knockout-round--final"
+        *ngIf="pageState.data.finalists"
+        aria-labelledby="final-title"
       >
-        <h2 id="quarterfinals-title" class="knockout-round__title">
-          {{ translate('r6.quarterfinal', pageState.lang) }}
-        </h2>
-
-        <div class="knockout-round__matches">
-          <div class="match" data-stage="QUARTERFINAL" data-slot="1">
-            <article class="match__card" aria-label="Cuarto de final 1">
-              <h3 class="match__title">Partido 9</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <p class="match__status">Pendiente de clasificación</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="QUARTERFINAL" data-slot="2">
-            <article class="match__card" aria-label="Cuarto de final 2">
-              <h3 class="match__title">Partido 10</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <p class="match__status">Pendiente de clasificación</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="QUARTERFINAL" data-slot="3">
-            <article class="match__card" aria-label="Cuarto de final 3">
-              <h3 class="match__title">Partido 11</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <p class="match__status">Pendiente de clasificación</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="QUARTERFINAL" data-slot="4">
-            <article class="match__card" aria-label="Cuarto de final 4">
-              <h3 class="match__title">Partido 12</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <p class="match__status">Pendiente de clasificación</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="knockout-round knockout-round--semifinals" aria-labelledby="semifinals-title">
-        <h2 id="semifinals-title" class="knockout-round__title">
-          {{ translate('r6.semifinal', pageState.lang) }}
-        </h2>
-
-        <div class="knockout-round__matches">
-          <div class="match" data-stage="SEMIFINAL" data-slot="1">
-            <article class="match__card" aria-label="Semifinal 1">
-              <h3 class="match__title">Partido 13</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <p class="match__status">Pendiente de clasificación</p>
-            </article>
-          </div>
-
-          <div class="match" data-stage="SEMIFINAL" data-slot="2">
-            <article class="match__card" aria-label="Semifinal 2">
-              <h3 class="match__title">Partido 14</h3>
-              <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Por definir</span>
-              </div>
-              <p class="match__status">Pendiente de clasificación</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="knockout-round knockout-round--final" aria-labelledby="final-title">
         <h2 id="final-title" class="knockout-round__title">
           {{ translate('r6.final', pageState.lang) }}
         </h2>
 
         <div class="knockout-round__matches">
-          <div class="match" data-stage="FINAL" data-slot="1">
+          <div class="match">
             <article class="match__card match__card--final" aria-label="Final">
               <h3 class="match__title">{{ translate('r6.final', pageState.lang) }}</h3>
+
               <div class="match__team" data-team-slot="A">
-                <span class="match__team-name">Finalista 1</span>
+                <span class="match__team-name">
+                  {{ getTeamName(pageState.data.finalists.playerTeamId) }}
+                </span>
+                <span
+                  *ngIf="isPlayerTeam(pageState.data.finalists.playerTeamId)"
+                  class="team-badge team-badge--player"
+                >
+                  {{ translate('r6.yourTeam', pageState.lang) }}
+                </span>
               </div>
+
               <div class="match__team" data-team-slot="B">
-                <span class="match__team-name">Finalista 2</span>
+                <span class="match__team-name">
+                  {{ getTeamName(pageState.data.finalists.opponentTeamId) }}
+                </span>
+                <span
+                  *ngIf="isPlayerTeam(pageState.data.finalists.opponentTeamId)"
+                  class="team-badge team-badge--player"
+                >
+                  {{ translate('r6.yourTeam', pageState.lang) }}
+                </span>
               </div>
-              <p class="match__status">Pendiente</p>
+
+              <p class="match__status">
+                {{ translate('r6.finalPending', pageState.lang) }}
+              </p>
             </article>
           </div>
         </div>
@@ -265,6 +255,6 @@
 
   <app-empty-state
     *ngIf="pageState.status === 'empty'"
-    [message]="i18nService.t('empty')"
+    [message]="translate('r6.noJourneyCopy', pageState.lang)"
   ></app-empty-state>
 </main>
