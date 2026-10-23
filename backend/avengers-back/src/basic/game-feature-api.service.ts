@@ -243,7 +243,4 @@ export class GameFeatureApiService {
       targetScope: ability.targetScope,
     };
   }
-
-  
-  
 }

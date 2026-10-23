@@ -4,6 +4,7 @@ import { ApiErrorMappingRule, ApiErrorStatusMap, ErrorUtils } from '../../basic/
 import { GameFeatureApiService } from '../../basic/game-feature-api.service';
 import {
   FinalBattleActionApi,
+  FinalBattleCommandApi,
   FinalBattleDoomApi,
   FinalBattleEventApi,
   FinalBattleHeroApi,
@@ -25,6 +26,7 @@ import {
   FinalTeamModel,
   FinalVariant,
 } from './model/final-battle-screen.model';
+import { PlayFinalStageDto } from './dto/play-final-stage.dto';
 
 const FINAL_BATTLE_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
   [HttpStatus.NOT_FOUND]: {
@@ -40,6 +42,23 @@ const FINAL_BATTLE_API_ERROR_STATUS_MAP: ApiErrorStatusMap = {
 const FINAL_BATTLE_API_ERROR_FALLBACK: ApiErrorMappingRule = {
   messageCode: ErrorCode.FINAL_STAGE_UNAVAILABLE,
   message: 'Unable to load the Final right now.',
+};
+
+// ---- Errores del POST (play) ----
+const FINAL_BATTLE_PLAY_ERROR_STATUS_MAP: ApiErrorStatusMap = {
+  [HttpStatus.CONFLICT]: {
+    messageCode: ErrorCode.INVALID_FINAL_LIFECYCLE,
+    message: 'The Final cannot process this command right now.',
+  },
+  [HttpStatus.UNPROCESSABLE_ENTITY]: {
+    messageCode: ErrorCode.INVALID_FINAL_ACTION,
+    message: 'The selected action is no longer available.',
+  },
+};
+
+const FINAL_BATTLE_PLAY_ERROR_FALLBACK: ApiErrorMappingRule = {
+  messageCode: ErrorCode.FINAL_STAGE_UNAVAILABLE,
+  message: 'Unable to execute the Final command right now.',
 };
 
 interface NameCatalogs {
@@ -135,6 +154,28 @@ export class FinalBattleService {
         FINAL_BATTLE_API_ERROR_FALLBACK,
       );
     }
+  }
+
+  async play(request: PlayFinalStageDto): Promise<FinalBattleScreenModel> {
+    const teamId = this.context.getCurrentTeamId();
+    const language = this.context.language;
+
+    try {
+      const command: FinalBattleCommandApi =
+        request.type === 'CHOOSE_ACTION'
+          ? { type: request.type, actionId: request.actionId }
+          : { type: request.type };
+
+      await this.game.playFinalBattle(teamId, command, language);
+    } catch (error) {
+      ErrorUtils.mapGameApiError(
+        error,
+        FINAL_BATTLE_PLAY_ERROR_STATUS_MAP,
+        FINAL_BATTLE_PLAY_ERROR_FALLBACK,
+      );
+    }
+
+    return this.getScreen();
   }
 
   private buildScreen(state: FinalBattleStateApi, parts: ScreenParts): FinalBattleScreenModel {
