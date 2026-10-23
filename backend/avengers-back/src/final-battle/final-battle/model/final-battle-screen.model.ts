@@ -120,7 +120,18 @@ export interface FinalBattleScreenModel {
   events: FinalEventModel[];
 }
 
-export interface PlayFinalStageRequestModel {
-  type: FinalCommandType;
-  actionId?: string;
-}
+// ----------------------------------------------------------------------------
+// NOTA: PlayFinalStageRequestModel fue eliminado en B5 (R9).
+//
+// Exponía exactamente lo mismo que PlayFinalStageDto, y el DTO es la única
+// fuente de verdad real porque es lo que valida el @Body() en el controller.
+// Mantener el interface duplicado generaba confusión sobre cuál usar para
+// tipar el request del POST /final-stage/play.
+//
+// El body del POST ahora se tipa con:
+//   import { PlayFinalStageDto } from '../dto/play-final-stage.dto';
+//
+// Si en algún momento hace falta un tipo "documental" del request (ej. para
+// el Frontend, tests o docs) se vuelve a agregar, pero por ahora el contrato vive
+// en docs/r9/contrato.md y en el propio DTO.
+// ----------------------------------------------------------------------------
