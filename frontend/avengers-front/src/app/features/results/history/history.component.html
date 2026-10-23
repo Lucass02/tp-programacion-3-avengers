@@ -1,9 +1,58 @@
-<main class="student-feature-shell">
-  <h1>Historial</h1>
+<main class="history">
+  <header class="history__header">
+    <h1 class="history__title">Historial de Batallas</h1>
+    <p class="history__subtitle">Recorridos completados por tu equipo.</p>
+  </header>
 
-  <p *ngIf="pageState.status === 'loading'">Cargando...</p>
-  <p *ngIf="pageState.status === 'error'">Error: {{ pageState.error }}</p>
-  <p *ngIf="pageState.status === 'empty'">Todavía no hay recorridos completados.</p>
+  <p class="history__message" *ngIf="pageState.status === 'loading'">Cargando historial...</p>
 
-  <pre *ngIf="pageState.data">{{ pageState.data | json }}</pre>
+  <p class="history__message history__message--error" *ngIf="pageState.status === 'error'">
+    No se pudo cargar el historial: {{ pageState.error }}
+  </p>
+
+  <p class="history__message" *ngIf="pageState.status === 'empty'">
+    Todavía no hay recorridos completados.
+  </p>
+
+  <ng-container *ngIf="pageState.status === 'data' && pageState.data as history">
+    <section class="history__summary" aria-label="Resumen">
+      <dl class="history__stat">
+        <dt>Recorridos</dt>
+        <dd>{{ history.totalAttempts }}</dd>
+      </dl>
+      <dl class="history__stat history__stat--win">
+        <dt>Victorias</dt>
+        <dd>{{ history.victories }}</dd>
+      </dl>
+      <dl class="history__stat history__stat--loss">
+        <dt>Derrotas</dt>
+        <dd>{{ history.defeats }}</dd>
+      </dl>
+    </section>
+
+    <section aria-label="Listado de recorridos">
+      <ul class="history__list">
+        <li
+          class="history__item"
+          *ngFor="let item of history.items"
+          [class.history__item--win]="item.victory"
+          [class.history__item--loss]="!item.victory"
+        >
+          <article>
+            <header class="history__item-header">
+              <h2 class="history__item-title">vs {{ item.opponentName }}</h2>
+              <span class="history__badge">{{ item.victory ? 'Victoria' : 'Derrota' }}</span>
+            </header>
+            <p class="history__item-summary">{{ item.endingSummary }}</p>
+            <footer class="history__item-meta">
+              <span>Estrategia: {{ item.strategyCode }}</span>
+              <time [attr.datetime]="item.completedAt ?? item.createdAt">
+                {{ (item.completedAt ?? item.createdAt) | date: 'dd/MM/yyyy HH:mm' }}
+              </time>
+            </footer>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </ng-container>
 </main>
