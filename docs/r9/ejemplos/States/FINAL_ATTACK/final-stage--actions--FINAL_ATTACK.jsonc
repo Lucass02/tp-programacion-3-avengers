@@ -1,0 +1,237 @@
+{
+  "serverTime": "2026-10-23T12:28:18.871Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "570eb4b4-af13-486e-9e17-9551019974b8",
+    "phase": "FINAL_ATTACK",
+    "normalTurn": 20,
+    "language": "es",
+    "actions": [
+      {
+        "actionId": "bF-GRQEoIpeKIoElVYDLunyyr4jyZjIPS1_LeEShSe8",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Optic Burst",
+        "description": "Cyclops dispara un rayo óptico concentrado por la abertura.",
+        "actorHeroId": "cyclops",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "ANTAGONIST",
+          "targetId": "doctor-doom",
+          "sideCode": "DOOM"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "Wx1U68dHyu-Vkt36svKSdxpMqexo7V2iMT4YwpVWg78",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Adamantium Slash",
+        "description": "Wolverine atraviesa la abertura con sus garras de adamantium.",
+        "actorHeroId": "wolverine",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "ANTAGONIST",
+          "targetId": "doctor-doom",
+          "sideCode": "DOOM"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "e1hryntIoAr44VBdro6MaKM21o0iAtvPHD3iBkGOd-U",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Ice Shard",
+        "description": "Iceman lanza un fragmento de hielo por la abertura.",
+        "actorHeroId": "iceman",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "ANTAGONIST",
+          "targetId": "doctor-doom",
+          "sideCode": "DOOM"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "dKpIJvU7YC4ZmmYCpt7YR_GUcSXjO5yvEQo2eTO0VUE",
+        "actionCode": "OFFENSIVE_SPECIAL",
+        "label": "Absolute Zero",
+        "description": "Iceman congela la formación rival bajo una oleada de frío.",
+        "actorHeroId": "iceman",
+        "abilityId": "offensive-special",
+        "target": {
+          "targetType": "ANTAGONIST",
+          "targetId": "doctor-doom",
+          "sideCode": "DOOM"
+        },
+        "cost": {
+          "abilityPoints": 35
+        }
+      },
+      {
+        "actionId": "zKkPSr-7gC7F7_ZRue8aLlyIG-lxbjKaytiqJzqYbRU",
+        "actionCode": "SUPPORT_SPECIAL",
+        "label": "Ice Rampart",
+        "description": "Iceman levanta una cobertura de hielo para fortalecer los ataques del equipo.",
+        "actorHeroId": "iceman",
+        "abilityId": "support-special",
+        "target": {
+          "targetType": "TEAM",
+          "targetId": "player",
+          "sideCode": "PLAYER"
+        },
+        "cost": {
+          "abilityPoints": 25
+        }
+      },
+      {
+        "actionId": "cQ3yn3OtnH5AzTlLgGMcb-1K7rfe0SvnjgpvH032l1o",
+        "actionCode": "CHANGE_STRATEGY",
+        "label": "Cambiar estrategia",
+        "description": "Cambia la Estrategia a Agresiva.",
+        "strategyCode": "AGGRESSIVE",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "c_hQeAomlb7cIT2WIVKaKtWhRGX9CQgSk7qePtMcb1A",
+        "actionCode": "CHANGE_STRATEGY",
+        "label": "Cambiar estrategia",
+        "description": "Cambia la Estrategia a Defensiva.",
+        "strategyCode": "DEFENSIVE",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "zxW-ICIf-xnq1px2Eh6WOLK2ofAOj-PmaAD9WrN74ss",
+        "actionCode": "CHANGE_STRATEGY",
+        "label": "Cambiar estrategia",
+        "description": "Cambia la Estrategia a Pragmática.",
+        "strategyCode": "PRAGMATIC",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "3iKEQ4yhhLoTWKlLBTLRgWhNZD75b3x53w_bXf7zgug",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Cyclops por Jean Grey.",
+        "outgoingHeroId": "cyclops",
+        "incomingHeroId": "jean-grey",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "nOcZVcTvfirA2jMI7ZFGxjPaPq-UsfrbBoumIRQtrzk",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Wolverine por Jean Grey.",
+        "outgoingHeroId": "wolverine",
+        "incomingHeroId": "jean-grey",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "Nek02qCOEX5C9gPxyjQ0D0NNPreHW7kKVXhsDSOuRTc",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Iceman por Jean Grey.",
+        "outgoingHeroId": "iceman",
+        "incomingHeroId": "jean-grey",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "fL3LyZ25PkyEY6o2oLf_0-JxqPJr4oqUtuXqQR75jW0",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Cyclops por Storm.",
+        "outgoingHeroId": "cyclops",
+        "incomingHeroId": "storm",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "1aNuYAfqWoxJPQ9T2nERMEaGgdcsnsbvPiH1CHcdfRQ",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Wolverine por Storm.",
+        "outgoingHeroId": "wolverine",
+        "incomingHeroId": "storm",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "pUDFXYKmjkAMOZIoam1N1nap3OY4GNdpxg9w6Qgoue4",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Iceman por Storm.",
+        "outgoingHeroId": "iceman",
+        "incomingHeroId": "storm",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "kJzV0anitHNDta__tyARyBGfRZyj22w7Q29lkmHGtHw",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Cyclops por Professor X.",
+        "outgoingHeroId": "cyclops",
+        "incomingHeroId": "professor-x",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "bLY-vxoLgoyKbjpiTozbqzBB9fJ-afAFL3t36waZLaY",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Wolverine por Professor X.",
+        "outgoingHeroId": "wolverine",
+        "incomingHeroId": "professor-x",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "f6kfhdkrO8TF3uoJF1iZ2KB-20PZ5r0EtsLjQnO1vm8",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Iceman por Professor X.",
+        "outgoingHeroId": "iceman",
+        "incomingHeroId": "professor-x",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+/*
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage?lang=es
+
+*/
+
+{
+  "serverTime": "2026-10-23T12:04:49.419Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "variant": "DOOMSDAY",
+    "attemptId": "570eb4b4-af13-486e-9e17-9551019974b8",
+    "status": "ACTIVE",
+    "phase": "DOOMSDAY",
+    "phaseLabel": "Día del Juicio",
+    "normalTurn": 5,
+    "turnState": "AWAITING_PLAYER_ACTION",
+    "participants": {
+      "playerTeamId": "jean-grey",
+      "opponentTeamId": "generated-13"
+    },
+    "doom": {
+      "narrativeCharacterId": "doctor-doom",
+      "maximumEnergy": 750,
+      "currentEnergy": 750,
+      "threatLevelCode": "LOW"
+    },
+    "opponentAlignmentCode": "ALLIED_WITH_DOOM",
+    "revealEventSequence": 49,
+    "completion": null
+  }
+}
