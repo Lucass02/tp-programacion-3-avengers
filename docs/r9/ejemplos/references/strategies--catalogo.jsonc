@@ -1,0 +1,47 @@
+/*
+FINAL READY / PRE-FINAL
+
+ENDPOINT: /game/reference/strategies?teamId=jean-grey&lang=es
+(GET)
+  -  se cruza por code con strategyCode (de teams y de las acciones)
+  -  compatibility no se usa porque la sinergia ya viene calculada en teams
+*/
+
+{
+  "serverTime": "2026-10-23T18:17:10.758Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "language": "es",
+    "strategies": [
+      {
+        "code": "AGGRESSIVE",
+        "label": "Agresiva",
+        "description": "Prioriza la presión ofensiva y acepta un mayor riesgo defensivo."
+      },
+      {
+        "code": "DEFENSIVE",
+        "label": "Defensiva",
+        "description": "Prioriza la Resistencia y la supervivencia del Equipo."
+      },
+      {
+        "code": "BALANCED",
+        "label": "Equilibrada",
+        "description": "Equilibra ataque, defensa y conservación de recursos."
+      },
+      {
+        "code": "PRAGMATIC",
+        "label": "Pragmática",
+        "description": "Adapta las prioridades a los recursos y la amenaza actuales."
+      }
+    ],
+    "compatibility": {
+      "sameProfile": "HIGH",
+      "aggressiveVsDefensive": "LOW",
+      "otherwise": "MEDIUM"
+    }
+  }
+}
