@@ -165,23 +165,26 @@ export class GameFeatureApiService {
   }
 
   currentEncounters(teamId: string, stageId: string) {
-    return this.api.get<JourneyEncountersApi>(`/teams/${teamId}/journeys/current/encounters`,{ stageId },);
-    }
+    return this.api.get<JourneyEncountersApi>(`/teams/${teamId}/journeys/current/encounters`, {
+      stageId,
+    });
+  }
 
   finalStage(teamId: string, lang: string) {
     return this.api.get<FinalStageApi>(`/teams/${teamId}/journeys/current/final-stage`, { lang });
   }
 
   finalStageEvents(teamId: string, lang: string) {
-    return this.api.get<FinalStageEventsApi>(`/teams/${teamId}/journeys/current/final-stage/events`, { lang });
+    return this.api.get<FinalStageEventsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/events`,
+      { lang },
+    );
   }
 
   finalStageTeams(teamId: string) {
-    return this.api.get<FinalStageTeamsApi>(
-      `/teams/${teamId}/journeys/current/final-stage/teams`,
-    );
+    return this.api.get<FinalStageTeamsApi>(`/teams/${teamId}/journeys/current/final-stage/teams`);
   }
-  
+
   knockoutStage(teamId: string) {
     return this.api.get<KnockoutStageApi>(`/teams/${teamId}/journeys/current/stages`);
   }
@@ -229,6 +232,7 @@ export class GameFeatureApiService {
   strategyCatalog(teamId: string, lang: string) {
     return this.api.get<FinalBattleStrategyCatalogApi>('/reference/strategies', { lang, teamId });
   }
+  
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
     return {
       id: ability.id,
