@@ -1,4 +1,4 @@
-# Contrato de la pantalla de la Batalla Final (R9) — versión 3
+# Contrato de la pantalla de la Batalla Final (R9) — versión 4
 
 ## Endpoints del backend (prefijo /gameCore)
 
@@ -30,7 +30,7 @@ DTO: backend/avengers-back/src/final-battle/final-battle/dto/play-final-stage.dt
 3. Las acciones se agrupan por Hero y habilidad (o ítem, estrategia o cambio de formación). Cada opción del grupo es un target publicado con su propio actionId. groupKey es una clave de la interfaz, no del Game API.
 4. doom, opponentAlignmentCode y revealEventSequence solo vienen en la variante DOOMSDAY (doom también puede venir en COMPLETED); en el resto son nulos.
 5. play no devuelve el estado nuevo, solo un recibo. Después de cada operación el backend vuelve a leer todo y devuelve la pantalla completa.
-6. Errores: sin Journey, acción vencida (INVALID_FINAL_ACTION, 422) y conflicto de ciclo de vida (INVALID_LIFECYCLE, 409). Los códigos propios los define B5.
+6. Errores: el backend reenvía el messageCode del Game API tal cual. Ver la tabla "Errores que puede recibir el Frontend".
 7. Los campos nulos se muestran como ausentes, nunca como valores inventados.
 8. Idempotencia: POST /play NO es idempotente. Cada CHOOSE_ACTION consume una
 acción del turno. El Frontend debe deshabilitar Ejecutar mientras espera
@@ -50,21 +50,31 @@ Body (PlayFinalStageDto):
   { "type": "ABANDON" }                                                  // en ACTIVE
 
 - El `actionId` se toma EXACTO de `FinalBattleScreenModel.actions[].options[].actionId`.
-  El backend lo reenvía al Game API tal cual; no lo valida, no lo interpreta.
+  El backend solo verifica que sea un texto no vacío y lo reenvía al Game API tal cual;
+  no lo interpreta ni lo arma.
 - Solo se requiere `actionId` cuando `type = CHOOSE_ACTION`.
-- La respuesta es la MISMA FinalBattleScreenModel del GET, ya refrescada.
-  El FE puede reemplazar su estado directamente con esa respuesta, sin volver
-  a llamar al GET.
-- Ante 409 (INVALID_FINAL_LIFECYCLE): mostrar mensaje y refrescar con el mismo
-  método (la respuesta ya viene actualizada); el botón correcto para el nuevo
-  estado queda disponible.
-- Ante 422 (INVALID_FINAL_ACTION): mostrar mensaje, limpiar selección
-  Hero → Acción → Target y quedarse con la pantalla refrescada.
+- Campos extra en el body (por ejemplo `target` o `cost`) se rechazan con 400.
+- Si la operación sale bien, la respuesta es la MISMA FinalBattleScreenModel del GET,
+  ya refrescada. El FE reemplaza su estado con esa respuesta, sin volver a llamar al GET.
+- Si la operación falla, la respuesta trae `success: false` y `data: null`: NO trae
+  pantalla. El FE muestra el mensaje y vuelve a pedir GET /final-stage.
+
+## Errores que puede recibir el Frontend
+
+El backend reenvía el `messageCode` del Game API tal cual. El FE compara contra estos códigos:
+
+| messageCode | HTTP | Cuándo | Qué hace el FE |
+|---|---|---|---|
+| JOURNEY_REQUIRED | 409 | No hay Journey simulado | Aviso con link a /journey/simulate |
+| INVALID_LIFECYCLE | 409 | Comando no válido para el estado actual (ej.: ABANDON fuera de ACTIVE) | Mensaje + GET /final-stage |
+| INVALID_FINAL_ACTION | 422 | El actionId ya no es legal (vencido) | Mensaje + limpiar selección Hero → Acción → Target + GET /final-stage |
+| POWER_UP_UNAVAILABLE | sin verificar | El Power-Up no está disponible | Mensaje + GET /final-stage |
+| FINAL_STAGE_UNAVAILABLE | 502 | Error general (el Game API no mandó código) | Estado de error |
 
   
 
 
-## Preguntas abiertas (v2)
+## Preguntas abiertas
 
 - [x] Qué devuelven teams y actions antes de START → 409 FINAL_STAGE_NOT_ACTIVE.
 - [x] Qué devuelven events y actions antes de START → events 200 vacío; actions 409.
@@ -72,11 +82,10 @@ Body (PlayFinalStageDto):
       acciones y eventos → ver sección "Estructura del estado por fase".
 - [x] Cómo sabe la pantalla si puede ofrecer ABANDON → leer
       `status === 'ACTIVE'` del screen. En READY, COMPLETED y cualquier otro
-      estado devuelve 409 INVALID_FINAL_LIFECYCLE.
-- [ ] Qué hace ABANDON en COMPLETED → observado 409 INVALID_LIFECYCLE. El Frontend
+      estado devuelve 409 INVALID_LIFECYCLE.
+- [x] Qué hace ABANDON en COMPLETED → observado 409 INVALID_LIFECYCLE. El Frontend
       simplemente no debe ofrecer el botón cuando `status !== 'ACTIVE'`.
-- [x] Si el inventario refleja consumo de ítems durante la Final. Pendiente
-      comparar inventory antes y después de usar un POWER_UP. → sí. Se sincroniza después de cada play; un ítem agotado queda con quantity: 0 y no desaparece de la lista (confirmado jugando, B6).
+- [x] Si el inventario refleja consumo de ítems durante la Final. → sí. Se sincroniza después de cada play; un ítem agotado queda con quantity: 0 y no desaparece de la lista (confirmado jugando, B6).
 
 ## Historial
 
@@ -106,8 +115,12 @@ Body (PlayFinalStageDto):
     - Actualizado targetType: HERO | TEAM | ANTAGONIST (ya existía ANTAGONIST
       en el modelo, ahora confirmado observacionalmente).
     - Actualizado sideCode: PLAYER | OPPONENT | DOOM (DOOM confirmado).
-  - v3 (B6):
+- v3 (B6):
     - Inventario disponible en READY: antes salía vacío aunque hubiera ítems comprados.
     - FinalInventoryItemModel.targetScope ahora es FinalTargetScope | null: null si el ítem no está en el catálogo de power-ups (antes se forzaba 'TEAM').
     - Armado del inventario movido a FinalBattleService.toInventory().
     - Confirmado jugando: el inventario refleja el consumo; un ítem agotado queda con quantity: 0.
+- v4 (B6):
+    - Errores de play: la respuesta de error trae data: null; el FE debe volver a pedir GET /final-stage.
+    - El código de conflicto que llega es INVALID_LIFECYCLE (del Game API), no INVALID_FINAL_LIFECYCLE.
+    - Agregada la tabla "Errores que puede recibir el Frontend".
