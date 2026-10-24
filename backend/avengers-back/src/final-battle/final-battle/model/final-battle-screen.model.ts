@@ -78,7 +78,7 @@ export interface FinalInventoryItemModel {
   name: string;
   description: string;
   quantity: number;
-  targetScope: FinalTargetScope;
+  targetScope: FinalTargetScope | null;
   legalUseContexts: string[];
 }
 

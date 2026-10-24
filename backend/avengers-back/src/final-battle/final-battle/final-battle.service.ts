@@ -10,6 +10,8 @@ import {
   FinalBattleHeroApi,
   FinalBattleSideApi,
   FinalBattleStateApi,
+  FinalBattleInventoryApi,
+  FinalBattlePowerUpCatalogApi,
 } from '../../basic/model/game-api/final-battle.model';
 import { ApplicationContextService } from '../../basic/services/application-context.service';
 import {
@@ -114,7 +116,7 @@ export class FinalBattleService {
           doom: state.doom,
           actions: [],
           events: [],
-          inventory: [],
+          inventory: this.toInventory(inventory, powerUpCatalog),
         });
       }
 
@@ -135,17 +137,7 @@ export class FinalBattleService {
         doom: teams.doom ?? state.doom,
         actions: this.groupActions(actions),
         events: events.events.map((event) => this.toEvent(event)),
-        inventory: inventory.items.map((item) => {
-          const powerUp = powerUpCatalog.powerUps.find((p) => p.id === item.itemId);
-          return {
-            itemId: item.itemId,
-            name: powerUp?.name ?? item.itemId,
-            description: powerUp?.description ?? '',
-            quantity: item.quantity,
-            targetScope: (powerUp?.targetScope ?? 'TEAM') as FinalTargetScope,
-            legalUseContexts: item.legalUseContexts,
-          };
-        }),
+        inventory: this.toInventory(inventory, powerUpCatalog),
       });
     } catch (error) {
       ErrorUtils.mapGameApiError(
@@ -206,6 +198,23 @@ export class FinalBattleService {
       maximumEnergy: doom.maximumEnergy,
       threatLevelCode: doom.threatLevelCode,
     };
+  }
+
+  private toInventory(
+    inventory: FinalBattleInventoryApi,
+    powerUpCatalog: FinalBattlePowerUpCatalogApi,
+  ): FinalInventoryItemModel[] {
+    return inventory.items.map((item) => {
+      const powerUp = powerUpCatalog.powerUps.find((p) => p.id === item.itemId);
+      return {
+        itemId: item.itemId,
+        name: powerUp?.name ?? item.itemId,
+        description: powerUp?.description ?? '',
+        quantity: item.quantity,
+        targetScope: (powerUp?.targetScope ?? null) as FinalTargetScope | null,
+        legalUseContexts: item.legalUseContexts,
+      };
+    });
   }
 
   private emptyTeam(teamId: string, names: NameCatalogs): FinalTeamModel {

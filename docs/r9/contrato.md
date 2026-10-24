@@ -1,4 +1,4 @@
-# Contrato de la pantalla de la Batalla Final (R9) — versión 2
+# Contrato de la pantalla de la Batalla Final (R9) — versión 3
 
 ## Endpoints del backend (prefijo /gameCore)
 
@@ -106,3 +106,7 @@ Body (PlayFinalStageDto):
     - Actualizado targetType: HERO | TEAM | ANTAGONIST (ya existía ANTAGONIST
       en el modelo, ahora confirmado observacionalmente).
     - Actualizado sideCode: PLAYER | OPPONENT | DOOM (DOOM confirmado).
+  - v3 (B6):
+    - Inventario disponible en READY: antes salía vacío aunque hubiera ítems comprados.
+    - FinalInventoryItemModel.targetScope ahora es FinalTargetScope | null: null si el ítem no está en el catálogo de power-ups (antes se forzaba 'TEAM').
+    - Armado del inventario movido a FinalBattleService.toInventory().
