@@ -75,8 +75,8 @@ Body (PlayFinalStageDto):
       estado devuelve 409 INVALID_FINAL_LIFECYCLE.
 - [ ] Qué hace ABANDON en COMPLETED → observado 409 INVALID_LIFECYCLE. El Frontend
       simplemente no debe ofrecer el botón cuando `status !== 'ACTIVE'`.
-- [ ] Si el inventario refleja consumo de ítems durante la Final. Pendiente
-      comparar inventory antes y después de usar un POWER_UP.
+- [x] Si el inventario refleja consumo de ítems durante la Final. Pendiente
+      comparar inventory antes y después de usar un POWER_UP. → sí. Se sincroniza después de cada play; un ítem agotado queda con quantity: 0 y no desaparece de la lista (confirmado jugando, B6).
 
 ## Historial
 
@@ -110,3 +110,4 @@ Body (PlayFinalStageDto):
     - Inventario disponible en READY: antes salía vacío aunque hubiera ítems comprados.
     - FinalInventoryItemModel.targetScope ahora es FinalTargetScope | null: null si el ítem no está en el catálogo de power-ups (antes se forzaba 'TEAM').
     - Armado del inventario movido a FinalBattleService.toInventory().
+    - Confirmado jugando: el inventario refleja el consumo; un ítem agotado queda con quantity: 0.

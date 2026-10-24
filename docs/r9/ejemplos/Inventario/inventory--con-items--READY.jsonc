@@ -6,9 +6,8 @@ ENDPOINT: /game/teams/jean-grey/journeys/current/inventory
 
 - Estado obtenido comprando energy-minor x1 (HERO) y power-boost-all x2 (TEAM).
 - El inventario no trae nombres: se cruzan con el catálogo de power-ups (itemId = id).
-- Según el código de la Game API (falta confirmar jugando): durante la Final las
-  cantidades se sincronizan después de cada play, y un ítem gastado queda con
-  quantity: 0 en lugar de desaparecer.
+- Confirmado jugando: durante la Final las cantidades se sincronizan después de cada play,
+y un ítem gastado queda en quantity: 0 sin desaparecer de la lista.
 
   
 */
