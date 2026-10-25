@@ -1,7 +1,146 @@
-:host {
-  display: block;
+.history {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #e6edf7;
 }
 
-.student-feature-shell {
-  min-height: 100%;
+.history__header {
+  margin-bottom: 24px;
+}
+
+.history__title {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ff3b3b;
+}
+
+.history__subtitle {
+  margin: 0;
+  color: #8fa3bf;
+}
+
+.history__message {
+  padding: 16px;
+  border: 1px dashed #2a3d5a;
+  border-radius: 8px;
+  background: #0d1a2d;
+  color: #8fa3bf;
+}
+
+.history__message--error {
+  border-color: #ff3b3b;
+  color: #ff8a8a;
+}
+
+.history__summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.history__stat {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #1f3352;
+  border-radius: 8px;
+  background: #0d1a2d;
+  text-align: center;
+}
+
+.history__stat dt {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8fa3bf;
+}
+
+.history__stat dd {
+  margin: 4px 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.history__stat--win dd {
+  color: #4ade80;
+}
+
+.history__stat--loss dd {
+  color: #ff5f5f;
+}
+
+.history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history__item {
+  padding: 16px;
+  border: 1px solid #1f3352;
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: #0d1a2d;
+}
+
+.history__item--win {
+  border-left-color: #4ade80;
+}
+
+.history__item--loss {
+  border-left-color: #ff5f5f;
+}
+
+.history__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history__item-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.history__badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #1f3352;
+}
+
+.history__item--win .history__badge {
+  color: #4ade80;
+}
+
+.history__item--loss .history__badge {
+  color: #ff5f5f;
+}
+
+.history__item-summary {
+  margin: 12px 0;
+  color: #c3d0e3;
+}
+
+.history__item-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: #8fa3bf;
+}
+
+@media (max-width: 600px) {
+  .history__summary {
+    grid-template-columns: 1fr;
+  }
 }

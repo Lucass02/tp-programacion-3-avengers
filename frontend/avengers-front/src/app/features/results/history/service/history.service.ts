@@ -3,10 +3,26 @@ import { ApiError, toApiError } from '../../../../core/models/api-error.interfac
 import { ApiService } from '../../../../core/services/api.service';
 import { BaseApiService } from '../../../../core/services/base-api.service';
 
+export interface HistoryItem {
+  attemptId: string;
+  createdAt: string;
+  completedAt: string | null;
+  strategyCode: string;
+  outcomeCode: string;
+  endingCode: string;
+  opponentId: string;
+  opponentName: string;
+  endingSummary: string;
+  victory: boolean;
+}
+
 export interface HistoryApi {
   teamId: string;
   language: string;
-  items: unknown[];
+  totalAttempts: number;
+  victories: number;
+  defeats: number;
+  items: HistoryItem[];
 }
 
 export interface HistoryViewModel {
