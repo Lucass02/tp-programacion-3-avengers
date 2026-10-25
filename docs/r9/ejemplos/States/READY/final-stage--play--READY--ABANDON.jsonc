@@ -1,0 +1,21 @@
+/*
+
+Final stage: READY
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage/play
+POST: { "type": "ABANDON" }
+la respuesta genera un error 409 con el messageCode: "INVALID_LIFECYCLE"
+
+
+*/
+
+{
+  "serverTime": "2026-10-22T19:41:24.861Z",
+  "success": false,
+  "responseMessage": {
+    "messageCode": "INVALID_LIFECYCLE",
+    "message": "The command is invalid for the current Journey lifecycle."
+  },
+  "data": null
+}
+

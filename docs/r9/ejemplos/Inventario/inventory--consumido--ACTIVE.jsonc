@@ -1,0 +1,37 @@
+/*
+    FINAL ACTIVA
+    ENDPOINT: /game/teams/jean-grey/journeys/current/inventory
+    (GET)
+    -tras usar power-boost-all una vez y energy-minor una vez
+*/
+
+{
+  "serverTime": "2026-10-24T01:37:45.698Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "b1d9a586-fdb8-4f46-92e9-2dcfc5c8547f",
+    "teamId": "jean-grey",
+    "items": [
+      {
+        "itemId": "energy-minor",
+        "quantity": 0,
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      },
+      {
+        "itemId": "power-boost-all",
+        "quantity": 1,
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      }
+    ]
+  }
+}

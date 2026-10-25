@@ -1,0 +1,298 @@
+
+/*
+FINAL READY / PRE-FINAL
+
+CATALOGO DE POWER UPS
+
+ENDPOINT: /game/reference/power-ups?teamId=jean-grey&lang=es
+(GET)
+
+- se cruza con el inventario por id = itemId,
+- el alcance está en targetScope (HERO o TEAM),
+- acá se llama useContexts y en el inventario legalUseContexts
+- teamId es necesario: los precios y definiciones quedan capturados por Journey.
+- name y description ya vienen traducidos según lang.
+- La forma de effect cambia según effectCode.
+
+*/
+
+
+
+
+{
+  "serverTime": "2026-10-23T16:55:45.711Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "language": "es",
+    "powerUps": [
+      {
+        "id": "energy-minor",
+        "name": "Recuperación menor de Energía",
+        "description": "Recupera Energía de un Héroe vivo hasta el objetivo autoritativo; no revive.",
+        "categoryCode": "ENERGY",
+        "price": 10,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ENERGY_RECOVERY",
+          "targetPercentage": 10,
+          "canRevive": false
+        }
+      },
+      {
+        "id": "energy-major",
+        "name": "Recuperación mayor de Energía",
+        "description": "Recupera Energía de un Héroe vivo hasta el objetivo autoritativo; no revive.",
+        "categoryCode": "ENERGY",
+        "price": 20,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ENERGY_RECOVERY",
+          "targetPercentage": 25,
+          "canRevive": false
+        }
+      },
+      {
+        "id": "energy-full",
+        "name": "Recuperación total de Energía",
+        "description": "Recupera Energía de un Héroe vivo hasta el objetivo autoritativo; no revive.",
+        "categoryCode": "ENERGY",
+        "price": 35,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ENERGY_RECOVERY",
+          "targetPercentage": 100,
+          "canRevive": false
+        }
+      },
+      {
+        "id": "ap-minor",
+        "name": "Recuperación menor de AP",
+        "description": "Recupera Puntos de Habilidad de un Héroe vivo hasta el objetivo autoritativo.",
+        "categoryCode": "ABILITY_POINTS",
+        "price": 10,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ABILITY_POINT_RECOVERY",
+          "targetPercentage": 10
+        }
+      },
+      {
+        "id": "ap-major",
+        "name": "Recuperación mayor de AP",
+        "description": "Recupera Puntos de Habilidad de un Héroe vivo hasta el objetivo autoritativo.",
+        "categoryCode": "ABILITY_POINTS",
+        "price": 20,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ABILITY_POINT_RECOVERY",
+          "targetPercentage": 25
+        }
+      },
+      {
+        "id": "ap-full",
+        "name": "Recuperación total de AP",
+        "description": "Recupera Puntos de Habilidad de un Héroe vivo hasta el objetivo autoritativo.",
+        "categoryCode": "ABILITY_POINTS",
+        "price": 35,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ABILITY_POINT_RECOVERY",
+          "targetPercentage": 100
+        }
+      },
+      {
+        "id": "ap-minor-all",
+        "name": "Recuperación menor de AP - Todos",
+        "description": "Recupera Puntos de Habilidad de los Héroes activos hasta sus objetivos individuales.",
+        "categoryCode": "ABILITY_POINTS",
+        "price": 10,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ABILITY_POINT_RECOVERY",
+          "targetPercentage": 10
+        }
+      },
+      {
+        "id": "ap-major-all",
+        "name": "Recuperación mayor de AP - Todos",
+        "description": "Recupera Puntos de Habilidad de los Héroes activos hasta sus objetivos individuales.",
+        "categoryCode": "ABILITY_POINTS",
+        "price": 20,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ABILITY_POINT_RECOVERY",
+          "targetPercentage": 25
+        }
+      },
+      {
+        "id": "ap-full-all",
+        "name": "Recuperación total de AP - Todos",
+        "description": "Recupera Puntos de Habilidad de los Héroes activos hasta sus objetivos individuales.",
+        "categoryCode": "ABILITY_POINTS",
+        "price": 35,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "ABILITY_POINT_RECOVERY",
+          "targetPercentage": 100
+        }
+      },
+      {
+        "id": "revive",
+        "name": "Revivir",
+        "description": "Revive a un Héroe KO con los objetivos parciales autoritativos de Energía y Puntos de Habilidad.",
+        "categoryCode": "REVIVE",
+        "price": 30,
+        "targetScope": "HERO",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "REVIVE"
+        }
+      },
+      {
+        "id": "power-boost-all",
+        "name": "Impulso de Poder - Todos",
+        "description": "Aplica una mejora temporal de estadística al Equipo.",
+        "categoryCode": "TEMPORARY_BOOST",
+        "price": 15,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "STAT_BOOST",
+          "statCode": "POWER",
+          "percentage": 10,
+          "durationRounds": 2
+        }
+      },
+      {
+        "id": "resistance-boost-all",
+        "name": "Impulso de Resistencia - Todos",
+        "description": "Aplica una mejora temporal de estadística al Equipo.",
+        "categoryCode": "TEMPORARY_BOOST",
+        "price": 15,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "STAT_BOOST",
+          "statCode": "RESISTANCE",
+          "percentage": 10,
+          "durationRounds": 2
+        }
+      },
+      {
+        "id": "agility-boost-all",
+        "name": "Impulso de Agilidad - Todos",
+        "description": "Aplica una mejora temporal de estadística al Equipo.",
+        "categoryCode": "TEMPORARY_BOOST",
+        "price": 15,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "STAT_BOOST",
+          "statCode": "AGILITY",
+          "percentage": 10,
+          "durationRounds": 2
+        }
+      },
+      {
+        "id": "ability-boost-all",
+        "name": "Impulso de Habilidad - Todos",
+        "description": "Aplica una mejora temporal de estadística al Equipo.",
+        "categoryCode": "TEMPORARY_BOOST",
+        "price": 15,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "STAT_BOOST",
+          "statCode": "ABILITY",
+          "percentage": 10,
+          "durationRounds": 2
+        }
+      },
+      {
+        "id": "extra-team-action-all",
+        "name": "Acción de Equipo extra - Todos",
+        "description": "Agrega una Acción de Equipo limitada para la Etapa Final.",
+        "categoryCode": "EXTRA_RESOURCE",
+        "price": 25,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "EXTRA_TEAM_ACTION"
+        }
+      },
+      {
+        "id": "extra-leader-ability-all",
+        "name": "Habilidad de Líder extra - Todos",
+        "description": "Agrega un uso limitado de Habilidad de Líder para la Etapa Final.",
+        "categoryCode": "EXTRA_RESOURCE",
+        "price": 30,
+        "targetScope": "TEAM",
+        "useContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ],
+        "effect": {
+          "effectCode": "EXTRA_LEADER_ABILITY"
+        }
+      }
+    ]
+  }
+}

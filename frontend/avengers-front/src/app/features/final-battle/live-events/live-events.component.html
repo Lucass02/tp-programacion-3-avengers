@@ -1,4 +1,111 @@
-<main class="student-feature-shell">
-  <pre>{{ pageState.status }}</pre>
-  <pre>{{ pageState.data | json }}</pre>
-</main>
+<section class="live-events">
+  <header class="live-events__header">
+    <p class="live-events__caption">{{ i18nService.t('r10.caption') }}</p>
+    <h1 class="live-events__title">{{ i18nService.t('r10.title') }}</h1>
+    <p class="live-events__subtitle">{{ i18nService.t('r10.subtitle') }}</p>
+  </header>
+
+  <section *ngIf="(pageState.status === 'data' || pageState.status === 'empty') && pageState.data as data"
+    class="live-events__status-box" [attr.aria-label]="i18nService.t('r10.status')">
+    <ul class="live-events__status-list">
+      <li>
+        <div class="live-events__status-item">
+          <span class="live-events__status-label">{{ i18nService.t('r10.status') }}</span>
+          <strong class="live-events__status-value">{{ statusLabel(data.status) }}</strong>
+        </div>
+      </li>
+      <li *ngIf="data.outcomeCode">
+        <div class="live-events__status-item">
+          <span class="live-events__status-label">{{ i18nService.t('r10.result') }}</span>
+          <strong class="live-events__status-value">{{ outcomeLabel(data.outcomeCode) }}</strong>
+        </div>
+      </li>
+      <li>
+        <div class="live-events__status-item">
+          <span class="live-events__status-label">{{ i18nService.t('r10.phase') }}</span>
+          <strong class="live-events__status-value">{{ data.phaseLabel }}</strong>
+        </div>
+      </li>
+      <li>
+        <div class="live-events__status-item">
+          <span class="live-events__status-value">{{ i18nService.t('r10.turn', { turn: data.normalTurn }) }}</span>
+        </div>
+      </li>
+    </ul>
+    <div class="live-events__actions">
+      <button *ngIf="pageState.status === 'data'" type="button" class="live-events__jump-button"
+        (click)="scrollToEnd()">
+        {{ i18nService.t('r10.goToEnd') }}
+      </button>
+      <button class="live-events__refresh-button" type="button" (click)="refresh()">
+        {{ i18nService.t('r10.refresh') }}
+      </button>
+    </div>
+  </section>
+
+  <section *ngIf="pageState.status === 'data' && pageState.data as data" aria-labelledby="live-events-title">
+    <h2 class="live-events__section-header" id="live-events-title">{{ i18nService.t('r10.events') }}</h2>
+    <ol #lista class="live-events__events-list">
+      <li class="live-events__event" *ngFor="let event of data.events; trackBy: trackBySequence">
+        <div class="live-events__event-top">
+          <p class="live-events__event-head">
+            <span class="live-events__tag-turn">{{ i18nService.t('r10.turn', { turn: event.turn }) }}</span>
+            <span class="live-events__tag" [attr.title]="i18nService.t('r10.eventType')">{{ event.eventCode }}</span>
+          </p>
+          <dl class="live-events__values">
+            <div *ngIf="event.values.actorName" class="live-events__value--actor">
+              <dt>{{ i18nService.t('r10.actor') }}</dt>
+              <dd>{{ event.values.actorName }}</dd>
+            </div>
+            <div *ngIf="event.values.actionName" class="live-events__value--action">
+              <dt>{{ i18nService.t('r10.action') }}</dt>
+              <dd>{{ event.values.actionName }}</dd>
+            </div>
+            <div *ngIf="event.values.targetName" class="live-events__value--target">
+              <dt>{{ i18nService.t('r10.target') }}</dt>
+              <dd>{{ event.values.targetName }}</dd>
+            </div>
+            <div *ngIf="event.values.healing !== undefined" class="live-events__value--healing">
+              <dt>{{ i18nService.t('r10.healing') }}</dt>
+              <dd>{{ event.values.healing }}</dd>
+            </div>
+            <div *ngIf="event.values.apChange !== undefined" class="live-events__value--ap">
+              <dt>{{ i18nService.t('r10.apChange') }}</dt>
+              <dd>{{ event.values.apChange }}</dd>
+            </div>
+            <div *ngIf="event.values.abilityPoints !== undefined" class="live-events__value--ap">
+              <dt>{{ i18nService.t('r10.abilityPoints') }}</dt>
+              <dd>{{ event.values.abilityPoints }}</dd>
+            </div>
+            <div *ngIf="event.values.damage !== undefined" class="live-events__value--damage">
+              <dt>{{ i18nService.t('r10.damage') }}</dt>
+              <dd>{{ event.values.damage }}</dd>
+            </div>
+          </dl>
+        </div>
+        <p class="live-events__line" *ngFor="let line of event.lines"><strong class="live-events__speaker"
+            *ngIf="line.speakerName">{{ line.speakerName }}:</strong>
+          {{ line.text }}
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <app-loading-state *ngIf="pageState.status === 'loading'" [message]="i18nService.t('loading')"></app-loading-state>
+
+  <section *ngIf="pageState.status === 'error' && isNoJourney" class="live-events__notice"
+    aria-labelledby="live-events-no-journey">
+    <h2 id="live-events-no-journey">{{ i18nService.t('r10.noBattle') }}</h2>
+    <p>{{ i18nService.t('r10.noBattleCopy') }}</p>
+    <a class="button" routerLink="/journey/simulate">{{ i18nService.t('r10.simulateLink') }}</a>
+  </section>
+
+  <ng-container *ngIf="pageState.status === 'error' && !isNoJourney">
+    <app-error-state [message]="pageState.error ?? i18nService.t('error')"
+      [messageCode]="pageState.errorCode ?? null"></app-error-state>
+    <button type="button" class="button button-secondary" (click)="retry()">
+      {{ i18nService.t('retry') }}
+    </button>
+  </ng-container>
+
+  <app-empty-state *ngIf="pageState.status === 'empty'" [message]="i18nService.t('r10.emptyEvents')"></app-empty-state>

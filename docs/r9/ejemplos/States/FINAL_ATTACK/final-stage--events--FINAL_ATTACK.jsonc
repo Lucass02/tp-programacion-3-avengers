@@ -1,0 +1,4881 @@
+{
+  "serverTime": "2026-10-23T12:27:31.450Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "570eb4b4-af13-486e-9e17-9551019974b8",
+    "language": "es",
+    "events": [
+      {
+        "sequence": 1,
+        "turn": 0,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "TOURNAMENT_FINAL_STARTED",
+        "messageCode": "finalStage.opening.silverSurfer",
+        "values": {
+          "actorIdentityId": "silver-surfer",
+          "playerTeamId": "jean-grey",
+          "opponentTeamId": "generated-13"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "silver-surfer",
+              "text": "Treinta y dos equipos respondieron al llamado. Solo quedan dos. Luchen con todo lo que tienen. El multiverso puede depender del equipo que permanezca en pie.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 2,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "actionName": "Ruby Beam",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops lleva Ruby Beam al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 3,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "apChange": -30,
+          "abilityPoints": 103
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops recupera energía de habilidad y queda con 103 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 4,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Daredevil!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 5,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "amount": 95,
+          "damage": 95,
+          "energy": 123
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil se tambalea bajo el impacto! Su energía cae a 123.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 6,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Beta Ray Bill!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 7,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "amount": 88,
+          "damage": 88,
+          "energy": 231
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill se tambalea bajo el impacto! Su energía cae a 231.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 8,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Shang-Chi!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 9,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT",
+          "amount": 102,
+          "damage": 102,
+          "energy": 166
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi se tambalea bajo el impacto! Su energía cae a 166.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 10,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Hell's Kitchen Resolve",
+          "actionCode": "LEADER_ABILITY"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil convierte Hell's Kitchen Resolve en la señal que coordina a todos los héroes!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "EFFECT",
+        "messageCode": "finalStage.combat.effect",
+        "values": {
+          "targetId": "PLAYER",
+          "targetSideCode": "PLAYER",
+          "statCode": "power",
+          "percent": -15,
+          "duration": 2
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡El poder se reúne alrededor de Equipo del jugador; el cambio dura 2 turnos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 12,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "actionName": "Psychic Pulse",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey abre el intercambio con Psychic Pulse, un golpe rápido que pone a prueba la defensa!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 13,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey encuentra un hueco en la defensa de Shang-Chi!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT",
+          "amount": 40,
+          "damage": 40,
+          "energy": 126
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi se tambalea bajo el impacto! Su energía cae a 126.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 15,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "apChange": 0,
+          "abilityPoints": 145
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey recupera AP y alcanza los 145 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 16,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "shang-chi",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Ten Rings Strike",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi abre el intercambio con Ten Rings Strike, un golpe rápido que pone a prueba la defensa!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 17,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "shang-chi",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi golpea el vacío mientras Cyclops se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 18,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "EFFECT_EXPIRED",
+        "messageCode": "finalStage.combat.effectExpired",
+        "values": {
+          "targetId": "PLAYER",
+          "targetSideCode": "PLAYER",
+          "statCode": "power"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "El efecto sobre Equipo del jugador se desvanece; el campo de batalla vuelve a estabilizarse.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 19,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "actionName": "Phoenix Force",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey lleva Phoenix Force al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 20,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 110
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey recupera energía de habilidad y queda con 110 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 21,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey golpea el vacío mientras Daredevil se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 22,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey atraviesa la guardia de Beta Ray Bill!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 23,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "amount": 85,
+          "damage": 85,
+          "energy": 146
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 24,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey atraviesa la guardia de Shang-Chi!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 25,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT",
+          "amount": 99,
+          "damage": 99,
+          "energy": 27
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 26,
+        "turn": 2,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi deja paso a X-23 / Laura Kinney; la formación encuentra un nuevo ritmo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 27,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Stormbreaker Blow",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill abre el intercambio con Stormbreaker Blow, un golpe rápido que pone a prueba la defensa!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 28,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill encuentra un hueco en la defensa de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 29,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 5,
+          "damage": 5,
+          "energy": 234
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm se tambalea bajo el impacto! Su energía cae a 234.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 30,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "apChange": 0,
+          "abilityPoints": 71
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill recupera AP y alcanza los 71 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 31,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "actionName": "Phoenix Force",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey desata Phoenix Force y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 32,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 75
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey recupera AP y alcanza los 75 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 33,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey atraviesa la guardia de Daredevil!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 34,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "amount": 95,
+          "damage": 95,
+          "energy": 28
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 35,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey atraviesa la guardia de Beta Ray Bill!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 36,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "amount": 85,
+          "damage": 85,
+          "energy": 61
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 37,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey atraviesa la guardia de X-23 / Laura Kinney!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 38,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "amount": 98,
+          "damage": 98,
+          "energy": 154
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 39,
+        "turn": 3,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "black-panther",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Black Panther entra en combate mientras Beta Ray Bill se retira, conservando cada cicatriz.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 40,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Berserker Talons",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney desata Berserker Talons y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 41,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "apChange": -30,
+          "abilityPoints": 60
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney recupera AP y alcanza los 60 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 42,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney atraviesa la guardia de Jean Grey!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 43,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "amount": 7,
+          "damage": 7,
+          "energy": 224
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 44,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney atraviesa la guardia de Cyclops!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 45,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 7,
+          "damage": 7,
+          "energy": 208
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 46,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney atraviesa la guardia de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 47,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 7,
+          "damage": 7,
+          "energy": 227
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 48,
+        "turn": 4,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "SURFER_ENOUGH",
+        "messageCode": "finalStage.reveal.enough",
+        "values": {
+          "actorIdentityId": "silver-surfer"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "silver-surfer",
+              "text": "Basta.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 49,
+        "turn": 4,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_REVEALED",
+        "messageCode": "finalStage.reveal.identity",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "previousIdentityId": "silver-surfer",
+          "revealedIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "La forma plateada se quiebra. Bajo ella emerge una armadura verde y acero. Doctor Doom aparece.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 50,
+        "turn": 4,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_EXPLANATION",
+        "messageCode": "finalStage.reveal.doomExplanation",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Nunca hubo una guerra contra Dormammu.",
+              "lineSequence": 1
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Solo hubo una prueba.",
+              "lineSequence": 2
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Le dieron a Doom exactamente lo que necesitaba: los héroes más poderosos de cada realidad.",
+              "lineSequence": 3
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Estos mundos fracturados no necesitan ser salvados. Deben ser recreados.",
+              "lineSequence": 4
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 51,
+        "turn": 4,
+        "phase": "DOOMSDAY",
+        "eventCode": "PLAYER_REJECTION",
+        "messageCode": "finalStage.reveal.playerRejection",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "speakerTeamId": "jean-grey"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "Nos trajiste aquí y nos obligaste a luchar entre nosotros.",
+              "lineSequence": 1
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "El torneo terminó.",
+              "lineSequence": 2
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "Ahora conocemos la verdad y lucharemos juntos contra vos.",
+              "lineSequence": 3
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 52,
+        "turn": 4,
+        "phase": "DOOMSDAY",
+        "eventCode": "OPPONENT_ALLIANCE",
+        "messageCode": "finalStage.reveal.opponentAlliance",
+        "values": {
+          "actorHeroId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "speakerTeamId": "generated-13",
+          "alignmentCode": "ALLIED_WITH_DOOM"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "daredevil",
+              "text": "No. Doom tiene razón.",
+              "lineSequence": 1
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "¿Qué?",
+              "lineSequence": 2
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "daredevil",
+              "text": "Vimos guerras y destrucción sin fin. Si Doom puede construir algo mejor, lo ayudaremos.",
+              "lineSequence": 3
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Al fin, uno de ustedes lo entiende.",
+              "lineSequence": 4
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "Entonces también los detendremos a ustedes.",
+              "lineSequence": 5
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 53,
+        "turn": 4,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOMSDAY_BEGINS",
+        "messageCode": "finalStage.reveal.finalBattleBegins",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "nextNormalTurn": 5
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Sobrevivieron a mi torneo. Ahora sobrevivan a Doom. Que comience la batalla final.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 54,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "actionName": "Phoenix Force",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey lleva Phoenix Force al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 55,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 40
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey recupera energía de habilidad y queda con 40 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 56,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey golpea el vacío mientras Doctor Doom se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 57,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Billy Club Strike",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil abre el intercambio con Billy Club Strike, un golpe rápido que pone a prueba la defensa!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 58,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "daredevil",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil encuentra un hueco en la defensa de Cyclops!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 59,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "daredevil",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 4,
+          "damage": 4,
+          "energy": 204
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops se tambalea bajo el impacto! Su energía cae a 204.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 60,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "daredevil",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "apChange": 0,
+          "abilityPoints": 90
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil recupera AP y alcanza los 90 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 61,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "actionName": "Phoenix Force",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey desata Phoenix Force y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 62,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 5
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey recupera AP y alcanza los 5 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 63,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil esquiva el golpe de Jean Grey!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 64,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey encuentra un hueco en la defensa de Black Panther!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 65,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT",
+          "amount": 99,
+          "damage": 99,
+          "energy": 149
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther se tambalea bajo el impacto! Su energía cae a 149.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 66,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey encuentra un hueco en la defensa de X-23 / Laura Kinney!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 67,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "amount": 95,
+          "damage": 95,
+          "energy": 59
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney se tambalea bajo el impacto! Su energía cae a 59.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 68,
+        "turn": 5,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Wiccan entra en combate mientras X-23 / Laura Kinney se retira, conservando cada cicatriz.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 69,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Demiurge Surge",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan lleva Demiurge Surge al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 70,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "apChange": -35,
+          "abilityPoints": 85
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan recupera energía de habilidad y queda con 85 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 71,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan encuentra un hueco en la defensa de Jean Grey!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 72,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "amount": 8,
+          "damage": 8,
+          "energy": 216
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey se tambalea bajo el impacto! Su energía cae a 216.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 73,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan golpea el vacío mientras Cyclops se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 74,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan atraviesa la guardia de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 75,
+        "turn": 6,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 8,
+          "damage": 8,
+          "energy": 219
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 76,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "actionName": "Optic Burst",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops descarga Optic Burst y atraviesa la guardia rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 77,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops atraviesa la guardia de Black Panther!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 78,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT",
+          "amount": 50,
+          "damage": 50,
+          "energy": 99
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 79,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "apChange": 10,
+          "abilityPoints": 113
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops recupera energía de habilidad y queda con 113 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 80,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Demiurge Surge",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan lleva Demiurge Surge al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 81,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "apChange": -35,
+          "abilityPoints": 50
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan recupera energía de habilidad y queda con 50 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 82,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan encuentra un hueco en la defensa de Jean Grey!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 83,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "amount": 8,
+          "damage": 8,
+          "energy": 208
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey se tambalea bajo el impacto! Su energía cae a 208.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 84,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan golpea el vacío mientras Cyclops se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 85,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan atraviesa la guardia de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 86,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "wiccan",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 8,
+          "damage": 8,
+          "energy": 211
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 87,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "actionName": "Ruby Beam",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops desata Ruby Beam y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 88,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "apChange": -30,
+          "abilityPoints": 83
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops recupera AP y alcanza los 83 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 89,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops atraviesa la guardia de Daredevil!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 90,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT",
+          "amount": 28,
+          "damage": 28,
+          "energy": 0
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 91,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "KO",
+        "messageCode": "finalStage.combat.ko",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Daredevil cae! La luz de un héroe vacila en el campo de batalla.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 92,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Black Panther!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 93,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT",
+          "amount": 94,
+          "damage": 94,
+          "energy": 5
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther se tambalea bajo el impacto! Su energía cae a 5.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 94,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Wiccan!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 95,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "amount": 93,
+          "damage": 93,
+          "energy": 111
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan se tambalea bajo el impacto! Su energía cae a 111.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 96,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "daredevil"
+          ],
+          "targetId": "daredevil",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Beta Ray Bill entra en combate mientras Daredevil se retira, conservando cada cicatriz.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 97,
+        "turn": 7,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther deja paso a X-23 / Laura Kinney; la formación encuentra un nuevo ritmo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 98,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Godstorm Charge",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill lleva Godstorm Charge al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 99,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "apChange": -35,
+          "abilityPoints": 36
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill recupera energía de habilidad y queda con 36 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 100,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill golpea el vacío mientras Jean Grey se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 101,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill atraviesa la guardia de Cyclops!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 102,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 7,
+          "damage": 7,
+          "energy": 197
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 103,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill atraviesa la guardia de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 104,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "beta-ray-bill",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 8,
+          "damage": 8,
+          "energy": 203
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 105,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "actionName": "Ruby Beam",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops lleva Ruby Beam al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 106,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "apChange": -30,
+          "abilityPoints": 53
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops recupera energía de habilidad y queda con 53 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 107,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Beta Ray Bill!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 108,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT",
+          "amount": 61,
+          "damage": 61,
+          "energy": 0
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill se tambalea bajo el impacto! Su energía cae a 0.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 109,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "KO",
+        "messageCode": "finalStage.combat.ko",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Beta Ray Bill queda fuera de combate, pero la voluntad del equipo perdura!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 110,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney esquiva el golpe de Cyclops!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 111,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Wiccan!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 112,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "amount": 101,
+          "damage": 101,
+          "energy": 10
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan se tambalea bajo el impacto! Su energía cae a 10.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 113,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "shang-chi",
+          "targetHeroIds": [
+            "beta-ray-bill"
+          ],
+          "targetId": "beta-ray-bill",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Shang-Chi entra en combate mientras Beta Ray Bill se retira, conservando cada cicatriz.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 114,
+        "turn": 8,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "black-panther",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney deja paso a Black Panther; la formación encuentra un nuevo ritmo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 115,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "black-panther",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Vibranium Claw",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther descarga Vibranium Claw y atraviesa la guardia rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 116,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "black-panther",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther atraviesa la guardia de Jean Grey!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 117,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "black-panther",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "amount": 4,
+          "damage": 4,
+          "energy": 204
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Jean Grey soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 118,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "black-panther",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT",
+          "apChange": 0,
+          "abilityPoints": 132
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther recupera energía de habilidad y queda con 132 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 119,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "actionName": "Ruby Beam",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops desata Ruby Beam y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 120,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "apChange": -30,
+          "abilityPoints": 23
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops recupera AP y alcanza los 23 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 121,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops atraviesa la guardia de Black Panther!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 122,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT",
+          "amount": 5,
+          "damage": 5,
+          "energy": 0
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 123,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "KO",
+        "messageCode": "finalStage.combat.ko",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther cae! La luz de un héroe vacila en el campo de batalla.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 124,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops encuentra un hueco en la defensa de Shang-Chi!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 125,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT",
+          "amount": 27,
+          "damage": 27,
+          "energy": 0
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi se tambalea bajo el impacto! Su energía cae a 0.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 126,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "KO",
+        "messageCode": "finalStage.combat.ko",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "shang-chi"
+          ],
+          "targetId": "shang-chi",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Shang-Chi queda fuera de combate, pero la voluntad del equipo perdura!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 127,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops atraviesa la guardia de Wiccan!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 128,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT",
+          "amount": 10,
+          "damage": 10,
+          "energy": 0
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 129,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "KO",
+        "messageCode": "finalStage.combat.ko",
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "wiccan"
+          ],
+          "targetId": "wiccan",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wiccan cae! La luz de un héroe vacila en el campo de batalla.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 130,
+        "turn": 9,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "black-panther"
+          ],
+          "targetId": "black-panther",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Black Panther deja paso a X-23 / Laura Kinney; la formación encuentra un nuevo ritmo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 131,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Claw Rake",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney descarga Claw Rake y atraviesa la guardia rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 132,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney atraviesa la guardia de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 133,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 4,
+          "damage": 4,
+          "energy": 199
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 134,
+        "turn": 10,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "apChange": 10,
+          "abilityPoints": 70
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney recupera energía de habilidad y queda con 70 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 135,
+        "turn": 11,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "storm",
+          "targetSideCode": "PLAYER",
+          "actionName": "Lightning Tempest",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm lleva Lightning Tempest al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 136,
+        "turn": 11,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "storm",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 76
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm recupera energía de habilidad y queda con 76 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 137,
+        "turn": 11,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "storm",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm encuentra un hueco en la defensa de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 138,
+        "turn": 11,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "storm",
+          "targetId": "doctor-doom",
+          "amount": 82,
+          "damage": 82,
+          "energy": 668
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom se tambalea bajo el impacto! Su energía cae a 668.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 139,
+        "turn": 11,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Claw Rake",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney descarga Claw Rake y atraviesa la guardia rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 140,
+        "turn": 11,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm esquiva el golpe de X-23 / Laura Kinney!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 141,
+        "turn": 12,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "storm",
+          "targetSideCode": "PLAYER",
+          "actionName": "Lightning Tempest",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm desata Lightning Tempest y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 142,
+        "turn": 12,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "storm",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 41
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm recupera AP y alcanza los 41 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 143,
+        "turn": 12,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "storm",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney esquiva el golpe de Storm!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 144,
+        "turn": 12,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Hunter's Footwork",
+          "actionCode": "SUPPORT_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney convierte Hunter's Footwork en una ventaja táctica para todo el equipo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 145,
+        "turn": 12,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "x-23",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "apChange": -25,
+          "abilityPoints": 45
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney recupera energía de habilidad y queda con 45 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 146,
+        "turn": 12,
+        "phase": "DOOMSDAY",
+        "eventCode": "EFFECT",
+        "messageCode": "finalStage.combat.effect",
+        "values": {
+          "targetId": "OPPONENT",
+          "targetSideCode": "OPPONENT",
+          "statCode": "agility",
+          "percent": 10,
+          "duration": 2
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Una oleada envuelve a Equipo rival y transforma la batalla durante 2 turnos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 147,
+        "turn": 13,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetSideCode": "PLAYER",
+          "actionName": "Energy Nexus",
+          "actionCode": "TEAM_ACTION"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Equipo del jugador avanza con Nexo de energía; la batalla cambia de rumbo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 148,
+        "turn": 13,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Equipo del jugador atraviesa la guardia de X-23 / Laura Kinney!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 149,
+        "turn": 13,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT",
+          "amount": 59,
+          "damage": 59,
+          "energy": 0
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 150,
+        "turn": 13,
+        "phase": "DOOMSDAY",
+        "eventCode": "KO",
+        "messageCode": "finalStage.combat.ko",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetHeroIds": [
+            "x-23"
+          ],
+          "targetId": "x-23",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡X-23 / Laura Kinney cae! La luz de un héroe vacila en el campo de batalla.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 151,
+        "turn": 13,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_ALONE",
+        "messageCode": "finalStage.intermediate.doomAlone",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "El último aliado de Doom cae. Doom queda completamente solo.",
+              "lineSequence": 1
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "Se terminó, Victor. Ya no queda nadie a tu lado.",
+              "lineSequence": 2
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Ellos eligieron seguirme. Nunca dije que fueran indispensables.",
+              "lineSequence": 3
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Doom no necesita aliados.",
+              "lineSequence": 4
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "Victor... con todo ese poder podrías ayudarnos a reconstruir estos mundos. No tenés que gobernarlos para salvarlos.",
+              "lineSequence": 5
+            },
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Doom permanece inmóvil por un instante.",
+              "lineSequence": 6
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Victor murió hace mucho tiempo.",
+              "lineSequence": 7
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "jean-grey",
+              "text": "Entonces vas a caer solo.",
+              "lineSequence": 8
+            },
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "La energía verde vuelve a arder alrededor de la armadura de Doom.",
+              "lineSequence": 9
+            },
+            {
+              "type": "DIALOGUE",
+              "speakerId": "doctor-doom",
+              "text": "Inténtenlo.",
+              "lineSequence": 10
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 152,
+        "turn": 13,
+        "phase": "DOOMSDAY",
+        "eventCode": "EFFECT_EXPIRED",
+        "messageCode": "finalStage.combat.effectExpired",
+        "values": {
+          "targetId": "OPPONENT",
+          "targetSideCode": "OPPONENT",
+          "statCode": "agility"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "El efecto sobre Equipo rival se desvanece; el campo de batalla vuelve a estabilizarse.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 153,
+        "turn": 14,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "storm",
+          "targetSideCode": "PLAYER",
+          "actionName": "Lightning Tempest",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm desata Lightning Tempest y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 154,
+        "turn": 14,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "storm",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 6
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm recupera AP y alcanza los 6 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 155,
+        "turn": 14,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "storm",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm atraviesa la guardia de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 156,
+        "turn": 14,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "storm",
+          "targetId": "doctor-doom",
+          "amount": 83,
+          "damage": 83,
+          "energy": 585
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 157,
+        "turn": 15,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetSideCode": "PLAYER",
+          "actionName": "Energy Nexus",
+          "actionCode": "TEAM_ACTION"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Equipo del jugador avanza con Nexo de energía; la batalla cambia de rumbo!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 158,
+        "turn": 15,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Equipo del jugador atraviesa la guardia de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 159,
+        "turn": 15,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetId": "doctor-doom",
+          "amount": 117,
+          "damage": 117,
+          "energy": 468
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 160,
+        "turn": 15,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_THREAT",
+        "messageCode": "finalStage.combat.doomThreat",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "energy": 468
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡La energía de Doom cae a 468; el campo registra una amenaza de nivel medio!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 161,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetSideCode": "PLAYER",
+          "actionName": "Energy Nexus",
+          "actionCode": "TEAM_ACTION"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Equipo del jugador se lanza con Nexo de energía; la arena responde!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 162,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Equipo del jugador encuentra un hueco en la defensa de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 163,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorSideCode": "PLAYER",
+          "targetId": "doctor-doom",
+          "amount": 110,
+          "damage": 110,
+          "energy": 358
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom se tambalea bajo el impacto! Su energía cae a 358.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 164,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_THREAT",
+        "messageCode": "finalStage.combat.doomThreat",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "energy": 358
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡La presión alrededor de Doom cambia cuando su energía llega a 358!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 165,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_INTERVENTION",
+        "messageCode": "finalStage.combat.doomIntervention",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doom irrumpe con Descarga arcana; la arena se dobla bajo su poder!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 166,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 51,
+          "damage": 51,
+          "energy": 148
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Storm soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 167,
+        "turn": 16,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Wolverine entra en combate mientras Jean Grey se retira, conservando cada cicatriz.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 168,
+        "turn": 17,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetSideCode": "PLAYER",
+          "actionName": "Berserker Rush",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wolverine lleva Berserker Rush al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 169,
+        "turn": 17,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetHeroIds": [
+            "wolverine"
+          ],
+          "targetId": "wolverine",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 48
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wolverine recupera energía de habilidad y queda con 48 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 170,
+        "turn": 17,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wolverine encuentra un hueco en la defensa de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 171,
+        "turn": 17,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetId": "doctor-doom",
+          "amount": 64,
+          "damage": 64,
+          "energy": 294
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom se tambalea bajo el impacto! Su energía cae a 294.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 172,
+        "turn": 17,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_INTERVENTION",
+        "messageCode": "finalStage.combat.doomIntervention",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doom desata Descarga arcana; todos los mundos sienten el impacto!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 173,
+        "turn": 17,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 48,
+          "damage": 48,
+          "energy": 149
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops se tambalea bajo el impacto! Su energía cae a 149.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 174,
+        "turn": 18,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetSideCode": "PLAYER",
+          "actionName": "Berserker Rush",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wolverine desata Berserker Rush y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 175,
+        "turn": 18,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetHeroIds": [
+            "wolverine"
+          ],
+          "targetId": "wolverine",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 13
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wolverine recupera AP y alcanza los 13 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 176,
+        "turn": 18,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Wolverine atraviesa la guardia de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 177,
+        "turn": 18,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "wolverine",
+          "targetId": "doctor-doom",
+          "amount": 61,
+          "damage": 61,
+          "energy": 233
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 178,
+        "turn": 18,
+        "phase": "DOOMSDAY",
+        "eventCode": "SWAP",
+        "messageCode": "finalStage.combat.swap",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "Iceman entra en combate mientras Storm se retira, conservando cada cicatriz.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 179,
+        "turn": 19,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetSideCode": "PLAYER",
+          "actionName": "Absolute Zero",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Iceman lleva Absolute Zero al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 180,
+        "turn": 19,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetHeroIds": [
+            "iceman"
+          ],
+          "targetId": "iceman",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 100
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Iceman recupera energía de habilidad y queda con 100 AP!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 181,
+        "turn": 19,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_MISS",
+        "messageCode": "finalStage.combat.attackMiss",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Iceman golpea el vacío mientras Doctor Doom se aparta!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 182,
+        "turn": 19,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_INTERVENTION",
+        "messageCode": "finalStage.combat.doomIntervention",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doom irrumpe con Descarga arcana; la arena se dobla bajo su poder!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 183,
+        "turn": 19,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 56,
+          "damage": 56,
+          "energy": 93
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 184,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetSideCode": "PLAYER",
+          "actionName": "Absolute Zero",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Iceman desata Absolute Zero y lo proyecta sobre toda la formación rival!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 185,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetHeroIds": [
+            "iceman"
+          ],
+          "targetId": "iceman",
+          "targetSideCode": "PLAYER",
+          "apChange": -35,
+          "abilityPoints": 65
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Iceman recupera AP y alcanza los 65 puntos!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 186,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Iceman atraviesa la guardia de Doctor Doom!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 187,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorHeroId": "iceman",
+          "targetId": "doctor-doom",
+          "amount": 72,
+          "damage": 72,
+          "energy": 161
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doctor Doom soporta el golpe mientras tiembla el campo de batalla!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 188,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_THREAT",
+        "messageCode": "finalStage.combat.doomThreat",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "energy": 161
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡La energía de Doom cae a 161; el campo registra una amenaza de nivel crítico!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 189,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "DOOM_INTERVENTION",
+        "messageCode": "finalStage.combat.doomIntervention",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Doom desata Descarga arcana; todos los mundos sienten el impacto!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 190,
+        "turn": 20,
+        "phase": "DOOMSDAY",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "values": {
+          "actorIdentityId": "doctor-doom",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 61,
+          "damage": 61,
+          "energy": 32
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Cyclops se tambalea bajo el impacto! Su energía cae a 32.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 191,
+        "turn": 20,
+        "phase": "FINAL_ATTACK",
+        "eventCode": "FINAL_ATTACK",
+        "messageCode": "finalStage.combat.finalAttack",
+        "values": {
+          "actorIdentityId": "doctor-doom"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "NARRATION",
+              "speakerId": null,
+              "text": "¡Comienza el último ajuste de cuentas: Doctor Doom lanza el ataque final!",
+              "lineSequence": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

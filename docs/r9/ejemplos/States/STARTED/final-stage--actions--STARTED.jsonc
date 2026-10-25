@@ -1,0 +1,439 @@
+/*
+Final Stage: STARTED
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage/actions 
+(GET)
+
+Devuelve las acciones legales para el turno actual, se refresca cada vez que se pasa al siguiente turno
+los actionId cambian constantemente, los actionCode se mantienen
+
+*/
+
+
+
+{
+  "serverTime": "2026-10-22T02:22:26.837Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "9f06422e-2edd-4bcc-92d4-0dd01e15f05d",
+    "phase": "TOURNAMENT_FINAL",
+    "normalTurn": 0,
+    "language": "es",
+    "actions": [
+      {
+        "actionId": "3eCoRLgL7ucOyPkvbk70AWQL7u2LJGOESTPSFrK8oUQ",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Psychic Pulse",
+        "description": "Jean Grey ataca con un pulso telequinético concentrado.",
+        "actorHeroId": "jean-grey",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "captain-america",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "thoMQaaNgsaXXJ0FzKMxOh103SxiaJT_K7jlqMI4yZY",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Psychic Pulse",
+        "description": "Jean Grey ataca con un pulso telequinético concentrado.",
+        "actorHeroId": "jean-grey",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "deadpool",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "054WzWKHspvVekbnvlXbT6t-KziX-2EgoVtz8uu0Q8k",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Psychic Pulse",
+        "description": "Jean Grey ataca con un pulso telequinético concentrado.",
+        "actorHeroId": "jean-grey",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "jessica-jones",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "aWKedJnkY25Abop2v2_V7Ygv5Qd0BM3CCcmyPolaO9U",
+        "actionCode": "OFFENSIVE_SPECIAL",
+        "label": "Phoenix Force",
+        "description": "Jean Grey desata una oleada ardiente del poder Fénix.",
+        "actorHeroId": "jean-grey",
+        "abilityId": "offensive-special",
+        "target": {
+          "targetType": "TEAM",
+          "targetId": "opponent",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 35
+        }
+      },
+      {
+        "actionId": "Xv6hatP5enQnoLa0AAfE4qCJSWCygVBvEu9omxa0aYY",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Optic Burst",
+        "description": "Cyclops dispara un rayo óptico concentrado por la abertura.",
+        "actorHeroId": "cyclops",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "captain-america",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "6_jB0u_3CXCnSicVcaYX1T_Tqerkkuc-xY_7axKU_AA",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Optic Burst",
+        "description": "Cyclops dispara un rayo óptico concentrado por la abertura.",
+        "actorHeroId": "cyclops",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "deadpool",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "gqdGiP58S_Ouc5X_YfuCptiqaSSX5-lp0vWh3H6vMOQ",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Optic Burst",
+        "description": "Cyclops dispara un rayo óptico concentrado por la abertura.",
+        "actorHeroId": "cyclops",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "jessica-jones",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "IA-qK6iC4WmDFA3a5BFzp4ItL4hDSJBFQVNjL0krv_s",
+        "actionCode": "OFFENSIVE_SPECIAL",
+        "label": "Ruby Beam",
+        "description": "Cyclops desata un rayo óptico sostenido sobre la formación rival.",
+        "actorHeroId": "cyclops",
+        "abilityId": "offensive-special",
+        "target": {
+          "targetType": "TEAM",
+          "targetId": "opponent",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 30
+        }
+      },
+      {
+        "actionId": "7s7q7e2JoMq4nI1O1iz33YEF0CLVxSM_E7b5Bc5lgUQ",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Wind Cutter",
+        "description": "Storm envía una ráfaga cortante por la abertura.",
+        "actorHeroId": "storm",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "captain-america",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "iKiXPQKJaL_q6HyyTVS6-aopvYFY4DSB9S7X1fKT95o",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Wind Cutter",
+        "description": "Storm envía una ráfaga cortante por la abertura.",
+        "actorHeroId": "storm",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "deadpool",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "Vppf-jiqShUXObLbyCwXLI_MSD8Qg5DE7CF4sBHpOj0",
+        "actionCode": "BASIC_ATTACK",
+        "label": "Wind Cutter",
+        "description": "Storm envía una ráfaga cortante por la abertura.",
+        "actorHeroId": "storm",
+        "abilityId": "basic-attack",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "jessica-jones",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "dbnojXqxx2d8e4we-WKk99JH1Vn5Nl27FvjEbJy7ZTI",
+        "actionCode": "OFFENSIVE_SPECIAL",
+        "label": "Lightning Tempest",
+        "description": "Storm desata rayos y viento sobre la formación rival.",
+        "actorHeroId": "storm",
+        "abilityId": "offensive-special",
+        "target": {
+          "targetType": "TEAM",
+          "targetId": "opponent",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 35
+        }
+      },
+      {
+        "actionId": "Mv-JaOal29L_DEz6AdLkjTPnehZhU3xW7wWBf-YMcDg",
+        "actionCode": "SUPPORT_SPECIAL",
+        "label": "Eye of the Storm",
+        "description": "Storm canaliza el control del clima para fortalecer los ataques del equipo.",
+        "actorHeroId": "storm",
+        "abilityId": "support-special",
+        "target": {
+          "targetType": "TEAM",
+          "targetId": "player",
+          "sideCode": "PLAYER"
+        },
+        "cost": {
+          "abilityPoints": 25
+        }
+      },
+      {
+        "actionId": "q4uDl5EIZTm74AR-jzzFgwMsf0uunZhiE3geIQgl2nk",
+        "actionCode": "LEADER_ABILITY",
+        "label": "Phoenix Guidance",
+        "description": "Jean Grey lidera con empatía, percepción psíquica y una enorme contención.",
+        "actorHeroId": "jean-grey",
+        "abilityId": "leader-ability",
+        "target": {
+          "targetType": "TEAM",
+          "targetId": "player",
+          "sideCode": "PLAYER"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "IkaKYJKEZS5WH9j2ubHpWSrVCetFmbmbpKpjjS-tQf4",
+        "actionCode": "TEAM_ACTION",
+        "label": "Acción de equipo",
+        "description": "El Equipo puede usar Acción de Equipo contra un objetivo legal.",
+        "roleCombination": "MYSTIC+TECH",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "captain-america",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "XGZQ3CC8x_iG6A2m8vQmYLNtX992ZpkgoNIyZDUmqUw",
+        "actionCode": "TEAM_ACTION",
+        "label": "Acción de equipo",
+        "description": "El Equipo puede usar Acción de Equipo contra un objetivo legal.",
+        "roleCombination": "MYSTIC+TECH",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "deadpool",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "f2KrQfFyprDMIjO7UzQgSz02V3jDnXOyziuTDxIJE18",
+        "actionCode": "TEAM_ACTION",
+        "label": "Acción de equipo",
+        "description": "El Equipo puede usar Acción de Equipo contra un objetivo legal.",
+        "roleCombination": "MYSTIC+TECH",
+        "target": {
+          "targetType": "HERO",
+          "targetId": "jessica-jones",
+          "sideCode": "OPPONENT"
+        },
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "-pmIClhBP_1uLcz0Wx-TM-SRD6NAxkAvRDFHggKzCO4",
+        "actionCode": "CHANGE_STRATEGY",
+        "label": "Cambiar estrategia",
+        "description": "Cambia la Estrategia a Agresiva.",
+        "strategyCode": "AGGRESSIVE",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "ZxYwinKmuTGyJR5biT9KCTMdRRO0F8nszOs90vlfNTM",
+        "actionCode": "CHANGE_STRATEGY",
+        "label": "Cambiar estrategia",
+        "description": "Cambia la Estrategia a Defensiva.",
+        "strategyCode": "DEFENSIVE",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "2_Z8QbI0iD1D0CcYzLVUXyPgGXCiGzjq_5jJkpTxmRY",
+        "actionCode": "CHANGE_STRATEGY",
+        "label": "Cambiar estrategia",
+        "description": "Cambia la Estrategia a Pragmática.",
+        "strategyCode": "PRAGMATIC",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "F16EqXPfAFv3MEO6iVIBoOLd_iUh6txIqFr-wpxgRyc",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Jean Grey por Wolverine.",
+        "outgoingHeroId": "jean-grey",
+        "incomingHeroId": "wolverine",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "qDGmbmYVUCLUzCL1SjK0znTm4sxcE1rhtt-o4Ugag9I",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Cyclops por Wolverine.",
+        "outgoingHeroId": "cyclops",
+        "incomingHeroId": "wolverine",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "lJb6NAe_UxSwG9iqkMDnIJD7nZyk7wob6EDZdgyIqmo",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Storm por Wolverine.",
+        "outgoingHeroId": "storm",
+        "incomingHeroId": "wolverine",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "LcgSHX9__-CBbx-NnuUnsj99SB13FZwgD26XJs-zcN8",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Jean Grey por Professor X.",
+        "outgoingHeroId": "jean-grey",
+        "incomingHeroId": "professor-x",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "DMp8FDLV2Y9lNmfT7fmF97asVbmU5GwpxQh5cq1PSDU",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Cyclops por Professor X.",
+        "outgoingHeroId": "cyclops",
+        "incomingHeroId": "professor-x",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "YqBzStNmxCjIilbnY55PUl2js0z0CKgwSUHjUV63rqw",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Storm por Professor X.",
+        "outgoingHeroId": "storm",
+        "incomingHeroId": "professor-x",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "3RiLbEMzwi2GCqcM5X1leHCq_3hm_yG0RhZS7TYprzg",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Jean Grey por Iceman.",
+        "outgoingHeroId": "jean-grey",
+        "incomingHeroId": "iceman",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "DKCpYNlQJMqZOD_5KfN-k3RALxcmIq_kQqLSuuuoAsQ",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Cyclops por Iceman.",
+        "outgoingHeroId": "cyclops",
+        "incomingHeroId": "iceman",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      },
+      {
+        "actionId": "EYjHYN6LVzUyTZm5RXM7BgIvAggOsEpmXQVdLX67vVw",
+        "actionCode": "SWAP",
+        "label": "Cambiar héroes",
+        "description": "Cambia a Storm por Iceman.",
+        "outgoingHeroId": "storm",
+        "incomingHeroId": "iceman",
+        "target": null,
+        "cost": {
+          "abilityPoints": 0
+        }
+      }
+    ]
+  }
+}

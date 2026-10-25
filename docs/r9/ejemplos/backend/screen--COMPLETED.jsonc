@@ -1,0 +1,715 @@
+
+/*
+PANTALLA DEL BACKEND (lo que recibe Angular) — FINAL COMPLETED
+
+ENDPOINT: POST /gameCore/final-stage/play con { "type": "ABANDON" }
+(la misma forma que GET /gameCore/final-stage)
+
+Estado: Final abandonada en el turno 1, antes de la aparición de Doom.
+
+- variant y status: COMPLETED. actions viene vacío (no hay más decisiones).
+- completion: outcomeCode, endingCode y terminalReasonCode explican cómo terminó.
+  endingEventSequences indica qué evento(s) cierran la historia.
+- Victoria o derrota traen la misma forma con otros valores
+  (ej.: VICTORY / NORMAL_VICTORY; ver documentacion_fases.md).
+- Si la Final termina después de la aparición de Doom, doom puede venir con datos.
+- Teams e inventory siguen viniendo, con sus valores finales.
+- events es acumulativo: incluye todo lo ocurrido, hasta la narrativa final.
+*/
+
+{
+  "serverTime": "2026-10-25T00:08:20.658Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "6a307ed4-7534-4545-92af-05614de147c4",
+    "variant": "COMPLETED",
+    "status": "COMPLETED",
+    "phase": "COMPLETED",
+    "phaseLabel": "Completada",
+    "normalTurn": 1,
+    "turnState": "COMPLETED",
+    "completion": {
+      "outcomeCode": "ABANDON",
+      "endingCode": "PRE_REVEAL_ABANDON",
+      "terminalReasonCode": "PLAYER_ABANDONED",
+      "endingEventSequences": [
+        15
+      ]
+    },
+    "player": {
+      "teamId": "jean-grey",
+      "teamName": "Jean Grey Team",
+      "leaderId": "jean-grey",
+      "strategyCode": "BALANCED",
+      "strategyLabel": "Equilibrada",
+      "synergyCode": "EXCELLENT",
+      "teamActionsRemaining": 3,
+      "leaderAbilityUsesRemaining": 2,
+      "strategyChangesRemaining": 3,
+      "heroes": [
+        {
+          "heroId": "jean-grey",
+          "name": "Jean Grey",
+          "isLeader": true,
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 224,
+          "maximumEnergy": 231,
+          "currentAbilityPoints": 145,
+          "maximumAbilityPoints": 145,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "cyclops",
+          "name": "Cyclops",
+          "isLeader": false,
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 208,
+          "maximumEnergy": 215,
+          "currentAbilityPoints": 133,
+          "maximumAbilityPoints": 133,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "storm",
+          "name": "Storm",
+          "isLeader": false,
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 231,
+          "maximumEnergy": 239,
+          "currentAbilityPoints": 111,
+          "maximumAbilityPoints": 111,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "wolverine",
+          "name": "Wolverine",
+          "isLeader": false,
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 323,
+          "maximumEnergy": 323,
+          "currentAbilityPoints": 83,
+          "maximumAbilityPoints": 83,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "professor-x",
+          "name": "Professor X",
+          "isLeader": false,
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 193,
+          "maximumEnergy": 193,
+          "currentAbilityPoints": 131,
+          "maximumAbilityPoints": 131,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "iceman",
+          "name": "Iceman",
+          "isLeader": false,
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 241,
+          "maximumEnergy": 241,
+          "currentAbilityPoints": 135,
+          "maximumAbilityPoints": 135,
+          "returnAtTurn": 0
+        }
+      ],
+      "vacantActiveHeroIds": []
+    },
+    "opponent": {
+      "teamId": "generated-13",
+      "teamName": "Ant-Man Team",
+      "leaderId": "ant-man",
+      "strategyCode": "BALANCED",
+      "strategyLabel": "Equilibrada",
+      "synergyCode": "MEDIUM",
+      "teamActionsRemaining": 3,
+      "leaderAbilityUsesRemaining": 2,
+      "strategyChangesRemaining": 3,
+      "heroes": [
+        {
+          "heroId": "ant-man",
+          "name": "Ant-Man",
+          "isLeader": true,
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 270,
+          "maximumEnergy": 270,
+          "currentAbilityPoints": 83,
+          "maximumAbilityPoints": 113,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "quicksilver",
+          "name": "Quicksilver",
+          "isLeader": false,
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 207,
+          "maximumEnergy": 252,
+          "currentAbilityPoints": 92,
+          "maximumAbilityPoints": 92,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "winter-soldier",
+          "name": "Winter Soldier",
+          "isLeader": false,
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 270,
+          "maximumEnergy": 270,
+          "currentAbilityPoints": 90,
+          "maximumAbilityPoints": 90,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "nova",
+          "name": "Nova",
+          "isLeader": false,
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 266,
+          "maximumEnergy": 266,
+          "currentAbilityPoints": 122,
+          "maximumAbilityPoints": 122,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "she-hulk",
+          "name": "She-Hulk",
+          "isLeader": false,
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 329,
+          "maximumEnergy": 329,
+          "currentAbilityPoints": 65,
+          "maximumAbilityPoints": 65,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "valkyrie",
+          "name": "Valkyrie",
+          "isLeader": false,
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "currentEnergy": 319,
+          "maximumEnergy": 319,
+          "currentAbilityPoints": 57,
+          "maximumAbilityPoints": 57,
+          "returnAtTurn": 0
+        }
+      ],
+      "vacantActiveHeroIds": []
+    },
+    "doom": null,
+    "opponentAlignmentCode": null,
+    "revealEventSequence": null,
+    "actions": [],
+    "inventory": [
+      {
+        "itemId": "energy-minor",
+        "name": "Recuperación menor de Energía",
+        "description": "Recupera Energía de un Héroe vivo hasta el objetivo autoritativo; no revive.",
+        "quantity": 2,
+        "targetScope": "HERO",
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      },
+      {
+        "itemId": "power-boost-all",
+        "name": "Impulso de Poder - Todos",
+        "description": "Aplica una mejora temporal de estadística al Equipo.",
+        "quantity": 2,
+        "targetScope": "TEAM",
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "sequence": 1,
+        "turn": 0,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "TOURNAMENT_FINAL_STARTED",
+        "messageCode": "finalStage.opening.silverSurfer",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorIdentityId": "silver-surfer",
+          "playerTeamId": "jean-grey",
+          "opponentTeamId": "generated-13"
+        },
+        "narrativeLines": [
+          {
+            "type": "DIALOGUE",
+            "speakerId": "silver-surfer",
+            "text": "Treinta y dos equipos respondieron al llamado. Solo quedan dos. Luchen con todo lo que tienen. El multiverso puede depender del equipo que permanezca en pie.",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 2,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "actionName": "Optic Burst",
+          "actionCode": "BASIC_ATTACK"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Cyclops descarga Optic Burst y atraviesa la guardia rival!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 3,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "quicksilver"
+          ],
+          "targetId": "quicksilver",
+          "targetSideCode": "OPPONENT"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Cyclops atraviesa la guardia de Quicksilver!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 4,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "quicksilver"
+          ],
+          "targetId": "quicksilver",
+          "targetSideCode": "OPPONENT",
+          "amount": 45,
+          "damage": 45,
+          "energy": 207
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Quicksilver soporta el golpe mientras tiembla el campo de batalla!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 5,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "cyclops",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "apChange": 0,
+          "abilityPoints": 133
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Cyclops recupera energía de habilidad y queda con 133 AP!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 6,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ACTION",
+        "messageCode": "finalStage.combat.action",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetSideCode": "OPPONENT",
+          "actionName": "Giant-Man Crash",
+          "actionCode": "OFFENSIVE_SPECIAL"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Ant-Man lleva Giant-Man Crash al campo de batalla y golpea la línea enemiga con una ofensiva decisiva!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 7,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "AP_CHANGE",
+        "messageCode": "finalStage.combat.apChange",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "ant-man"
+          ],
+          "targetId": "ant-man",
+          "targetSideCode": "OPPONENT",
+          "apChange": -30,
+          "abilityPoints": 83
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Ant-Man recupera energía de habilidad y queda con 83 AP!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 8,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Ant-Man encuentra un hueco en la defensa de Jean Grey!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 9,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "jean-grey"
+          ],
+          "targetId": "jean-grey",
+          "targetSideCode": "PLAYER",
+          "amount": 7,
+          "damage": 7,
+          "energy": 224
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Jean Grey se tambalea bajo el impacto! Su energía cae a 224.",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 10,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Ant-Man encuentra un hueco en la defensa de Cyclops!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 11,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "cyclops"
+          ],
+          "targetId": "cyclops",
+          "targetSideCode": "PLAYER",
+          "amount": 7,
+          "damage": 7,
+          "energy": 208
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Cyclops se tambalea bajo el impacto! Su energía cae a 208.",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 12,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "ATTACK_HIT",
+        "messageCode": "finalStage.combat.attackHit",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Ant-Man encuentra un hueco en la defensa de Storm!",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 13,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "DAMAGE",
+        "messageCode": "finalStage.combat.damage",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "ant-man",
+          "targetHeroIds": [
+            "storm"
+          ],
+          "targetId": "storm",
+          "targetSideCode": "PLAYER",
+          "amount": 8,
+          "damage": 8,
+          "energy": 231
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "¡Storm se tambalea bajo el impacto! Su energía cae a 231.",
+            "lineSequence": 1
+          }
+        ]
+      },
+      {
+        "sequence": 14,
+        "turn": 1,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "PRE_REVEAL_ABANDON",
+        "messageCode": "finalStage.ending.preRevealAbandon",
+        "actorName": null,
+        "targetNames": [],
+        "values": {
+          "actorHeroId": "jean-grey",
+          "targetSideCode": "PLAYER"
+        },
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "El Player Team baja sus armas.",
+            "lineSequence": 1
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "silver-surfer",
+            "text": "¿Eso es todo? ¿Después de todo lo que sacrificaron para llegar hasta aquí?",
+            "lineSequence": 2
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "jean-grey",
+            "text": "No habrá otra batalla. Se terminó.",
+            "lineSequence": 3
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "Silver Surfer permanece inmóvil. Por primera vez, sonríe.",
+            "lineSequence": 4
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "silver-surfer",
+            "text": "Sí. Para ustedes.",
+            "lineSequence": 5
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "La luz plateada desaparece. Emerge una armadura verde y acero.",
+            "lineSequence": 6
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "doctor-doom",
+            "text": "Llegaron más lejos que mundos enteros... y eligieron apartarse cuando llegó el momento de decidir su destino.",
+            "lineSequence": 7
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "jean-grey",
+            "text": "Doom...",
+            "lineSequence": 8
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "doctor-doom",
+            "text": "Váyanse. La historia tiene poco uso para quienes la abandonan.",
+            "lineSequence": 9
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "Doom levanta una mano. Un resplandor verde envuelve al Player Team.",
+            "lineSequence": 10
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "jean-grey",
+            "text": "¿Qué estás haciendo?",
+            "lineSequence": 11
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "Los héroes intentan resistirse, pero la energía de Doom los rodea. Sus cuerpos comienzan a desvanecerse entre destellos verdes.",
+            "lineSequence": 12
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "jean-grey",
+            "text": "¡Doom...!",
+            "lineSequence": 13
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "Uno a uno desaparecen, sin llegar a saber qué ocurrirá con quienes quedan atrás.",
+            "lineSequence": 14
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "La última imagen que alcanzan a ver es Doom frente a las realidades reunidas.",
+            "lineSequence": 15
+          },
+          {
+            "type": "DIALOGUE",
+            "speakerId": "doctor-doom",
+            "text": "El multiverso seguirá adelante. Simplemente lo hará sin ustedes.",
+            "lineSequence": 16
+          },
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "THE BATTLE CONTINUES WITHOUT YOU.",
+            "lineSequence": 17
+          }
+        ]
+      },
+      {
+        "sequence": 15,
+        "turn": 1,
+        "phase": "COMPLETED",
+        "eventCode": "ABANDON",
+        "messageCode": "finalStage.combat.abandon",
+        "actorName": null,
+        "targetNames": [],
+        "values": {},
+        "narrativeLines": [
+          {
+            "type": "NARRATION",
+            "speakerId": null,
+            "text": "THE BATTLE CONTINUES WITHOUT YOU.",
+            "lineSequence": 1
+          }
+        ]
+      }
+    ]
+  }
+}
