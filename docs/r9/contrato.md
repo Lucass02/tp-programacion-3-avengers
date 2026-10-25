@@ -68,7 +68,7 @@ El backend reenvía el `messageCode` del Game API tal cual. El FE compara contra
 | JOURNEY_REQUIRED | 409 | No hay Journey simulado | Aviso con link a /journey/simulate |
 | INVALID_LIFECYCLE | 409 | Comando no válido para el estado actual (ej.: ABANDON fuera de ACTIVE) | Mensaje + GET /final-stage |
 | INVALID_FINAL_ACTION | 422 | El actionId ya no es legal (vencido) | Mensaje + limpiar selección Hero → Acción → Target + GET /final-stage |
-| POWER_UP_UNAVAILABLE | sin verificar | El Power-Up no está disponible | Mensaje + GET /final-stage |
+| POWER_UP_UNAVAILABLE | no observado | Caso interno del motor; en la práctica un power-up vencido llega como INVALID_FINAL_ACTION | Mensaje + GET /final-stage |
 | FINAL_STAGE_UNAVAILABLE | 502 | Error general (el Game API no mandó código) | Estado de error |
 
   
@@ -124,3 +124,5 @@ El backend reenvía el `messageCode` del Game API tal cual. El FE compara contra
     - Errores de play: la respuesta de error trae data: null; el FE debe volver a pedir GET /final-stage.
     - El código de conflicto que llega es INVALID_LIFECYCLE (del Game API), no INVALID_FINAL_LIFECYCLE.
     - Agregada la tabla "Errores que puede recibir el Frontend".
+    - Confirmado jugando: INVALID_FINAL_ACTION llega con 422 al reenviar un actionId vencido.
+    - POWER_UP_UNAVAILABLE no observado: en la práctica un power-up vencido llega como INVALID_FINAL_ACTION.
