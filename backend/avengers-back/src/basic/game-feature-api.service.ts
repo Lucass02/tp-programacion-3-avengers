@@ -18,9 +18,25 @@ import {
 } from './model/game-api/journey.model';
 import { TeamProfileApi } from './model/game-api/team-profile.model';
 import { TeamConfigurationReadApi } from './model/game-api/team-configuration.model';
+import {
+  SaveTeamConfigurationApi,
+  SaveTeamConfigurationBodyApi,
+} from './model/game-api/team-configuration-save.model';
 import { FinalStageApi, FinalStageEventsApi } from './model/game-api/final-stage.model';
 import { FinalStageTeamsApi } from './model/game-api/final-stage-teams.model';
+import { StrategyReferenceApi } from './model/game-api/strategy-reference.model';
 import { KnockoutStageApi } from './model/game-api/knockout-stage.model';
+import {
+  FinalBattleActionsApi,
+  FinalBattleCommandApi,
+  FinalBattleEventsApi,
+  FinalBattleInventoryApi,
+  FinalBattlePowerUpCatalogApi,
+  FinalBattleReceiptApi,
+  FinalBattleStateApi,
+  FinalBattleStrategyCatalogApi,
+  FinalBattleTeamsApi,
+} from './model/game-api/final-battle.model';
 
 @Injectable()
 export class GameFeatureApiService {
@@ -154,27 +170,82 @@ export class GameFeatureApiService {
   }
 
   currentEncounters(teamId: string, stageId: string) {
-    return this.api.get<JourneyEncountersApi>(`/teams/${teamId}/journeys/current/encounters`,{ stageId },);
-    }
+    return this.api.get<JourneyEncountersApi>(`/teams/${teamId}/journeys/current/encounters`, {
+      stageId,
+    });
+  }
 
   finalStage(teamId: string, lang: string) {
     return this.api.get<FinalStageApi>(`/teams/${teamId}/journeys/current/final-stage`, { lang });
   }
 
   finalStageEvents(teamId: string, lang: string) {
-    return this.api.get<FinalStageEventsApi>(`/teams/${teamId}/journeys/current/final-stage/events`, { lang });
+    return this.api.get<FinalStageEventsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/events`,
+      { lang },
+    );
   }
 
   finalStageTeams(teamId: string) {
-    return this.api.get<FinalStageTeamsApi>(
-      `/teams/${teamId}/journeys/current/final-stage/teams`,
-    );
+    return this.api.get<FinalStageTeamsApi>(`/teams/${teamId}/journeys/current/final-stage/teams`);
+  }
+
+  strategies(lang: string) {
+  return this.api.get<StrategyReferenceApi>('/reference/strategies', { lang });
+  }
+
+  saveConfiguration(teamId: string, body: SaveTeamConfigurationBodyApi) {
+  return this.api.put<SaveTeamConfigurationApi>(`/teams/${teamId}/configuration`, body);
   }
   
   knockoutStage(teamId: string) {
     return this.api.get<KnockoutStageApi>(`/teams/${teamId}/journeys/current/stages`);
   }
 
+  finalBattleState(teamId: string, lang: string) {
+    return this.api.get<FinalBattleStateApi>(`/teams/${teamId}/journeys/current/final-stage`, {
+      lang,
+    });
+  }
+
+  finalBattleTeams(teamId: string) {
+    return this.api.get<FinalBattleTeamsApi>(`/teams/${teamId}/journeys/current/final-stage/teams`);
+  }
+
+  finalBattleActions(teamId: string, lang: string, actionCode?: string) {
+    return this.api.get<FinalBattleActionsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/actions`,
+      { lang, actionCode },
+    );
+  }
+
+  finalBattleEvents(teamId: string, lang: string) {
+    return this.api.get<FinalBattleEventsApi>(
+      `/teams/${teamId}/journeys/current/final-stage/events`,
+      { lang },
+    );
+  }
+
+  playFinalBattle(teamId: string, command: FinalBattleCommandApi, lang: string) {
+    return this.api.post<FinalBattleReceiptApi>(
+      `/teams/${teamId}/journeys/current/final-stage/play`,
+      command,
+      { lang },
+    );
+  }
+
+  finalBattleInventory(teamId: string) {
+    return this.api.get<FinalBattleInventoryApi>(`/teams/${teamId}/journeys/current/inventory`);
+  }
+
+  powerUpCatalog(teamId: string, lang: string) {
+    return this.api.get<FinalBattlePowerUpCatalogApi>('/reference/power-ups', { lang, teamId });
+  }
+
+  strategyCatalog(teamId: string, lang: string) {
+    return this.api.get<FinalBattleStrategyCatalogApi>('/reference/strategies', { lang, teamId });
+  }
+  
   private ability(ability: import('./model/game-api/final-contract.model').FinalAbilityApi) {
     return {
       id: ability.id,
@@ -185,7 +256,4 @@ export class GameFeatureApiService {
       targetScope: ability.targetScope,
     };
   }
-
-  
-  
 }

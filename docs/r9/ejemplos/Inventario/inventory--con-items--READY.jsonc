@@ -1,0 +1,44 @@
+/*
+FINAL READY / PRE-FINAL
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/inventory
+(GET)
+
+- Estado obtenido comprando energy-minor x1 (HERO) y power-boost-all x2 (TEAM).
+- El inventario no trae nombres: se cruzan con el catálogo de power-ups (itemId = id).
+- Confirmado jugando: durante la Final las cantidades se sincronizan después de cada play,
+y un ítem gastado queda en quantity: 0 sin desaparecer de la lista.
+
+  
+*/
+
+{
+  "serverTime": "2026-10-23T17:27:48.856Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "dec618a7-bf3a-468f-95f3-2683e6df6b77",
+    "teamId": "jean-grey",
+    "items": [
+      {
+        "itemId": "energy-minor",
+        "quantity": 1,
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      },
+      {
+        "itemId": "power-boost-all",
+        "quantity": 2,
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      }
+    ]
+  }
+}

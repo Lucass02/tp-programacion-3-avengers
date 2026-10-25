@@ -1,0 +1,39 @@
+/*
+Final stage: COMPLETED
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage 
+(GET)
+Devuelve el estado actual de la batalla final
+
+*/
+
+
+{
+  "serverTime": "2026-10-22T22:56:36.869Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "variant": "COMPLETED",
+    "attemptId": "1357caf5-9e71-404f-862a-6d74dc240d51",
+    "status": "COMPLETED",
+    "phase": "COMPLETED",
+    "phaseLabel": "Completada",
+    "normalTurn": 22,
+    "turnState": "COMPLETED",
+    "participants": {
+      "playerTeamId": "jean-grey",
+      "opponentTeamId": "generated-05"
+    },
+    "completion": {
+      "outcomeCode": "VICTORY",
+      "endingCode": "NORMAL_VICTORY",
+      "terminalReasonCode": "FINAL_RESPONSE_SUCCEEDED",
+      "endingEventSequences": [
+        209
+      ]
+    }
+  }
+}
