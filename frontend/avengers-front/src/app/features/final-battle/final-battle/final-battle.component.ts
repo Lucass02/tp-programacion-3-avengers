@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FinalBattleService } from './service/final-battle.service';
-import { FinalBattleViewModel, FinalActionGroupModel } from './model/final-battle.model';
+import {
+  FinalBattleViewModel,
+  FinalActionGroupModel,
+  FinalActionOptionModel,
+} from './model/final-battle.model';
 import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18n.service';
 
 @Component({
@@ -59,4 +63,24 @@ export class FinalBattleComponent implements OnInit {
       {return};
     this.battleService.play({ type: 'ABANDON' }).subscribe();
   }
+
+  public onGroupSelect(group: FinalActionGroupModel): void {
+    this.battleService.selectActionGroup(group);
+    if (group.options.length === 1) {
+      this.battleService.selectOption(group.options[0]);
+    }
+  }
+
+  public onOptionSelect(option: FinalActionOptionModel): void {
+    this.battleService.selectOption(option);
+  }
+
+  public isGroupSelected(group: FinalActionGroupModel): boolean {
+    return this.battleService.selectedGroup?.groupKey === group.groupKey;
+  }
+
+  public isOptionSelected(option: FinalActionOptionModel): boolean {
+    return this.battleService.selectedOption?.actionId === option.actionId;
+  }
+
 }
