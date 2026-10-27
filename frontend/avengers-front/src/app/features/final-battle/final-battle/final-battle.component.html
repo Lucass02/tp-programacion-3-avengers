@@ -64,7 +64,62 @@
           <p>Panel Player Team (F2)</p>
         </div>
         <div class="placeholder-panel f4-f5-slot">
-          <p>Habilidades e Inventario (F4 / F5)</p>
+          <section class="abilities-panel" aria-labelledby="abilities-heading">
+
+            <h3 id="abilities-heading" class="abilities-title">
+              {{ translate('r9.abilities', pageState.lang) }}
+            </h3>
+
+             <p class="abilities-empty" *ngIf="!battleService.selectedHeroId">
+                {{ translate('r9.selectHeroPrompt', pageState.lang) }}
+              </p>
+
+             <ng-container *ngIf="battleService.selectedHeroId">
+              <p class="abilities-empty" *ngIf="!currentHeroActions.length">
+                {{ translate('r9.noActions', pageState.lang) }}
+              </p>
+
+              <ul class="abilities-list" *ngIf="currentHeroActions.length">
+                <li *ngFor="let group of currentHeroActions; trackBy: trackGroup">
+                  <button
+                    type="button"
+                    class="abilities-group"
+                    [class.selected]="isGroupSelected(group)"
+                    [attr.aria-pressed]="isGroupSelected(group)"
+                    [disabled]="pageState.submitting"
+                    (click)="onGroupSelect(group)"
+                  >
+                    <span class="abilities-group-name">{{ group.label }}</span>
+                    <span class="abilities-group-cost" *ngIf="group.options.length">
+                      {{ translate('r9.cost', pageState.lang) }}: {{ group.options[0].abilityPointCost }}
+                    </span>
+                    <span class="abilities-group-description">{{ group.description }}</span>
+                  </button>
+                </li>
+              </ul>
+
+              <div
+                class="abilities-targets"
+                *ngIf="battleService.selectedGroup && battleService.selectedGroup.options.length > 1"
+              >
+                <h4 class="abilities-targets-title">{{ translate('r9.legalTargets', pageState.lang) }}</h4>
+                <ul class="abilities-list">
+                  <li *ngFor="let option of battleService.selectedGroup.options; trackBy: trackOption">
+                    <button
+                      type="button"
+                      class="abilities-target"
+                      [class.selected]="isOptionSelected(option)"
+                      [attr.aria-pressed]="isOptionSelected(option)"
+                      [disabled]="pageState.submitting"
+                      (click)="onOptionSelect(option)"
+                    >
+                      {{ targetLabel(option) }}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </ng-container>
+          </section>
         </div>
       </section>
 
@@ -97,5 +152,4 @@
 
     </div>
   </ng-container>
-
 </div>

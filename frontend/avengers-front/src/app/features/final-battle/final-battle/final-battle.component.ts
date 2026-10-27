@@ -83,4 +83,30 @@ export class FinalBattleComponent implements OnInit {
     return this.battleService.selectedOption?.actionId === option.actionId;
   }
 
+  public targetLabel(option: FinalActionOptionModel): string {
+    const target = option.target;
+    if (!target) {
+      return this.translate('r9.noTarget', this.pageState.lang);
+    }
+    if (target.targetType === 'HERO') {
+      const screen = this.pageState.data;
+      const heroes = [...(screen?.player.heroes ?? []), ...(screen?.opponent.heroes ?? [])];
+      return heroes.find((hero) => hero.heroId === target.targetId)?.name ?? target.targetId;
+    }
+    if (target.targetType === 'TEAM') {
+      return target.sideCode === 'PLAYER'
+        ? this.translate('r9.playerTeam', this.pageState.lang)
+        : this.translate('r9.opponent', this.pageState.lang);
+    }
+    return target.targetId;
+  }
+
+  public trackGroup(_index: number, group: FinalActionGroupModel): string {
+    return group.groupKey;
+  }
+
+  public trackOption(_index: number, option: FinalActionOptionModel): string {
+    return option.actionId;
+  }
+
 }
