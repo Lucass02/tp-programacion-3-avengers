@@ -1,3 +1,91 @@
-<main class="student-feature-shell">
-  <app-feature-pending></app-feature-pending>
-</main>
+<div class="final-battle-page" *ngIf="battleService.screen$ | async as screen">
+  
+  <!-- Estado: Sin Journey -->
+  <div *ngIf="screen.stageStatus === 'NO_JOURNEY'" class="banner-no-journey">
+    <h2>No hay una Final en curso</h2>
+    <p>Debés clasificar un Journey para disputar la Batalla Final.</p>
+    <a routerLink="/simular-batallas" class="btn-link">Ir a Simular Batallas</a>
+  </div>
+
+  <!-- Estado: Lista para iniciar -->
+  <div *ngIf="screen.stageStatus === 'READY'" class="banner-ready">
+    <h2>Batalla Final Lista</h2>
+    <button (click)="startBattle()" [disabled]="battleService.submitting" class="btn-primary">
+      Iniciar Batalla Final
+    </button>
+  </div>
+
+  <!-- Error visible si falló una operación -->
+  <div *ngIf="battleService.errorMessage" class="error-banner">
+    {{ battleService.errorMessage }}
+  </div>
+
+  <!-- Grilla principal de 3 columnas -->
+  <main *ngIf="screen.stageStatus === 'ACTIVE' || screen.stageStatus === 'COMPLETED'" class="battle-columns">
+    
+    <!-- Columna 1 (36%): Player Team y Controles -->
+    <section class="col-player">
+      <header class="player-controls">
+        <button 
+          (click)="executeAction()" 
+          [disabled]="!canExecute() || battleService.submitting"
+          class="btn-execute">
+          Ejecutar
+        </button>
+        <button 
+          (click)="abandonBattle()" 
+          [disabled]="battleService.submitting"
+          class="btn-abandon">
+          Abandonar
+        </button>
+      </header>
+
+      <!-- Espacio F2: Panel de Heroes de Juan Rivarola -->
+      <div class="placeholder-panel f2-slot">
+        <!-- <app-player-team [team]="screen.playerTeam" ... /> -->
+        <p>Panel Player Team (F2)</p>
+      </div>
+
+      <!-- Espacio F4 / F5: Habilidades e Inventario de Lucas -->
+      <div class="placeholder-panel f4-f5-slot">
+        <!-- <app-player-actions [actions]="currentHeroActions" ... /> -->
+        <p>Habilidades e Inventario (F4 / F5)</p>
+      </div>
+    </section>
+
+    <!-- Columna 2 (32%): Rival Team -->
+    <section class="col-rival">
+      <!-- Espacio F3: Panel Rival de Juan Rivarola (con bloque Doom si existe) -->
+      <div class="placeholder-panel f3-slot">
+        <!-- <app-rival-team [team]="screen.rivalTeam" [doom]="screen.doom" ... /> -->
+        <p>Panel Rival Team (F3)</p>
+        <div *ngIf="screen.doom" class="doom-info">
+          <h4>Amenaza: {{ screen.doom.characterName }}</h4>
+          <p>Nivel: {{ screen.doom.threatLevel }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Columna 3: Narrativa, Turno y Eventos (F6) -->
+    <section class="col-narrative">
+      <header class="narrative-header">
+        <h3>Turno {{ screen.normalTurn ?? screen.turn }}</h3>
+        <span class="turn-state-badge" *ngIf="screen.turnState">{{ screen.turnState }}</span>
+        <span *ngIf="screen.stageStatus === 'COMPLETED'" class="badge-finished">Batalla Finalizada</span>
+      </header>
+
+      <div class="events-container">
+        <!-- Si screen.events existe o si se alimenta de un array de eventos -->
+        <article *ngFor="let ev of (screen.events || [])" class="event-card">
+          <span class="event-badge">{{ ev.type }}</span>
+          <p class="event-text">{{ ev.description }}</p>
+        </article>
+        
+        <p *ngIf="!screen.events?.length" class="no-events-text">
+          Esperando acciones del turno...
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>

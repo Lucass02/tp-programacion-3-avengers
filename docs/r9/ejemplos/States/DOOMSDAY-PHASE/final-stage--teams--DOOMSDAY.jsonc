@@ -1,0 +1,162 @@
+{
+  "serverTime": "2026-10-23T12:06:01.286Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "variant": "DOOMSDAY",
+    "attemptId": "570eb4b4-af13-486e-9e17-9551019974b8",
+    "player": {
+      "teamId": "jean-grey",
+      "leaderId": "jean-grey",
+      "strategyCode": "BALANCED",
+      "heroes": [
+        {
+          "heroId": "jean-grey",
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 231,
+          "currentEnergy": 224,
+          "maximumAbilityPoints": 145,
+          "currentAbilityPoints": 40,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "cyclops",
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 215,
+          "currentEnergy": 204,
+          "maximumAbilityPoints": 133,
+          "currentAbilityPoints": 103,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "storm",
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 239,
+          "currentEnergy": 227,
+          "maximumAbilityPoints": 111,
+          "currentAbilityPoints": 111,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "wolverine",
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 323,
+          "currentEnergy": 323,
+          "maximumAbilityPoints": 83,
+          "currentAbilityPoints": 83,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "professor-x",
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 193,
+          "currentEnergy": 193,
+          "maximumAbilityPoints": 131,
+          "currentAbilityPoints": 131,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "iceman",
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 241,
+          "currentEnergy": 241,
+          "maximumAbilityPoints": 135,
+          "currentAbilityPoints": 135,
+          "returnAtTurn": 0
+        }
+      ],
+      "vacantActiveHeroIds": [],
+      "synergyCode": "EXCELLENT",
+      "teamActionsRemaining": 3,
+      "leaderAbilityUsesRemaining": 2,
+      "strategyChangesRemaining": 3
+    },
+    "opponent": {
+      "teamId": "generated-13",
+      "leaderId": "daredevil",
+      "strategyCode": "AGGRESSIVE",
+      "heroes": [
+        {
+          "heroId": "daredevil",
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 218,
+          "currentEnergy": 28,
+          "maximumAbilityPoints": 90,
+          "currentAbilityPoints": 90,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "black-panther",
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 248,
+          "currentEnergy": 248,
+          "maximumAbilityPoints": 132,
+          "currentAbilityPoints": 132,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "beta-ray-bill",
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 319,
+          "currentEnergy": 61,
+          "maximumAbilityPoints": 71,
+          "currentAbilityPoints": 71,
+          "returnAtTurn": 4
+        },
+        {
+          "heroId": "x-23",
+          "status": "ACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 252,
+          "currentEnergy": 154,
+          "maximumAbilityPoints": 90,
+          "currentAbilityPoints": 60,
+          "returnAtTurn": 0
+        },
+        {
+          "heroId": "shang-chi",
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 268,
+          "currentEnergy": 27,
+          "maximumAbilityPoints": 80,
+          "currentAbilityPoints": 80,
+          "returnAtTurn": 3
+        },
+        {
+          "heroId": "wiccan",
+          "status": "INACTIVE",
+          "condition": "AVAILABLE",
+          "maximumEnergy": 204,
+          "currentEnergy": 204,
+          "maximumAbilityPoints": 120,
+          "currentAbilityPoints": 120,
+          "returnAtTurn": 0
+        }
+      ],
+      "vacantActiveHeroIds": [],
+      "synergyCode": "MEDIUM",
+      "teamActionsRemaining": 3,
+      "leaderAbilityUsesRemaining": 1,
+      "strategyChangesRemaining": 3
+    },
+    "doom": {
+      "narrativeCharacterId": "doctor-doom",
+      "maximumEnergy": 750,
+      "currentEnergy": 750,
+      "threatLevelCode": "LOW"
+    }
+  }
+}

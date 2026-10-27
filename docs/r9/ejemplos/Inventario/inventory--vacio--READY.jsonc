@@ -1,0 +1,24 @@
+/*
+    FINAL READY / PRE-FINAL
+
+    ENDPOINT: /game/teams/jean-grey/journeys/current/inventory
+    (GET)
+
+    - Sin compras devuelve items: [] con success true y código 0000. No es un error: es el estado vacío.
+    - Los ítems solo se agregan con POST .../current/purchases, antes de START (PRE_FINAL).
+
+*/
+
+{
+  "serverTime": "2026-10-23T16:25:24.340Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "dec618a7-bf3a-468f-95f3-2683e6df6b77",
+    "teamId": "jean-grey",
+    "items": []
+  }
+}

@@ -1,0 +1,20 @@
+/*
+
+Final stage: COMPLETED
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage/actions 
+(GET)
+cuando la final ya ha sido completada
+devuelve un codigo de error: 409
+
+*/
+
+{
+  "serverTime": "2026-10-22T23:05:16.249Z",
+  "success": false,
+  "responseMessage": {
+    "messageCode": "FINAL_STAGE_NOT_ACTIVE",
+    "message": "FinalStage actions are available only while the final is active."
+  },
+  "data": null
+}

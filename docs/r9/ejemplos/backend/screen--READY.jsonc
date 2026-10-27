@@ -1,0 +1,92 @@
+/*
+PANTALLA DEL BACKEND (lo que recibe Angular) — FINAL READY
+
+ENDPOINT: /gameCore/final-stage
+(GET)
+
+Estado: Final lista, antes de START.
+
+- actions y events vienen vacíos.
+- player y opponent: solo teamId y teamName son datos reales.
+  Los contadores en 0 y los textos vacíos ('') significan "sin dato todavía": no mostrarlos.
+  heroes viene vacío.
+- doom, opponentAlignmentCode y revealEventSequence vienen en null (solo aplican en DOOMSDAY).
+- inventory trae los ítems comprados en la preparación, con nombre y alcance
+  (en este ejemplo: energy-minor x2, power-boost-all x2).
+
+Siguiente paso: POST /gameCore/final-stage/play con { "type": "START" }.
+*/
+
+{
+  "serverTime": "2026-10-24T23:20:03.584Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "6a307ed4-7534-4545-92af-05614de147c4",
+    "variant": "TOURNAMENT_FINAL",
+    "status": "READY",
+    "phase": "TOURNAMENT_FINAL",
+    "phaseLabel": "Final del Torneo",
+    "normalTurn": 0,
+    "turnState": "AWAITING_START",
+    "completion": null,
+    "player": {
+      "teamId": "jean-grey",
+      "teamName": "Jean Grey Team",
+      "leaderId": "",
+      "strategyCode": "",
+      "strategyLabel": "",
+      "synergyCode": "",
+      "teamActionsRemaining": 0,
+      "leaderAbilityUsesRemaining": 0,
+      "strategyChangesRemaining": 0,
+      "heroes": [],
+      "vacantActiveHeroIds": []
+    },
+    "opponent": {
+      "teamId": "generated-13",
+      "teamName": "Ant-Man Team",
+      "leaderId": "",
+      "strategyCode": "",
+      "strategyLabel": "",
+      "synergyCode": "",
+      "teamActionsRemaining": 0,
+      "leaderAbilityUsesRemaining": 0,
+      "strategyChangesRemaining": 0,
+      "heroes": [],
+      "vacantActiveHeroIds": []
+    },
+    "doom": null,
+    "opponentAlignmentCode": null,
+    "revealEventSequence": null,
+    "actions": [],
+    "inventory": [
+      {
+        "itemId": "energy-minor",
+        "name": "Recuperación menor de Energía",
+        "description": "Recupera Energía de un Héroe vivo hasta el objetivo autoritativo; no revive.",
+        "quantity": 2,
+        "targetScope": "HERO",
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      },
+      {
+        "itemId": "power-boost-all",
+        "name": "Impulso de Poder - Todos",
+        "description": "Aplica una mejora temporal de estadística al Equipo.",
+        "quantity": 2,
+        "targetScope": "TEAM",
+        "legalUseContexts": [
+          "PRE_FINAL",
+          "FINAL_STAGE"
+        ]
+      }
+    ],
+    "events": []
+  }
+}

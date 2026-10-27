@@ -1,0 +1,48 @@
+/*
+
+Final Stage: STARTED
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage/events
+(GET)
+
+Devuelve todos los eventos ocurridos hasta el momento de la consulta
+
+
+*/
+
+{
+  "serverTime": "2026-10-22T02:28:00.228Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "attemptId": "9f06422e-2edd-4bcc-92d4-0dd01e15f05d",
+    "language": "es",
+    "events": [
+      {
+        "sequence": 1,
+        "turn": 0,
+        "phase": "TOURNAMENT_FINAL",
+        "eventCode": "TOURNAMENT_FINAL_STARTED",
+        "messageCode": "finalStage.opening.silverSurfer",
+        "values": {
+          "actorIdentityId": "silver-surfer",
+          "playerTeamId": "jean-grey",
+          "opponentTeamId": "generated-14"
+        },
+        "narrative": {
+          "lines": [
+            {
+              "type": "DIALOGUE",
+              "speakerId": "silver-surfer",
+              "text": "Treinta y dos equipos respondieron al llamado. Solo quedan dos. Luchen con todo lo que tienen. El multiverso puede depender del equipo que permanezca en pie.",
+              "lineSequence": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

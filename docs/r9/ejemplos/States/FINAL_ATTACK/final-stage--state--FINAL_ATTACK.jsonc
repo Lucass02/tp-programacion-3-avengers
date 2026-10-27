@@ -1,0 +1,30 @@
+{
+  "serverTime": "2026-10-23T12:26:01.511Z",
+  "success": true,
+  "responseMessage": {
+    "messageCode": "0000",
+    "message": "OK"
+  },
+  "data": {
+    "variant": "DOOMSDAY",
+    "attemptId": "570eb4b4-af13-486e-9e17-9551019974b8",
+    "status": "ACTIVE",
+    "phase": "FINAL_ATTACK",
+    "phaseLabel": "Ataque Final",
+    "normalTurn": 20,
+    "turnState": "AWAITING_PLAYER_ACTION",
+    "participants": {
+      "playerTeamId": "jean-grey",
+      "opponentTeamId": "generated-13"
+    },
+    "doom": {
+      "narrativeCharacterId": "doctor-doom",
+      "maximumEnergy": 750,
+      "currentEnergy": 161,
+      "threatLevelCode": "CRITICAL"
+    },
+    "opponentAlignmentCode": "ALLIED_WITH_DOOM",
+    "revealEventSequence": 49,
+    "completion": null
+  }
+}

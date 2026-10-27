@@ -1,0 +1,22 @@
+
+/*
+Final stage: COMPLETED
+
+ENDPOINT: /game/teams/jean-grey/journeys/current/final-stage/play 
+POST: { "type": "ABANDON" }
+
+
+Si se intenta Abandonar la batalla final cuando la misma ya esta en estado: COMPLETED
+devuelve un codigo de error: 409
+
+*/
+
+{
+  "serverTime": "2026-10-22T23:02:33.680Z",
+  "success": false,
+  "responseMessage": {
+    "messageCode": "INVALID_LIFECYCLE",
+    "message": "The command is invalid for the current Journey lifecycle."
+  },
+  "data": null
+}
