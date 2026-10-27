@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FinalBattleService } from './service/final-battle.service';
-import { GroupedAction } from './model/final-battle.model';
+import { FinalBattleActionGroup } from './model/final-battle.model';
 
 @Component({
   selector: 'app-final-battle',
@@ -16,58 +16,28 @@ export class FinalBattleComponent implements OnInit {
     this.battleService.loadScreen().subscribe();
   }
 
-  public get currentHeroActions(): GroupedAction[] {
+  // Filtra los grupos de acción por el héroe seleccionado en el nuevo contrato
+  public get currentHeroActions(): FinalBattleActionGroup[] {
     const screen = this.battleService.currentScreen;
     if (!screen || !this.battleService.selectedHeroId) return [];
-
-    const heroEntry = screen.groupedActions?.find(
-      (h: any) => h.heroId === this.battleService.selectedHeroId
-    );
-    return heroEntry ? heroEntry.actions : [];
+    return screen.actions?.filter(a => a.heroId === this.battleService.selectedHeroId) || [];
   }
 
+  // Verifica que exista una opción con actionId seleccionada
   public canExecute(): boolean {
-    if (!this.battleService.selectedAction) return false;
-
-    const targets = this.battleService.selectedAction.targets;
-    if (!targets || targets.length === 0) {
-      return true;
-    }
-
-    return !!this.battleService.selectedTarget;
+    return !!this.battleService.selectedOption?.actionId;
   }
 
+  // Ejecuta la jugada enviando el actionId seleccionado al servicio
   public executeAction(): void {
     if (!this.canExecute() || this.battleService.submitting) return;
-
-    let targetActionId: string | undefined;
-
-    if (this.battleService.selectedTarget) {
-      targetActionId = this.battleService.selectedTarget.actionId;
-    } else if (this.battleService.selectedAction?.actionId) {
-      targetActionId = this.battleService.selectedAction.actionId;
-    } else {
-      const targets = this.battleService.selectedAction?.targets;
-      if (targets && targets.length > 0) {
-        targetActionId = targets[0].actionId;
-      }
-    }
-
-    if (!targetActionId) return;
-
-    this.battleService.play({
-      type: 'CHOOSE_ACTION',
-      actionId: targetActionId
-    }).subscribe();
+    const actionId = this.battleService.selectedOption!.actionId;
+    this.battleService.play(actionId).subscribe();
   }
 
-  public startBattle(): void {
-    if (this.battleService.submitting) return;
-    this.battleService.play({ type: 'START' }).subscribe();
-  }
-
+  // Reinicia la pantalla ante abandono o recarga
   public abandonBattle(): void {
     if (this.battleService.submitting) return;
-    this.battleService.play({ type: 'ABANDON' }).subscribe();
+    this.battleService.loadScreen().subscribe();
   }
 }
