@@ -1,43 +1,62 @@
 import { Component, OnInit } from '@angular/core';
 import { FinalBattleService } from './service/final-battle.service';
-import { FinalBattleActionGroup } from './model/final-battle.model';
+import { FinalBattleViewModel, FinalActionGroupModel } from './model/final-battle.model';
+import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18n.service';
 
 @Component({
   selector: 'app-final-battle',
   templateUrl: './final-battle.component.html',
-  styleUrls: ['./final-battle.component.css']
+  styleUrls: ['./final-battle.component.css'],
 })
 export class FinalBattleComponent implements OnInit {
-  readonly screen$ = this.battleService.screen$;
-
-  constructor(public battleService: FinalBattleService) {}
+  constructor(
+    public readonly battleService: FinalBattleService,
+    readonly i18nService: I18nService,
+  ) {}
 
   ngOnInit(): void {
-    this.battleService.loadScreen().subscribe();
+    this.battleService.initialize();
   }
 
-  // Filtra los grupos de acción por el héroe seleccionado en el nuevo contrato
-  public get currentHeroActions(): FinalBattleActionGroup[] {
-    const screen = this.battleService.currentScreen;
-    if (!screen || !this.battleService.selectedHeroId) return [];
-    return screen.actions?.filter(a => a.heroId === this.battleService.selectedHeroId) || [];
+  get pageState(): FinalBattleViewModel {
+    return this.battleService.getViewModel();
   }
 
-  // Verifica que exista una opción con actionId seleccionada
+  translate(
+    key: AppCopyKey,
+    lang: AppLanguage,
+    params: Record<string, string | number> = {},
+  ): string {
+    return this.i18nService.translate(key, lang, params);
+  }
+
+  public get currentHeroActions(): FinalActionGroupModel[] {
+    const screen = this.pageState.data;
+    if (!screen || !this.battleService.selectedHeroId) 
+      {return []};
+    return screen.actions?.filter((a) => a.actorHeroId === this.battleService.selectedHeroId) || [];
+  }
+
   public canExecute(): boolean {
     return !!this.battleService.selectedOption?.actionId;
   }
 
-  // Ejecuta la jugada enviando el actionId seleccionado al servicio
-  public executeAction(): void {
-    if (!this.canExecute() || this.battleService.submitting) return;
-    const actionId = this.battleService.selectedOption!.actionId;
-    this.battleService.play(actionId).subscribe();
+  public startBattle(): void {
+    if (this.pageState.submitting) 
+      {return};
+    this.battleService.play({ type: 'START' }).subscribe();
   }
 
-  // Reinicia la pantalla ante abandono o recarga
+  public executeAction(): void {
+    if (!this.canExecute() || this.pageState.submitting) 
+      {return};
+    const actionId = this.battleService.selectedOption!.actionId;
+    this.battleService.play({ type: 'CHOOSE_ACTION', actionId }).subscribe();
+  }
+
   public abandonBattle(): void {
-    if (this.battleService.submitting) return;
-    this.battleService.loadScreen().subscribe();
+    if (this.pageState.submitting) 
+      {return};
+    this.battleService.play({ type: 'ABANDON' }).subscribe();
   }
 }
