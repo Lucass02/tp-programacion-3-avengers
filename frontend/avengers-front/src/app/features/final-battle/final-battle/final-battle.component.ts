@@ -8,6 +8,8 @@ import { GroupedAction } from './model/final-battle.model';
   styleUrls: ['./final-battle.component.css']
 })
 export class FinalBattleComponent implements OnInit {
+  readonly screen$ = this.battleService.screen$;
+
   constructor(public battleService: FinalBattleService) {}
 
   ngOnInit(): void {
@@ -15,8 +17,9 @@ export class FinalBattleComponent implements OnInit {
   }
 
   public get currentHeroActions(): GroupedAction[] {
-    const screen = (this.battleService as any).screenSubject?.value;
+    const screen = this.battleService.currentScreen;
     if (!screen || !this.battleService.selectedHeroId) return [];
+
     const heroEntry = screen.groupedActions?.find(
       (h: any) => h.heroId === this.battleService.selectedHeroId
     );
@@ -25,10 +28,12 @@ export class FinalBattleComponent implements OnInit {
 
   public canExecute(): boolean {
     if (!this.battleService.selectedAction) return false;
-    // Si la acción no tiene targets, se ejecuta directo; si tiene, exige target seleccionado
-    if (!this.battleService.selectedAction.targets || this.battleService.selectedAction.targets.length === 0) {
+
+    const targets = this.battleService.selectedAction.targets;
+    if (!targets || targets.length === 0) {
       return true;
     }
+
     return !!this.battleService.selectedTarget;
   }
 
@@ -36,10 +41,16 @@ export class FinalBattleComponent implements OnInit {
     if (!this.canExecute() || this.battleService.submitting) return;
 
     let targetActionId: string | undefined;
+
     if (this.battleService.selectedTarget) {
       targetActionId = this.battleService.selectedTarget.actionId;
-    } else if (this.battleService.selectedAction?.targets?.[0]) {
-      targetActionId = this.battleService.selectedAction.targets[0].actionId;
+    } else if (this.battleService.selectedAction?.actionId) {
+      targetActionId = this.battleService.selectedAction.actionId;
+    } else {
+      const targets = this.battleService.selectedAction?.targets;
+      if (targets && targets.length > 0) {
+        targetActionId = targets[0].actionId;
+      }
     }
 
     if (!targetActionId) return;
@@ -51,10 +62,12 @@ export class FinalBattleComponent implements OnInit {
   }
 
   public startBattle(): void {
+    if (this.battleService.submitting) return;
     this.battleService.play({ type: 'START' }).subscribe();
   }
 
   public abandonBattle(): void {
+    if (this.battleService.submitting) return;
     this.battleService.play({ type: 'ABANDON' }).subscribe();
   }
 }

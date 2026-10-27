@@ -1,17 +1,28 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { BehaviorSubject, Observable, catchError, finalize, tap, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, finalize, of, tap, throwError } from 'rxjs';
 import {
   FinalBattleScreen,
   PlayActionPayload,
   GroupedAction,
   LegalActionTarget
 } from '../model/final-battle.model';
+import { MOCK_SCREEN_ACTIVE } from '../model/screen-mock';
+
+const activeScreenData: any = {
+  ...(MOCK_SCREEN_ACTIVE as any).data,
+  stageStatus: (MOCK_SCREEN_ACTIVE as any).data?.status || 'ACTIVE'
+};
+
 
 @Injectable({ providedIn: 'root' })
 export class FinalBattleService {
-  private screenSubject = new BehaviorSubject<FinalBattleScreen | null>(null);
+ private screenSubject = new BehaviorSubject<FinalBattleScreen | null>(activeScreenData);
   public screen$ = this.screenSubject.asObservable();
+
+  public get currentScreen(): FinalBattleScreen | null {
+    return this.screenSubject.value;
+  }
 
   public submitting = false;
   public errorMessage: string | null = null;
@@ -24,14 +35,10 @@ export class FinalBattleService {
   constructor(private http: HttpClient) {}
 
   public loadScreen(): Observable<FinalBattleScreen> {
-    return this.http.get<FinalBattleScreen>('/api/gameCore/final-stage').pipe(
-      tap((screen) => {
-        this.screenSubject.next(screen);
-        this.errorMessage = null;
-      }),
-      catchError((err) => this.handleError(err))
-    );
-  }
+  this.errorMessage = null;
+  this.screenSubject.next(activeScreenData);
+  return of(activeScreenData);
+}
 
   public play(payload: PlayActionPayload): Observable<FinalBattleScreen> {
     this.submitting = true;

@@ -66,18 +66,24 @@
       </div>
     </section>
 
-    <!-- Columna 3 (32%): Narrativa y Eventos en Vivo (F6) -->
+    <!-- Columna 3: Narrativa, Turno y Eventos (F6) -->
     <section class="col-narrative">
       <header class="narrative-header">
-        <h3>Turno {{ screen.turn }}</h3>
+        <h3>Turno {{ screen.normalTurn ?? screen.turn }}</h3>
+        <span class="turn-state-badge" *ngIf="screen.turnState">{{ screen.turnState }}</span>
         <span *ngIf="screen.stageStatus === 'COMPLETED'" class="badge-finished">Batalla Finalizada</span>
       </header>
 
       <div class="events-container">
-        <article *ngFor="let ev of screen.events" class="event-card">
+        <!-- Si screen.events existe o si se alimenta de un array de eventos -->
+        <article *ngFor="let ev of (screen.events || [])" class="event-card">
           <span class="event-badge">{{ ev.type }}</span>
           <p class="event-text">{{ ev.description }}</p>
         </article>
+        
+        <p *ngIf="!screen.events?.length" class="no-events-text">
+          Esperando acciones del turno...
+        </p>
       </div>
     </section>
 

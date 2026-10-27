@@ -22,6 +22,7 @@ export interface GroupedAction {
   abilityId: string;
   actionCode: string;
   name?: string;
+  actionId?: string; 
   targets: LegalActionTarget[];
 }
 

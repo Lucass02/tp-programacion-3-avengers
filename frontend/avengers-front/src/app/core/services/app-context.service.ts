@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, map, tap } from 'rxjs';
+import { BehaviorSubject, Observable, map, of, tap } from 'rxjs';
 import { AppContext } from '../models/app-context.interface';
 import { responseData } from '../models/api-error.interface';
 import { ApiService } from './api.service';
@@ -29,10 +29,21 @@ export class AppContextService {
   }
 
   reload(): Observable<AppContext> {
-    return this.api.get<AppContext>('/context').pipe(
-      map(responseData),
-      tap((context) => this.publish(context)),
-    );
+    const mockContext: any = {
+      profile: {
+        id: 'user-1',
+        name: 'Avengers Team'
+      },
+      currentJourney: {
+        id: 'journey-1',
+        status: 'ACTIVE'
+      },
+      theme: STANDARD_THEME,
+      language: 'es'
+    };
+
+    this.publish(mockContext);
+    return of(mockContext);
   }
 
   private publish(context: AppContext): void {
