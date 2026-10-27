@@ -1,58 +1,50 @@
-export type FinalBattleVariant = 'TOURNAMENT_FINAL' | 'DOOMSDAY' | 'FINAL_ATTACK' | 'COMPLETED';
+export type FinalBattleStatus = 'READY' | 'ACTIVE' | 'COMPLETED';
 
-export type StageStatus = 'NO_JOURNEY' | 'READY' | 'ACTIVE' | 'COMPLETED';
+export type FinalBattleVariant = 'TOURNAMENT_FINAL' | 'DOOMSDAY';
 
-export interface DoomBlock {
-  characterName: string;
-  currentEnergy: number;
-  maxEnergy: number;
-  threatLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' | 'DEFEATED';
-  opponentAlignmentCode?: string;
+export interface FinalBattleOption {
+  actionId: string;
+  targetId: string | null;
+  sideCode: string;
+  cost?: number;
+}
+
+export interface FinalBattleActionGroup {
+  groupKey: string;
+  heroId: string;
+  options: FinalBattleOption[];
+}
+
+export interface FinalBattleDoom {
+  narrativeCharacterId: string;
+  currentEnergy?: number;
+  maximumEnergy: number;
+  threatLevelCode: string;
   revealEventSequence?: number;
 }
 
-export interface LegalActionTarget {
-  targetId: string;
-  targetType: 'HERO' | 'TEAM' | 'ANTAGONIST';
-  targetSide: 'PLAYER' | 'OPPONENT' | 'DOOM';
-  actionId: string; // actionId opaco que vino de la lista legal
-}
-
-export interface GroupedAction {
-  abilityId: string;
-  actionCode: string;
-  name?: string;
-  actionId?: string; 
-  targets: LegalActionTarget[];
-}
-
-export interface HeroActions {
-  heroId: string;
-  actions: GroupedAction[];
-}
-
 export interface FinalBattleEvent {
-  sequence: number;
-  turn: number;
-  type: string;
-  description: string;
-  actorId?: string;
-  targetId?: string;
+  sequence?: number;
+  turn?: number;
+  eventCode: string;
+  narrativeLines: string[];
 }
 
 export interface FinalBattleScreen {
-  stageStatus: StageStatus;
+  status: FinalBattleStatus;
   variant: FinalBattleVariant;
-  turn: number;
-  playerTeam: any;
-  rivalTeam: any;
-  doom?: DoomBlock;
-  groupedActions: HeroActions[];
-  events: FinalBattleEvent[];
+  phase?: string; // Por ejemplo, 'FINAL_ATTACK' según la regla 9 del contrato
+  opponentAlignmentCode?: string; // Alineación fuera del bloque de Doom
+  normalTurn: number;
+  turnState: string;
+  player: any;
+  opponent: any;
+  actions: FinalBattleActionGroup[];
+  doom?: FinalBattleDoom;
+  events?: FinalBattleEvent[];
   inventory?: any[];
 }
 
 export interface PlayActionPayload {
-  type: 'START' | 'CHOOSE_ACTION' | 'ABANDON';
-  actionId?: string;
+  actionId: string;
 }
