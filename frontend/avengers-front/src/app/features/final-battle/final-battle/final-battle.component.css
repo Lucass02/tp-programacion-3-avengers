@@ -451,6 +451,33 @@
   text-transform: uppercase;
 }
 
+.swap-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.swap-hero {
+  margin: 0;
+  color: #fff;
+  font-size: calc(13px * var(--ui-font-scale));
+  font-weight: 700;
+}
+
+.swap-leader {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  background: var(--color-gold);
+  border-radius: 4px;
+  color: #161205;
+  font-size: calc(10px * var(--ui-font-scale));
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .team-actions-panel {
   display: flex;
   flex-direction: column;

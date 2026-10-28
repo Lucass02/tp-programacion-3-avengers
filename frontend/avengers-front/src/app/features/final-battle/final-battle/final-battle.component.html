@@ -234,6 +234,37 @@
                 </button>
               </li>
             </ul>
+            
+            <h4 class="abilities-targets-title">
+              {{ translate('r9.event.swap', pageState.lang) }}
+            </h4>
+
+            <p class="abilities-empty" *ngIf="!swapEntries.length">
+              {{ translate('r9.noActions', pageState.lang) }}
+            </p>
+
+            <div class="swap-entry" *ngFor="let entry of swapEntries; trackBy: trackEntry">
+              <p class="swap-hero" *ngIf="entry.name">
+                {{ entry.name }}
+                <span class="swap-leader" *ngIf="entry.isLeader">
+                  {{ translate('teamConfig.leader', pageState.lang) }}
+                </span>
+              </p>
+              <ul class="abilities-list">
+                <li *ngFor="let group of entry.groups; trackBy: trackGroup">
+                  <button
+                    type="button"
+                    class="abilities-group"
+                    [class.selected]="isGroupSelected(group)"
+                    [attr.aria-pressed]="isGroupSelected(group)"
+                    [disabled]="pageState.submitting"
+                    (click)="onGroupSelect(group)"
+                  >
+                    <span class="abilities-group-name">{{ group.description }}</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
           </section>
         </div>
       </section>

@@ -14,6 +14,13 @@ import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18
 
 type SidePanel = 'abilities' | 'inventory' | 'team';
 
+interface SwapEntry {
+  heroId: string;
+  name: string;
+  isLeader: boolean;
+  groups: FinalActionGroupModel[];
+}
+
 @Component({
   selector: 'app-final-battle',
   templateUrl: './final-battle.component.html',
@@ -217,6 +224,33 @@ export class FinalBattleComponent implements OnInit {
   public get strategyGroups(): FinalActionGroupModel[] {
     const groups = this.pageState.data?.actions ?? [];
     return groups.filter((group) => group.actionCode === 'CHANGE_STRATEGY');
+  }
+
+    public get swapEntries(): SwapEntry[] {
+    const screen = this.pageState.data;
+    const swaps = (screen?.actions ?? []).filter((group) => group.actionCode === 'SWAP');
+    const entries: SwapEntry[] = [];
+
+    for (const group of swaps) {
+      const heroId = group.outgoingHeroId ?? '';
+      let entry = entries.find((item) => item.heroId === heroId);
+      if (!entry) {
+        const hero = screen?.player.heroes.find((item) => item.heroId === heroId);
+        entry = {
+          heroId,
+          name: hero?.name ?? heroId,
+          isLeader: hero?.isLeader ?? false,
+          groups: [],
+        };
+        entries.push(entry);
+      }
+      entry.groups.push(group);
+    }
+    return entries;
+  }
+
+  public trackEntry(_index: number, entry: SwapEntry): string {
+    return entry.heroId;
   }
 
 }
