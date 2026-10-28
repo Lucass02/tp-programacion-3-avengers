@@ -227,3 +227,116 @@
   font-size: 0.85rem;
   text-transform: uppercase;
 }
+
+/* ===== F4 y F5: Habilidades e Inventario ===== */
+
+.f4-f5-slot {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+.abilities-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.abilities-title {
+  margin: 0;
+  color: #fff;
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-size: calc(14px * var(--ui-font-scale));
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.abilities-targets-title {
+  margin: 0 0 0.4rem;
+  color: #94a3b8;
+  font-size: calc(11px * var(--ui-font-scale));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.abilities-empty {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: calc(12px * var(--ui-font-scale));
+  text-align: center;
+}
+
+.abilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.abilities-group,
+.abilities-target {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.abilities-group:hover:not(:disabled),
+.abilities-target:hover:not(:disabled) {
+  border-color: var(--color-gold);
+}
+
+.abilities-group.selected,
+.abilities-target.selected {
+  background: rgba(240, 192, 64, 0.12);
+  border-color: var(--color-gold);
+}
+
+.abilities-group:disabled,
+.abilities-target:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.abilities-group-name {
+  font-size: calc(14px * var(--ui-font-scale));
+  font-weight: 700;
+}
+
+.abilities-group-cost {
+  color: var(--color-gold);
+  font-size: calc(11px * var(--ui-font-scale));
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.abilities-group-description {
+  color: #94a3b8;
+  font-size: calc(11px * var(--ui-font-scale));
+  line-height: 1.35;
+}
+
+.abilities-targets {
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
