@@ -10,7 +10,7 @@
   <div *ngIf="pageState.status === 'empty'" class="banner-no-journey">
     <h2>{{ translate('r9.noBattle', pageState.lang) }}</h2>
     <p>{{ translate('r9.noBattleCopy', pageState.lang) }}</p>
-    <a routerLink="/journey/simulate" class="btn-action">{{ translate('r9.goPreparation', pageState.lang) }}</a>
+    <a routerLink="/journey/simulate" class="button">{{ translate('r9.goPreparation', pageState.lang) }}</a>
   </div>
 
   <!-- ESTADO: ERROR -->
@@ -28,7 +28,7 @@
       <h2>{{ translate('r9.title', pageState.lang) }}</h2>
       <p>{{ translate('r9.subtitle', pageState.lang) }}</p>
       <button 
-        class="btn-action" 
+        class="button" 
         [disabled]="pageState.submitting" 
         (click)="startBattle()">
         {{ translate('r9.start', pageState.lang) }}
@@ -43,7 +43,7 @@
         <header class="player-controls">
           <!-- BOTÓN EJECUTAR (solo activo si status === ACTIVE) -->
           <button 
-            class="btn-action" 
+            class="button" 
             *ngIf="screen.status === 'ACTIVE'"
             [disabled]="!canExecute() || pageState.submitting"
             (click)="executeAction()">

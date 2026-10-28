@@ -703,3 +703,9 @@
 .hero-card__resources div:nth-child(2) meter::-moz-meter-bar {
   background: var(--color-gold);
 }
+
+.button.button--danger {
+  border-color: var(--color-danger);
+  background: transparent;
+  color: var(--color-danger);
+}
