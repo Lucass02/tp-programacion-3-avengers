@@ -340,3 +340,222 @@
   padding-top: 0.6rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.team-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.team-panel.is-targeted {
+  outline: 2px dashed var(--color-gold);
+  outline-offset: 4px;
+}
+
+.team-panel.is-selected {
+  outline: 2px solid var(--color-action);
+  outline-offset: 4px;
+}
+
+.team-panel__title {
+  margin: 0;
+  color: var(--color-muted);
+  font-family: Impact, 'Arial Narrow', sans-serif;
+  font-size: calc(16px * var(--ui-font-scale));
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.team-panel.is-player .team-panel__title {
+  color: var(--color-action);
+}
+
+.team-panel__team-name {
+  margin: 2px 0 0;
+  color: var(--color-gold);
+  font-size: calc(18px * var(--ui-font-scale));
+  font-weight: 700;
+}
+
+.team-panel__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--color-panel-border);
+  background: var(--color-panel-raised);
+}
+
+.team-panel__facts dt,
+.hero-card__resources dt {
+  color: var(--color-muted);
+  font-size: calc(10px * var(--ui-font-scale));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.team-panel__facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.team-panel__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-panel__group h3 {
+  margin: 0;
+  font-size: calc(12px * var(--ui-font-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.team-panel__heroes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--panel-radius);
+  background: var(--color-panel-raised);
+}
+
+.hero-card.is-reserve {
+  opacity: 0.85;
+}
+
+.hero-card.is-unavailable {
+  border-color: var(--color-danger);
+}
+
+.hero-card.is-highlighted {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 2px var(--color-gold);
+}
+
+.hero-card.is-selected {
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 2px var(--color-action);
+}
+
+.hero-card__head {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hero-card__head:disabled {
+  cursor: default;
+}
+
+.hero-card__head:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+.hero-card__portrait {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--panel-radius);
+  object-fit: cover;
+}
+
+.hero-card__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.hero-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-card__condition {
+  color: var(--color-green);
+}
+
+.hero-card.is-unavailable .hero-card__condition {
+  color: var(--color-danger);
+}
+
+.hero-card__resources {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.hero-card__resources dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.hero-card__resources span {
+  font-size: calc(11px * var(--ui-font-scale));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hero-card__resources meter {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 10px;
+  border: 1px solid var(--color-panel-border);
+  border-radius: var(--panel-radius);
+  background: #081421;
+  appearance: none;
+}
+
+.hero-card__resources meter::-webkit-meter-bar {
+  background: #081421;
+  border: 0;
+}
+
+.hero-card__resources meter::-webkit-meter-optimum-value,
+.hero-card__resources meter::-webkit-meter-suboptimum-value,
+.hero-card__resources meter::-webkit-meter-even-less-good-value {
+  background: var(--color-green);
+}
+
+.hero-card__resources meter::-moz-meter-bar {
+  background: var(--color-green);
+}
+
+.hero-card__resources div:nth-child(2) meter::-webkit-meter-optimum-value,
+.hero-card__resources div:nth-child(2) meter::-webkit-meter-suboptimum-value,
+.hero-card__resources div:nth-child(2) meter::-webkit-meter-even-less-good-value {
+  background: var(--color-gold);
+}
+
+.hero-card__resources div:nth-child(2) meter::-moz-meter-bar {
+  background: var(--color-gold);
+}
