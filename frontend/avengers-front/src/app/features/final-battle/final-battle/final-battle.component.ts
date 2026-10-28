@@ -191,4 +191,25 @@ export class FinalBattleComponent implements OnInit {
   public trackItem(_index: number, item: FinalInventoryItemModel): string {
     return item.itemId;
   }
+
+  public powerUpGroupFor(item: FinalInventoryItemModel): FinalActionGroupModel | null {
+    const groups = this.pageState.data?.actions ?? [];
+    return (
+      groups.find((group) => group.actionCode === 'POWER_UP' && group.itemId === item.itemId) ??
+      null
+    );
+  }
+
+  public onItemSelect(item: FinalInventoryItemModel): void {
+    const group = this.powerUpGroupFor(item);
+    if (group) {
+      this.onGroupSelect(group);
+    }
+  }
+
+  public isItemSelected(item: FinalInventoryItemModel): boolean {
+    const group = this.powerUpGroupFor(item);
+    return !!group && this.isGroupSelected(group);
+  }
+
 }
