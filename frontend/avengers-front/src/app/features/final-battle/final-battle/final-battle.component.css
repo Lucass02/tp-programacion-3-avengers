@@ -341,6 +341,78 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.panel-switch {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-switch-button {
+  flex: 1 1 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: calc(12px * var(--ui-font-scale));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.panel-switch-button:hover {
+  border-color: var(--color-gold);
+  color: #fff;
+}
+
+.panel-switch-button.active {
+  background: rgba(240, 192, 64, 0.12);
+  border-color: var(--color-gold);
+  color: #fff;
+}
+
+.inventory-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.inventory-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.6rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+.inventory-empty {
+  opacity: 0.5;
+}
+
+.inventory-name {
+  color: #fff;
+  font-size: calc(14px * var(--ui-font-scale));
+  font-weight: 700;
+}
+
+.inventory-quantity {
+  margin-left: auto;
+  color: var(--color-gold);
+  font-weight: 700;
+}
+
+.inventory-description {
+  flex-basis: 100%;
+  color: #94a3b8;
+  font-size: calc(11px * var(--ui-font-scale));
+  line-height: 1.35;
+}
+
 .team-panel {
   display: flex;
   flex-direction: column;

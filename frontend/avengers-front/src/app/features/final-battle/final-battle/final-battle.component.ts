@@ -4,6 +4,7 @@ import {
   FinalBattleViewModel,
   FinalActionGroupModel,
   FinalActionOptionModel,
+  FinalInventoryItemModel,
   FinalActionSide,
   FinalHeroModel,
   FinalTeamModel,
@@ -179,5 +180,15 @@ export class FinalBattleComponent implements OnInit {
 
   private selectedGroupOptions(): FinalActionOptionModel[] {
     return this.battleService.selectedGroup?.options ?? [];
+  }
+
+  public activePanel: 'abilities' | 'inventory' = 'abilities';
+
+  public showPanel(panel: 'abilities' | 'inventory'): void {
+    this.activePanel = panel;
+  }
+
+  public trackItem(_index: number, item: FinalInventoryItemModel): string {
+    return item.itemId;
   }
 }

@@ -69,7 +69,29 @@
         ></ng-container>
 
         <div class="f4-f5-slot">
-          <section class="abilities-panel" aria-labelledby="abilities-heading">
+
+            <div class="panel-switch">
+              <button
+                type="button"
+                class="panel-switch-button"
+                [class.active]="activePanel === 'abilities'"
+                [attr.aria-pressed]="activePanel === 'abilities'"
+                (click)="showPanel('abilities')"
+              >
+                {{ translate('r9.abilities', pageState.lang) }}
+              </button>
+              <button
+                type="button"
+                class="panel-switch-button"
+                [class.active]="activePanel === 'inventory'"
+                [attr.aria-pressed]="activePanel === 'inventory'"
+                (click)="showPanel('inventory')"
+              >
+                {{ translate('r9.vault', pageState.lang) }}
+              </button>
+            </div>
+
+          <section class="abilities-panel" *ngIf="activePanel === 'abilities'" aria-labelledby="abilities-heading">
 
             <h3 id="abilities-heading" class="abilities-title">
               {{ translate('r9.abilities', pageState.lang) }}
@@ -124,6 +146,29 @@
                 </ul>
               </div>
             </ng-container>
+          </section>
+
+          <section class="inventory-panel" *ngIf="activePanel === 'inventory'" aria-labelledby="inventory-heading">
+
+              <h3 id="inventory-heading" class="abilities-title">
+                {{ translate('r9.vault', pageState.lang) }}
+              </h3>
+
+              <p class="abilities-empty" *ngIf="!screen.inventory.length">
+                {{ translate('r9.noInventory', pageState.lang) }}
+              </p>
+
+              <ul class="abilities-list" *ngIf="screen.inventory.length">
+                <li
+                  *ngFor="let item of screen.inventory; trackBy: trackItem"
+                  class="inventory-item"
+                  [class.inventory-empty]="item.quantity === 0"
+                >
+                  <span class="inventory-name">{{ item.name }}</span>
+                  <span class="inventory-quantity">×{{ item.quantity }}</span>
+                  <span class="inventory-description">{{ item.description }}</span>
+                </li>
+              </ul>
           </section>
         </div>
       </section>
