@@ -4,7 +4,11 @@ import {
   FinalBattleViewModel,
   FinalActionGroupModel,
   FinalActionOptionModel,
+  FinalActionSide,
+  FinalHeroModel,
+  FinalTeamModel,
 } from './model/final-battle.model';
+import { HeroArtworkResolverService } from '../../../core/services/hero-artwork-resolver.service';
 import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18n.service';
 
 @Component({
@@ -16,6 +20,7 @@ export class FinalBattleComponent implements OnInit {
   constructor(
     public readonly battleService: FinalBattleService,
     readonly i18nService: I18nService,
+    readonly artwork: HeroArtworkResolverService,
   ) {}
 
   ngOnInit(): void {
@@ -109,4 +114,70 @@ export class FinalBattleComponent implements OnInit {
     return option.actionId;
   }
 
+  public activeHeroes(team: FinalTeamModel): FinalHeroModel[] {
+    return team.heroes.filter((hero) => hero.status === 'ACTIVE');
+  }
+
+  public reserveHeroes(team: FinalTeamModel): FinalHeroModel[] {
+    return team.heroes.filter((hero) => hero.status !== 'ACTIVE');
+  }
+
+  public conditionLabel(hero: FinalHeroModel): string {
+    if (hero.condition === 'AVAILABLE') {
+      return this.i18nService.t('r11.available');
+    }
+    if (hero.condition === 'KO') {
+      return this.i18nService.t('r11.knockedOut');
+    }
+    return hero.condition;
+  }
+
+  public isHeroSelectable(side: FinalActionSide, selectable: boolean): boolean {
+    return side === 'PLAYER' && selectable && !this.pageState.submitting;
+  }
+
+  public isHeroSelected(hero: FinalHeroModel, side: FinalActionSide): boolean {
+    const target = this.battleService.selectedOption?.target;
+    const isActor = side === 'PLAYER' && hero.heroId === this.battleService.selectedHeroId;
+    const isChosenTarget =
+      !!target &&
+      target.targetType === 'HERO' &&
+      target.targetId === hero.heroId &&
+      target.sideCode === side;
+    return isActor || isChosenTarget;
+  }
+
+  public isTarget(heroId: string, side: FinalActionSide): boolean {
+    return this.selectedGroupOptions().some(
+      (option) =>
+        option.target?.targetType === 'HERO' &&
+        option.target.targetId === heroId &&
+        option.target.sideCode === side,
+    );
+  }
+
+  public isTeamTargeted(side: FinalActionSide): boolean {
+    return this.selectedGroupOptions().some(
+      (option) => option.target?.targetType === 'TEAM' && option.target.sideCode === side,
+    );
+  }
+
+  public isTeamSelected(side: FinalActionSide): boolean {
+    const target = this.battleService.selectedOption?.target;
+    return !!target && target.targetType === 'TEAM' && target.sideCode === side;
+  }
+
+  public onHeroClick(heroId: string, side: FinalActionSide): void {
+    if (side === 'PLAYER') {
+      this.battleService.selectHero(heroId);
+    }
+  }
+
+  public trackByHeroId(_index: number, hero: FinalHeroModel): string {
+    return hero.heroId;
+  }
+
+  private selectedGroupOptions(): FinalActionOptionModel[] {
+    return this.battleService.selectedGroup?.options ?? [];
+  }
 }
