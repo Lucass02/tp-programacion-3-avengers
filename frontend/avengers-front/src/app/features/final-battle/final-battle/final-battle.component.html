@@ -60,9 +60,14 @@
           </button>
         </header>
 
-        <div class="placeholder-panel f2-slot">
-          <p>Panel Player Team (F2)</p>
-        </div>
+              <!-- F2: panel del Player Team -->
+        <ng-container
+          *ngTemplateOutlet="
+            teamTemplate;
+            context: { $implicit: screen.player, side: 'PLAYER', selectable: screen.status === 'ACTIVE' }
+          "
+        ></ng-container>
+
         <div class="f4-f5-slot">
           <section class="abilities-panel" aria-labelledby="abilities-heading">
 
@@ -124,11 +129,12 @@
       </section>
 
       <!-- Columna 2: Rival Team (F3) -->
-      <section class="col-rival">
-        <div class="placeholder-panel f3-slot">
-          <p>Panel Rival Team (F3)</p>
-        </div>
-      </section>
+        <ng-container
+          *ngTemplateOutlet="
+            teamTemplate;
+            context: { $implicit: screen.opponent, side: 'OPPONENT', selectable: false }
+          "
+        ></ng-container>
 
       <!-- Columna 3: Narrativa (F6) -->
       <section class="col-narrative">
@@ -151,5 +157,124 @@
       </section>
 
     </div>
+    <!-- F2 / F3: molde de un equipo (jugador o rival) -->
+<ng-template #teamTemplate let-team let-side="side" let-selectable="selectable">
+  <section
+    class="team-panel"
+    [class.is-player]="side === 'PLAYER'"
+    [class.is-targeted]="isTeamTargeted(side)"
+    [class.is-selected]="isTeamSelected(side)"
+    [attr.aria-labelledby]="'team-title-' + side"
+  >
+    <header class="team-panel__header">
+      <h2 class="team-panel__title" [id]="'team-title-' + side">
+        {{ side === 'PLAYER' ? i18nService.t('r9.playerTeam') : i18nService.t('r9.opponent') }}
+      </h2>
+      <p class="team-panel__team-name">{{ team.teamName }}</p>
+    </header>
+
+    <dl class="team-panel__facts">
+      <div>
+        <dt>{{ i18nService.t('r11.strategy') }}</dt>
+        <dd>{{ team.strategyLabel }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18nService.t('r11.teamActions') }}</dt>
+        <dd>{{ team.teamActionsRemaining }}</dd>
+      </div>
+      <div>
+        <dt>{{ i18nService.t('r11.leaderUses') }}</dt>
+        <dd>{{ team.leaderAbilityUsesRemaining }}</dd>
+      </div>
+    </dl>
+
+    <section class="team-panel__group">
+      <h3>{{ i18nService.t('r9.inCombat') }}</h3>
+      <ng-container
+        *ngTemplateOutlet="
+          heroesTemplate;
+          context: { $implicit: activeHeroes(team), side: side, selectable: selectable }
+        "
+      ></ng-container>
+    </section>
+
+    <section class="team-panel__group">
+      <h3>{{ i18nService.t('r9.reserve') }}</h3>
+      <ng-container
+        *ngTemplateOutlet="
+          heroesTemplate;
+          context: { $implicit: reserveHeroes(team), side: side, selectable: selectable }
+        "
+      ></ng-container>
+    </section>
+  </section>
+</ng-template>
+
+<!-- F2 / F3: molde de una lista de héroes -->
+<ng-template #heroesTemplate let-heroes let-side="side" let-selectable="selectable">
+  <ul class="team-panel__heroes">
+    <li *ngFor="let hero of heroes; trackBy: trackByHeroId">
+      <article
+        class="hero-card"
+        [class.is-selected]="isHeroSelected(hero, side)"
+        [class.is-highlighted]="isTarget(hero.heroId, side)"
+        [class.is-unavailable]="hero.condition !== 'AVAILABLE'"
+        [class.is-reserve]="hero.status !== 'ACTIVE'"
+      >
+        <button
+          type="button"
+          class="hero-card__head"
+          [disabled]="!isHeroSelectable(side, selectable)"
+          [attr.aria-pressed]="isHeroSelectable(side, selectable) ? isHeroSelected(hero, side) : null"
+          (click)="onHeroClick(hero.heroId, side)"
+        >
+          <img
+            class="hero-card__portrait"
+            [src]="artwork.portraitPath(hero.heroId)"
+            [alt]="hero.name"
+            width="56"
+            height="56"
+            (error)="artwork.useFallback($event)"
+          />
+          <span class="hero-card__identity">
+            <strong>{{ hero.name }}</strong>
+            <span class="hero-card__tags">
+              <span class="tag" *ngIf="hero.isLeader">{{ i18nService.t('r8.leader') }}</span>
+              <span class="tag hero-card__condition">{{ conditionLabel(hero) }}</span>
+              <span class="tag" *ngIf="isTarget(hero.heroId, side)">{{ i18nService.t('r9.target') }}</span>
+            </span>
+          </span>
+        </button>
+
+        <dl class="hero-card__resources">
+          <div>
+            <dt>{{ i18nService.t('r11.energy') }}</dt>
+            <dd>
+              <meter
+                min="0"
+                [max]="hero.maximumEnergy"
+                [value]="hero.currentEnergy"
+                [attr.aria-label]="i18nService.t('r11.energy')"
+              ></meter>
+              <span>{{ hero.currentEnergy }} / {{ hero.maximumEnergy }}</span>
+            </dd>
+          </div>
+          <div>
+            <dt>{{ i18nService.t('r11.abilityPoints') }}</dt>
+            <dd>
+              <meter
+                min="0"
+                [max]="hero.maximumAbilityPoints"
+                [value]="hero.currentAbilityPoints"
+                [attr.aria-label]="i18nService.t('r11.abilityPoints')"
+              ></meter>
+              <span>{{ hero.currentAbilityPoints }} / {{ hero.maximumAbilityPoints }}</span>
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </li>
+  </ul>
+</ng-template>
   </ng-container>
 </div>
