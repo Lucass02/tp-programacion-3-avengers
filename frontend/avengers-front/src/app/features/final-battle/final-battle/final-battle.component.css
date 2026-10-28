@@ -345,6 +345,7 @@
   display: flex;
   gap: 0.4rem;
   margin-bottom: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .panel-switch-button {
@@ -436,6 +437,25 @@
   color: #94a3b8;
   font-size: calc(11px * var(--ui-font-scale));
   line-height: 1.35;
+}
+
+.strategy-current {
+  margin: 0 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.team-actions-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
 }
 
 .team-panel {

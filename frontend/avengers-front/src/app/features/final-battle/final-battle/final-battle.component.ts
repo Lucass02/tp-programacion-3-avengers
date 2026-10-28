@@ -12,6 +12,8 @@ import {
 import { HeroArtworkResolverService } from '../../../core/services/hero-artwork-resolver.service';
 import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18n.service';
 
+type SidePanel = 'abilities' | 'inventory' | 'team';
+
 @Component({
   selector: 'app-final-battle',
   templateUrl: './final-battle.component.html',
@@ -182,9 +184,9 @@ export class FinalBattleComponent implements OnInit {
     return this.battleService.selectedGroup?.options ?? [];
   }
 
-  public activePanel: 'abilities' | 'inventory' = 'abilities';
+  public activePanel: SidePanel = 'abilities';
 
-  public showPanel(panel: 'abilities' | 'inventory'): void {
+  public showPanel(panel: SidePanel): void {
     this.activePanel = panel;
   }
 
@@ -210,6 +212,11 @@ export class FinalBattleComponent implements OnInit {
   public isItemSelected(item: FinalInventoryItemModel): boolean {
     const group = this.powerUpGroupFor(item);
     return !!group && this.isGroupSelected(group);
+  }
+
+  public get strategyGroups(): FinalActionGroupModel[] {
+    const groups = this.pageState.data?.actions ?? [];
+    return groups.filter((group) => group.actionCode === 'CHANGE_STRATEGY');
   }
 
 }

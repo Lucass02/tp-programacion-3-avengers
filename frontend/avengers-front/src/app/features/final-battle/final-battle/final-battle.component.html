@@ -89,6 +89,15 @@
               >
                 {{ translate('r9.vault', pageState.lang) }}
               </button>
+              <button
+                type="button"
+                class="panel-switch-button"
+                [class.active]="activePanel === 'team'"
+                [attr.aria-pressed]="activePanel === 'team'"
+                (click)="showPanel('team')"
+              >
+                {{ translate('teamConfig.yourTeam', pageState.lang) }}
+              </button>
             </div>
 
           <section class="abilities-panel" *ngIf="activePanel === 'abilities'" aria-labelledby="abilities-heading">
@@ -196,6 +205,35 @@
                   </ul>
                 </div>
               </ng-container>
+          </section>
+          <section class="team-actions-panel" *ngIf="activePanel === 'team'" aria-labelledby="team-actions-heading">
+            <h3 id="team-actions-heading" class="abilities-title">
+              {{ translate('teamConfig.yourTeam', pageState.lang) }}
+            </h3>
+
+            <h4 class="abilities-targets-title">
+              {{ translate('teamConfig.combatStrategy', pageState.lang) }}
+            </h4>
+            <p class="strategy-current">{{ screen.player.strategyLabel }}</p>
+
+            <p class="abilities-empty" *ngIf="!strategyGroups.length">
+              {{ translate('r9.noActions', pageState.lang) }}
+            </p>
+
+            <ul class="abilities-list" *ngIf="strategyGroups.length">
+              <li *ngFor="let group of strategyGroups; trackBy: trackGroup">
+                <button
+                  type="button"
+                  class="abilities-group"
+                  [class.selected]="isGroupSelected(group)"
+                  [attr.aria-pressed]="isGroupSelected(group)"
+                  [disabled]="pageState.submitting"
+                  (click)="onGroupSelect(group)"
+                >
+                  <span class="abilities-group-name">{{ group.description }}</span>
+                </button>
+              </li>
+            </ul>
           </section>
         </div>
       </section>
