@@ -136,7 +136,7 @@ export class FinalBattleComponent implements OnInit {
     if (hero.condition === 'AVAILABLE') {
       return this.i18nService.t('r11.available');
     }
-    if (hero.condition === 'KO') {
+    if (hero.condition === 'KNOCKED_OUT' || hero.condition === 'KO') {
       return this.i18nService.t('r11.knockedOut');
     }
     return hero.condition;
