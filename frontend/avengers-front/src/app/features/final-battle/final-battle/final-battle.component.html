@@ -1,146 +1,214 @@
 <div class="final-battle-container">
+  <app-loading-state
+    *ngIf="pageState.status === 'loading'"
+    [message]="i18nService.t('loading')"
+  ></app-loading-state>
 
-  <!-- ESTADO: LOADING -->
-  <app-loading-state 
-    *ngIf="pageState.status === 'loading'" 
-    [message]="i18nService.t('loading')">
-  </app-loading-state>
-
-  <!-- ESTADO: EMPTY (Sin Journey) -->
   <div *ngIf="pageState.status === 'empty'" class="banner-no-journey">
     <h2>{{ translate('r9.noBattle', pageState.lang) }}</h2>
     <p>{{ translate('r9.noBattleCopy', pageState.lang) }}</p>
-    <a routerLink="/journey/simulate" class="btn-action">{{ translate('r9.goPreparation', pageState.lang) }}</a>
+    <a routerLink="/journey/simulate" class="button">{{
+      translate('r9.goPreparation', pageState.lang)
+    }}</a>
   </div>
 
-  <!-- ESTADO: ERROR -->
-  <app-error-state 
-    *ngIf="pageState.status === 'error'" 
-    [message]="pageState.error ?? i18nService.t('error')" 
-    [messageCode]="pageState.errorCode ?? null">
-  </app-error-state>
+  <app-error-state
+    *ngIf="pageState.status === 'error'"
+    [message]="pageState.error ?? i18nService.t('error')"
+    [messageCode]="pageState.errorCode ?? null"
+  ></app-error-state>
 
-  <!-- ESTADO: DATA (La batalla en sí) -->
   <ng-container *ngIf="pageState.status === 'data' && pageState.data as screen">
-    
-    <!-- Pantalla READY (Pre-batalla) -->
+    <div *ngIf="pageState.error" class="error-banner" role="alert">
+      <span>{{ pageState.error }}</span>
+      <button type="button" (click)="battleService.clearError()" class="error-close">✕</button>
+    </div>
+
+    <div *ngIf="screen.status === 'COMPLETED'" class="completion-banner">
+      <h2>{{ getCompletionTitle() }}</h2>
+      <p *ngIf="screen.completion?.endingCode">
+        {{ translate('r13.ending', pageState.lang) }}: {{ screen.completion?.endingCode }}
+      </p>
+      <p *ngIf="screen.completion?.terminalReasonCode">
+        {{ translate('r12.reason', pageState.lang) }}: {{ screen.completion?.terminalReasonCode }}
+      </p>
+    </div>
+
     <div *ngIf="screen.status === 'READY'" class="banner-ready">
       <h2>{{ translate('r9.title', pageState.lang) }}</h2>
       <p>{{ translate('r9.subtitle', pageState.lang) }}</p>
-      <button 
-        class="btn-action" 
-        [disabled]="pageState.submitting" 
-        (click)="startBattle()">
+      <button class="button" [disabled]="pageState.submitting" (click)="startBattle()">
         {{ translate('r9.start', pageState.lang) }}
       </button>
     </div>
 
-    <!-- Pantalla ACTIVE / COMPLETED (3 Columnas) -->
     <div *ngIf="screen.status === 'ACTIVE' || screen.status === 'COMPLETED'" class="battle-columns">
-      
-      <!-- Columna 1: Player Team (F2) -->
       <section class="col-player">
-        <header class="player-controls">
-          <!-- BOTÓN EJECUTAR (solo activo si status === ACTIVE) -->
-          <button 
-            class="btn-action" 
-            *ngIf="screen.status === 'ACTIVE'"
+        <header class="player-controls" *ngIf="screen.status === 'ACTIVE'">
+          <button
+            class="button"
             [disabled]="!canExecute() || pageState.submitting"
-            (click)="executeAction()">
+            (click)="executeAction()"
+          >
             {{ translate('r9.executeAction', pageState.lang) }}
           </button>
-          
-          <!-- BOTÓN ABANDONAR (solo visible en ACTIVE) -->
-          <button 
-            class="btn-danger" 
-            *ngIf="screen.status === 'ACTIVE'"
+
+          <button
+            class="button button--danger"
             [disabled]="pageState.submitting"
-            (click)="abandonBattle()">
-            {{ translate('r6.abandon', pageState.lang) }}
+            (click)="abandonBattle()"
+          >
+            {{ translate('r9.abandon', pageState.lang) }}
           </button>
         </header>
 
-              <!-- F2: panel del Player Team -->
+        <section
+          class="strategy-bar"
+          *ngIf="screen.status === 'ACTIVE'"
+          aria-labelledby="strategy-bar-title"
+        >
+          <h3 id="strategy-bar-title" class="strategy-bar__title">
+            {{ translate('teamConfig.combatStrategy', pageState.lang) }}
+          </h3>
+          <p class="strategy-bar__current">{{ screen.player.strategyLabel }}</p>
+          <ul class="strategy-bar__options" *ngIf="strategyGroups.length">
+            <li *ngFor="let group of strategyGroups; trackBy: trackGroup">
+              <button
+                type="button"
+                class="strategy-bar__option"
+                [class.selected]="isGroupSelected(group)"
+                [disabled]="pageState.submitting"
+                (click)="onGroupSelect(group)"
+              >
+                {{ group.description }}
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section
+          class="abilities-panel"
+          *ngIf="teamActions.length"
+          aria-labelledby="team-actions-heading"
+        >
+          <h3 id="team-actions-heading" class="abilities-title">
+            {{ translate('r9.teamActions', pageState.lang) }}
+          </h3>
+          <ul class="abilities-list">
+            <li *ngFor="let group of teamActions; trackBy: trackGroup">
+              <button
+                type="button"
+                class="abilities-group"
+                [class.selected]="isGroupSelected(group)"
+                [disabled]="pageState.submitting"
+                (click)="onGroupSelect(group)"
+              >
+                <span class="abilities-group-name">{{ group.label }}</span>
+                <span class="abilities-group-description">{{ group.description }}</span>
+              </button>
+              <div
+                class="abilities-targets"
+                *ngIf="isGroupSelected(group) && group.options.length > 1"
+              >
+                <ul class="abilities-list">
+                  <li *ngFor="let option of group.options; trackBy: trackOption">
+                    <button
+                      type="button"
+                      class="abilities-target"
+                      [class.selected]="isOptionSelected(option)"
+                      [disabled]="pageState.submitting"
+                      (click)="onOptionSelect(option)"
+                    >
+                      {{ targetLabel(option) }}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </section>
+
         <ng-container
           *ngTemplateOutlet="
             teamTemplate;
-            context: { $implicit: screen.player, side: 'PLAYER', selectable: screen.status === 'ACTIVE' }
+            context: {
+              $implicit: screen.player,
+              side: 'PLAYER',
+              selectable: screen.status === 'ACTIVE',
+            }
           "
         ></ng-container>
 
         <div class="f4-f5-slot">
+          <div class="panel-switch">
+            <button
+              type="button"
+              class="panel-switch-button"
+              [class.active]="activePanel === 'abilities'"
+              (click)="showPanel('abilities')"
+            >
+              {{ translate('r9.abilities', pageState.lang) }}
+            </button>
+            <button
+              type="button"
+              class="panel-switch-button"
+              [class.active]="activePanel === 'inventory'"
+              (click)="showPanel('inventory')"
+            >
+              {{ translate('r9.vault', pageState.lang) }}
+            </button>
+          </div>
 
-            <div class="panel-switch">
-              <button
-                type="button"
-                class="panel-switch-button"
-                [class.active]="activePanel === 'abilities'"
-                [attr.aria-pressed]="activePanel === 'abilities'"
-                (click)="showPanel('abilities')"
-              >
-                {{ translate('r9.abilities', pageState.lang) }}
-              </button>
-              <button
-                type="button"
-                class="panel-switch-button"
-                [class.active]="activePanel === 'inventory'"
-                [attr.aria-pressed]="activePanel === 'inventory'"
-                (click)="showPanel('inventory')"
-              >
-                {{ translate('r9.vault', pageState.lang) }}
-              </button>
-              <button
-                type="button"
-                class="panel-switch-button"
-                [class.active]="activePanel === 'team'"
-                [attr.aria-pressed]="activePanel === 'team'"
-                (click)="showPanel('team')"
-              >
-                {{ translate('teamConfig.yourTeam', pageState.lang) }}
-              </button>
-            </div>
-
-          <section class="abilities-panel" *ngIf="activePanel === 'abilities'" aria-labelledby="abilities-heading">
-
+          <section
+            class="abilities-panel"
+            *ngIf="activePanel === 'abilities'"
+            aria-labelledby="abilities-heading"
+          >
             <h3 id="abilities-heading" class="abilities-title">
               {{ translate('r9.abilities', pageState.lang) }}
             </h3>
 
-             <p class="abilities-empty" *ngIf="!battleService.selectedHeroId">
-                {{ translate('r9.selectHeroPrompt', pageState.lang) }}
-              </p>
+            <p class="abilities-empty" *ngIf="!battleService.selectedHeroId">
+              {{ translate('r9.selectHeroPrompt', pageState.lang) }}
+            </p>
 
-             <ng-container *ngIf="battleService.selectedHeroId">
+            <ng-container *ngIf="battleService.selectedHeroId">
               <p class="abilities-empty" *ngIf="!currentHeroActions.length">
                 {{ translate('r9.noActions', pageState.lang) }}
               </p>
-
               <ul class="abilities-list" *ngIf="currentHeroActions.length">
                 <li *ngFor="let group of currentHeroActions; trackBy: trackGroup">
                   <button
                     type="button"
                     class="abilities-group"
                     [class.selected]="isGroupSelected(group)"
-                    [attr.aria-pressed]="isGroupSelected(group)"
                     [disabled]="pageState.submitting"
                     (click)="onGroupSelect(group)"
                   >
                     <span class="abilities-group-name">{{ group.label }}</span>
                     <span class="abilities-group-cost" *ngIf="group.options.length">
-                      {{ translate('r9.cost', pageState.lang) }}: {{ group.options[0].abilityPointCost }}
+                      {{ translate('r9.cost', pageState.lang) }}:
+                      {{ group.options[0].abilityPointCost }}
                     </span>
                     <span class="abilities-group-description">{{ group.description }}</span>
                   </button>
                 </li>
               </ul>
-
               <div
                 class="abilities-targets"
-                *ngIf="battleService.selectedGroup && battleService.selectedGroup.options.length > 1"
+                *ngIf="
+                  battleService.selectedGroup &&
+                  battleService.selectedGroup.actorHeroId === battleService.selectedHeroId &&
+                  battleService.selectedGroup.options.length > 1
+                "
               >
-                <h4 class="abilities-targets-title">{{ translate('r9.legalTargets', pageState.lang) }}</h4>
+                <h4 class="abilities-targets-title">
+                  {{ translate('r9.legalTargets', pageState.lang) }}
+                </h4>
                 <ul class="abilities-list">
-                  <li *ngFor="let option of battleService.selectedGroup.options; trackBy: trackOption">
+                  <li
+                    *ngFor="let option of battleService.selectedGroup.options; trackBy: trackOption"
+                  >
                     <button
                       type="button"
                       class="abilities-target"
@@ -157,265 +225,251 @@
             </ng-container>
           </section>
 
-          <section class="inventory-panel" *ngIf="activePanel === 'inventory'" aria-labelledby="inventory-heading">
-
-              <h3 id="inventory-heading" class="abilities-title">
-                {{ translate('r9.vault', pageState.lang) }}
-              </h3>
-
-              <p class="abilities-empty" *ngIf="!screen.inventory.length">
-                {{ translate('r9.noInventory', pageState.lang) }}
-              </p>
-
-              <ul class="abilities-list" *ngIf="screen.inventory.length">
-                <li *ngFor="let item of screen.inventory; trackBy: trackItem">
-                  <button
-                    type="button"
-                    class="inventory-item"
-                    [class.selected]="isItemSelected(item)"
-                    [class.inventory-empty]="item.quantity === 0"
-                    [attr.aria-pressed]="isItemSelected(item)"
-                    [disabled]="!powerUpGroupFor(item) || pageState.submitting"
-                    (click)="onItemSelect(item)"
-                  >
-                    <span class="inventory-name">{{ item.name }}</span>
-                    <span class="inventory-quantity">×{{ item.quantity }}</span>
-                    <span class="inventory-description">{{ item.description }}</span>
-                    <span class="inventory-unavailable" *ngIf="item.quantity > 0 && !powerUpGroupFor(item)">
-                      {{ translate('r9.noActions', pageState.lang) }}
-                    </span>
-                  </button>
-                </li>
-              </ul>
-
-              <ng-container *ngIf="battleService.selectedGroup as group">
-                <div class="abilities-targets" *ngIf="group.actionCode === 'POWER_UP' && group.options.length > 1">
-                  <h4 class="abilities-targets-title">{{ translate('r9.legalTargets', pageState.lang) }}</h4>
-                  <ul class="abilities-list">
-                    <li *ngFor="let option of group.options; trackBy: trackOption">
-                      <button type="button" class="abilities-target" 
-                        [class.selected]="isOptionSelected(option)"
-                        [attr.aria-pressed]="isOptionSelected(option)"
-                        [disabled]="pageState.submitting"
-                        (click)="onOptionSelect(option)"
-                      >
-                        {{ targetLabel(option) }}
-                      </button>
-                    </li>
-                  </ul>
-                </div>
-              </ng-container>
-          </section>
-          <section class="team-actions-panel" *ngIf="activePanel === 'team'" aria-labelledby="team-actions-heading">
-            <h3 id="team-actions-heading" class="abilities-title">
-              {{ translate('teamConfig.yourTeam', pageState.lang) }}
+          <section
+            class="inventory-panel"
+            *ngIf="activePanel === 'inventory'"
+            aria-labelledby="inventory-heading"
+          >
+            <h3 id="inventory-heading" class="abilities-title">
+              {{ translate('r9.vault', pageState.lang) }}
             </h3>
 
-            <h4 class="abilities-targets-title">
-              {{ translate('teamConfig.combatStrategy', pageState.lang) }}
-            </h4>
-            <p class="strategy-current">{{ screen.player.strategyLabel }}</p>
-
-            <p class="abilities-empty" *ngIf="!strategyGroups.length">
-              {{ translate('r9.noActions', pageState.lang) }}
+            <p class="abilities-empty" *ngIf="!screen.inventory.length">
+              {{ translate('r9.noInventory', pageState.lang) }}
             </p>
 
-            <ul class="abilities-list" *ngIf="strategyGroups.length">
-              <li *ngFor="let group of strategyGroups; trackBy: trackGroup">
+            <ul class="abilities-list" *ngIf="screen.inventory.length">
+              <li *ngFor="let item of screen.inventory; trackBy: trackItem">
                 <button
                   type="button"
-                  class="abilities-group"
-                  [class.selected]="isGroupSelected(group)"
-                  [attr.aria-pressed]="isGroupSelected(group)"
-                  [disabled]="pageState.submitting"
-                  (click)="onGroupSelect(group)"
+                  class="inventory-item"
+                  [class.selected]="isItemSelected(item)"
+                  [class.inventory-empty]="item.quantity === 0"
+                  [attr.aria-pressed]="isItemSelected(item)"
+                  [disabled]="!powerUpGroupFor(item) || pageState.submitting"
+                  (click)="onItemSelect(item)"
                 >
-                  <span class="abilities-group-name">{{ group.description }}</span>
+                  <span class="inventory-name">{{ item.name }}</span>
+                  <span class="inventory-quantity">×{{ item.quantity }}</span>
+                  <span class="inventory-description">{{ item.description }}</span>
+                  <span
+                    class="inventory-unavailable"
+                    *ngIf="item.quantity > 0 && !powerUpGroupFor(item)"
+                  >
+                    {{ translate('r9.noActions', pageState.lang) }}
+                  </span>
                 </button>
               </li>
             </ul>
-            
-            <h4 class="abilities-targets-title">
-              {{ translate('r9.event.swap', pageState.lang) }}
-            </h4>
 
-            <p class="abilities-empty" *ngIf="!swapEntries.length">
-              {{ translate('r9.noActions', pageState.lang) }}
-            </p>
-
-            <div class="swap-entry" *ngFor="let entry of swapEntries; trackBy: trackEntry">
-              <p class="swap-hero" *ngIf="entry.name">
-                {{ entry.name }}
-                <span class="swap-leader" *ngIf="entry.isLeader">
-                  {{ translate('teamConfig.leader', pageState.lang) }}
-                </span>
-              </p>
-              <ul class="abilities-list">
-                <li *ngFor="let group of entry.groups; trackBy: trackGroup">
-                  <button
-                    type="button"
-                    class="abilities-group"
-                    [class.selected]="isGroupSelected(group)"
-                    [attr.aria-pressed]="isGroupSelected(group)"
-                    [disabled]="pageState.submitting"
-                    (click)="onGroupSelect(group)"
-                  >
-                    <span class="abilities-group-name">{{ group.description }}</span>
-                  </button>
-                </li>
-              </ul>
-            </div>
+            <ng-container *ngIf="battleService.selectedGroup as group">
+              <div
+                class="abilities-targets"
+                *ngIf="group.actionCode === 'POWER_UP' && group.options.length > 1"
+              >
+                <h4 class="abilities-targets-title">
+                  {{ translate('r9.legalTargets', pageState.lang) }}
+                </h4>
+                <ul class="abilities-list">
+                  <li *ngFor="let option of group.options; trackBy: trackOption">
+                    <button
+                      type="button"
+                      class="abilities-target"
+                      [class.selected]="isOptionSelected(option)"
+                      [attr.aria-pressed]="isOptionSelected(option)"
+                      [disabled]="pageState.submitting"
+                      (click)="onOptionSelect(option)"
+                    >
+                      {{ targetLabel(option) }}
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </ng-container>
           </section>
         </div>
       </section>
 
-      <!-- Columna 2: Rival Team (F3) -->
+      <section class="col-rival">
+        <div class="doom-panel" *ngIf="screen.doom as doom">
+          <h3 class="doom-panel__title">{{ i18nService.t('r9.doom') }}</h3>
+          <meter
+            min="0"
+            [max]="doom.maximumEnergy"
+            [value]="doom.currentEnergy"
+            [attr.aria-label]="i18nService.t('r9.doom')"
+          ></meter>
+          <span class="doom-panel__value">{{ doom.currentEnergy }} / {{ doom.maximumEnergy }}</span>
+          <span class="tag">{{ doom.threatLevelCode }}</span>
+        </div>
+
         <ng-container
           *ngTemplateOutlet="
             teamTemplate;
             context: { $implicit: screen.opponent, side: 'OPPONENT', selectable: false }
           "
         ></ng-container>
+      </section>
 
-      <!-- Columna 3: Narrativa (F6) -->
       <section class="col-narrative">
         <header class="turn-header">
           <h2>{{ translate('r9.turn', pageState.lang) }} {{ screen.normalTurn }}</h2>
           <span class="status-badge">{{ screen.phaseLabel }}</span>
         </header>
 
-        <div class="events-feed">
-          <article *ngFor="let ev of screen.events" class="event-entry">
-            <span class="event-code">{{ ev.eventCode }}</span>
+        <ol class="events-feed">
+          <li *ngFor="let ev of screen.events; trackBy: trackByEvent" class="event-entry">
+            <span class="event-code">{{ translateEventCode(ev.eventCode) }}</span>
             <div class="event-lines">
-              <!-- CORRECCIÓN: line.text en lugar de line -->
               <p *ngFor="let line of ev.narrativeLines">
-                <strong *ngIf="line.speakerId">{{ line.speakerId }}:</strong> {{ line.text }}
+                <strong *ngIf="line.speakerId">{{ formatSpeaker(line.speakerId) }}:</strong>
+                {{ line.text }}
               </p>
             </div>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
-
     </div>
-    <!-- F2 / F3: molde de un equipo (jugador o rival) -->
-<ng-template #teamTemplate let-team let-side="side" let-selectable="selectable">
-  <section
-    class="team-panel"
-    [class.is-player]="side === 'PLAYER'"
-    [class.is-targeted]="isTeamTargeted(side)"
-    [class.is-selected]="isTeamSelected(side)"
-    [attr.aria-labelledby]="'team-title-' + side"
-  >
-    <header class="team-panel__header">
-      <h2 class="team-panel__title" [id]="'team-title-' + side">
-        {{ side === 'PLAYER' ? i18nService.t('r9.playerTeam') : i18nService.t('r9.opponent') }}
-      </h2>
-      <p class="team-panel__team-name">{{ team.teamName }}</p>
-    </header>
 
-    <dl class="team-panel__facts">
-      <div>
-        <dt>{{ i18nService.t('r11.strategy') }}</dt>
-        <dd>{{ team.strategyLabel }}</dd>
-      </div>
-      <div>
-        <dt>{{ i18nService.t('r11.teamActions') }}</dt>
-        <dd>{{ team.teamActionsRemaining }}</dd>
-      </div>
-      <div>
-        <dt>{{ i18nService.t('r11.leaderUses') }}</dt>
-        <dd>{{ team.leaderAbilityUsesRemaining }}</dd>
-      </div>
-    </dl>
-
-    <section class="team-panel__group">
-      <h3>{{ i18nService.t('r9.inCombat') }}</h3>
-      <ng-container
-        *ngTemplateOutlet="
-          heroesTemplate;
-          context: { $implicit: activeHeroes(team), side: side, selectable: selectable }
-        "
-      ></ng-container>
-    </section>
-
-    <section class="team-panel__group">
-      <h3>{{ i18nService.t('r9.reserve') }}</h3>
-      <ng-container
-        *ngTemplateOutlet="
-          heroesTemplate;
-          context: { $implicit: reserveHeroes(team), side: side, selectable: selectable }
-        "
-      ></ng-container>
-    </section>
-  </section>
-</ng-template>
-
-<!-- F2 / F3: molde de una lista de héroes -->
-<ng-template #heroesTemplate let-heroes let-side="side" let-selectable="selectable">
-  <ul class="team-panel__heroes">
-    <li *ngFor="let hero of heroes; trackBy: trackByHeroId">
-      <article
-        class="hero-card"
-        [class.is-selected]="isHeroSelected(hero, side)"
-        [class.is-highlighted]="isTarget(hero.heroId, side)"
-        [class.is-unavailable]="hero.condition !== 'AVAILABLE'"
-        [class.is-reserve]="hero.status !== 'ACTIVE'"
+    <ng-template #teamTemplate let-team let-side="side" let-selectable="selectable">
+      <section
+        class="team-panel"
+        [class.is-player]="side === 'PLAYER'"
+        [class.is-targeted]="isTeamTargeted(side)"
+        [class.is-selected]="isTeamSelected(side)"
+        [attr.aria-labelledby]="'team-title-' + side"
       >
-        <button
-          type="button"
-          class="hero-card__head"
-          [disabled]="!isHeroSelectable(side, selectable)"
-          [attr.aria-pressed]="isHeroSelectable(side, selectable) ? isHeroSelected(hero, side) : null"
-          (click)="onHeroClick(hero.heroId, side)"
-        >
-          <img
-            class="hero-card__portrait"
-            [src]="artwork.portraitPath(hero.heroId)"
-            [alt]="hero.name"
-            width="56"
-            height="56"
-            (error)="artwork.useFallback($event)"
-          />
-          <span class="hero-card__identity">
-            <strong>{{ hero.name }}</strong>
-            <span class="hero-card__tags">
-              <span class="tag" *ngIf="hero.isLeader">{{ i18nService.t('r8.leader') }}</span>
-              <span class="tag hero-card__condition">{{ conditionLabel(hero) }}</span>
-              <span class="tag" *ngIf="isTarget(hero.heroId, side)">{{ i18nService.t('r9.target') }}</span>
-            </span>
-          </span>
-        </button>
-
-        <dl class="hero-card__resources">
+        <header class="team-panel__header">
+          <h2 class="team-panel__title" [id]="'team-title-' + side">
+            {{ side === 'PLAYER' ? i18nService.t('r9.playerTeam') : i18nService.t('r9.opponent') }}
+          </h2>
+          <p class="team-panel__team-name">{{ team.teamName }}</p>
+        </header>
+        <dl class="team-panel__facts">
           <div>
-            <dt>{{ i18nService.t('r11.energy') }}</dt>
-            <dd>
-              <meter
-                min="0"
-                [max]="hero.maximumEnergy"
-                [value]="hero.currentEnergy"
-                [attr.aria-label]="i18nService.t('r11.energy')"
-              ></meter>
-              <span>{{ hero.currentEnergy }} / {{ hero.maximumEnergy }}</span>
-            </dd>
+            <dt>{{ i18nService.t('r11.strategy') }}</dt>
+            <dd>{{ team.strategyLabel }}</dd>
           </div>
           <div>
-            <dt>{{ i18nService.t('r11.abilityPoints') }}</dt>
-            <dd>
-              <meter
-                min="0"
-                [max]="hero.maximumAbilityPoints"
-                [value]="hero.currentAbilityPoints"
-                [attr.aria-label]="i18nService.t('r11.abilityPoints')"
-              ></meter>
-              <span>{{ hero.currentAbilityPoints }} / {{ hero.maximumAbilityPoints }}</span>
-            </dd>
+            <dt>{{ i18nService.t('r11.teamActions') }}</dt>
+            <dd>{{ team.teamActionsRemaining }}</dd>
+          </div>
+          <div>
+            <dt>{{ i18nService.t('r11.leaderUses') }}</dt>
+            <dd>{{ team.leaderAbilityUsesRemaining }}</dd>
           </div>
         </dl>
-      </article>
-    </li>
-  </ul>
-</ng-template>
+        <section class="team-panel__group">
+          <h3>{{ i18nService.t('r9.inCombat') }}</h3>
+          <ng-container
+            *ngTemplateOutlet="
+              heroesTemplate;
+              context: { $implicit: activeHeroes(team), side: side, selectable: selectable }
+            "
+          ></ng-container>
+        </section>
+        <section class="team-panel__group">
+          <h3>{{ i18nService.t('r9.reserve') }}</h3>
+          <ng-container
+            *ngTemplateOutlet="
+              heroesTemplate;
+              context: { $implicit: reserveHeroes(team), side: side, selectable: selectable }
+            "
+          ></ng-container>
+        </section>
+      </section>
+    </ng-template>
+
+    <ng-template #heroesTemplate let-heroes let-side="side" let-selectable="selectable">
+      <ul class="team-panel__heroes">
+        <li *ngFor="let hero of heroes; trackBy: trackByHeroId">
+          <article
+            class="hero-card"
+            [class.is-selected]="isHeroSelected(hero, side)"
+            [class.is-highlighted]="isTarget(hero.heroId, side)"
+            [class.is-unavailable]="hero.condition !== 'AVAILABLE'"
+            [class.is-reserve]="hero.status !== 'ACTIVE'"
+          >
+            <button
+              type="button"
+              class="hero-card__head"
+              [disabled]="!isHeroSelectable(side, selectable)"
+              [attr.aria-pressed]="
+                isHeroSelectable(side, selectable) ? isHeroSelected(hero, side) : null
+              "
+              (click)="onHeroClick(hero.heroId, side)"
+            >
+              <img
+                class="hero-card__portrait"
+                [src]="artwork.portraitPath(hero.heroId)"
+                [alt]="hero.name"
+                width="56"
+                height="56"
+                (error)="artwork.useFallback($event)"
+              />
+              <span class="hero-card__identity">
+                <strong>{{ hero.name }}</strong>
+                <span class="hero-card__tags">
+                  <span class="tag" *ngIf="hero.isLeader">{{ i18nService.t('r8.leader') }}</span>
+                  <span class="tag hero-card__condition">{{ conditionLabel(hero) }}</span>
+                  <span class="tag" *ngIf="isTarget(hero.heroId, side)">{{
+                    i18nService.t('r9.target')
+                  }}</span>
+                </span>
+              </span>
+            </button>
+            <dl class="hero-card__resources">
+              <div>
+                <dt>{{ i18nService.t('r11.energy') }}</dt>
+                <dd>
+                  <meter
+                    min="0"
+                    [max]="hero.maximumEnergy"
+                    [value]="hero.currentEnergy"
+                    [attr.aria-label]="i18nService.t('r11.energy')"
+                  ></meter>
+                  <span>{{ hero.currentEnergy }} / {{ hero.maximumEnergy }}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>{{ i18nService.t('r11.abilityPoints') }}</dt>
+                <dd>
+                  <meter
+                    min="0"
+                    [max]="hero.maximumAbilityPoints"
+                    [value]="hero.currentAbilityPoints"
+                    [attr.aria-label]="i18nService.t('r11.abilityPoints')"
+                  ></meter>
+                  <span>{{ hero.currentAbilityPoints }} / {{ hero.maximumAbilityPoints }}</span>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="hero-card__swaps" *ngIf="side === 'PLAYER' && swapGroupsFor(hero).length">
+              <p class="hero-card__swaps-title">{{ i18nService.t('r9.event.swap') }}</p>
+              <ul class="hero-card__swaps-list">
+                <li *ngFor="let group of swapGroupsFor(hero); trackBy: trackGroup">
+                  <button
+                    type="button"
+                    class="hero-card__swap"
+                    [class.selected]="isGroupSelected(group)"
+                    [attr.aria-pressed]="isGroupSelected(group)"
+                    [attr.aria-label]="group.description"
+                    [disabled]="pageState.submitting"
+                    (click)="onGroupSelect(group)"
+                  >
+                    <span aria-hidden="true">⇄</span>
+                    {{ swapOutgoingName(group) }}
+                    <span class="hero-card__swap-leader" *ngIf="isSwapOutgoingLeader(group)">
+                      {{ i18nService.t('r8.leader') }}
+                    </span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </ng-template>
   </ng-container>
 </div>

@@ -65,9 +65,11 @@
                     <article
                       class="match__card"
                       [ngClass]="{ 'match__card--final': round.stageCode === 'FINAL_STAGE' }"
-                      [attr.aria-label]="'Partido ' + match.slot"
+                      [attr.aria-label]="translate('r6.match', pageState.lang) + ' ' + match.slot"
                     >
-                      <h3 class="match__title">Partido {{ match?.slot }}</h3>
+                      <h3 class="match__title">
+                        {{ translate('r6.match', pageState.lang) }} {{ match?.slot }}
+                      </h3>
 
                       <div class="match__team" data-team-slot="A">
                         <span class="match__team-name">
@@ -96,7 +98,7 @@
                       <p class="match__status">
                         {{
                           match?.winnerTeamId
-                            ? 'Finalizado'
+                            ? translate('r6.played', pageState.lang)
                             : translate('r6.pending', pageState.lang)
                         }}
                       </p>
@@ -123,7 +125,7 @@
                   class="encounter-card"
                 >
                   <header class="encounter-card__header">
-                    <span class="encounter-card__id"> Encuentro {{ encounter.encounterId }} </span>
+                    <span class="encounter-card__id"> {{ encounter.encounterId }} </span>
                     <span
                       class="encounter-card__badge"
                       [ngClass]="
@@ -134,7 +136,7 @@
                     >
                       {{
                         encounter.winnerTeamId
-                          ? 'Finalizado'
+                          ? translate('r6.played', pageState.lang)
                           : translate('r6.pending', pageState.lang)
                       }}
                     </span>
@@ -159,7 +161,8 @@
                         </span>
                       </span>
                       <span class="encounter-card__damage">
-                        {{ getDamageDealt(encounter, encounter.teamAId) }} daño
+                        {{ getDamageDealt(encounter, encounter.teamAId) }}
+                        {{ translate('r6.damage', pageState.lang) }}
                       </span>
                     </div>
 
@@ -183,7 +186,8 @@
                         </span>
                       </span>
                       <span class="encounter-card__damage">
-                        {{ getDamageDealt(encounter, encounter.teamBId) }} daño
+                        {{ getDamageDealt(encounter, encounter.teamAId) }}
+                        {{ translate('r6.damage', pageState.lang) }}
                       </span>
                     </div>
                   </div>

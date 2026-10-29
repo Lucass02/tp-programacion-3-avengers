@@ -4,6 +4,7 @@ import {
   FinalBattleViewModel,
   FinalActionGroupModel,
   FinalActionOptionModel,
+  FinalEventModel,
   FinalInventoryItemModel,
   FinalActionSide,
   FinalHeroModel,
@@ -12,14 +13,19 @@ import {
 import { HeroArtworkResolverService } from '../../../core/services/hero-artwork-resolver.service';
 import { I18nService, AppCopyKey, AppLanguage } from '../../../core/services/i18n.service';
 
-type SidePanel = 'abilities' | 'inventory' | 'team';
+type SidePanel = 'abilities' | 'inventory';
 
-interface SwapEntry {
-  heroId: string;
-  name: string;
-  isLeader: boolean;
-  groups: FinalActionGroupModel[];
-}
+const EVENT_CODE_KEYS: Readonly<Record<string, AppCopyKey>> = {
+  ACTION: 'r9.event.action',
+  DAMAGE: 'r9.event.damage',
+  HEAL: 'r9.event.heal',
+  KO: 'r9.event.ko',
+  RESOURCE: 'r9.event.resource',
+  ITEM: 'r9.event.item',
+  SWAP: 'r9.event.swap',
+  SPECIAL: 'r9.event.special',
+  SKIPPED: 'r9.event.skipped',
+};
 
 @Component({
   selector: 'app-final-battle',
@@ -27,6 +33,8 @@ interface SwapEntry {
   styleUrls: ['./final-battle.component.css'],
 })
 export class FinalBattleComponent implements OnInit {
+  public activePanel: SidePanel = 'abilities';
+
   constructor(
     public readonly battleService: FinalBattleService,
     readonly i18nService: I18nService,
@@ -49,10 +57,66 @@ export class FinalBattleComponent implements OnInit {
     return this.i18nService.translate(key, lang, params);
   }
 
+  public translateEventCode(code: string): string {
+    const key = EVENT_CODE_KEYS[code];
+    if (key) {
+      return this.translate(key, this.pageState.lang);
+    }
+    return code
+      .split('_')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(' ');
+  }
+
+  public formatSpeaker(id: string | null): string {
+    if (!id) {
+      return '';
+    }
+    const screen = this.pageState.data;
+    const heroes = [...(screen?.player.heroes ?? []), ...(screen?.opponent.heroes ?? [])];
+    const knownName = heroes.find((hero) => hero.heroId === id)?.name;
+    if (knownName) {
+      return knownName;
+    }
+    return id
+      .split('-')
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ');
+  }
+
+  public get teamActions(): FinalActionGroupModel[] {
+    const screen = this.pageState.data;
+    if (!screen) {
+      return [];
+    }
+    return screen.actions.filter(
+      (a) =>
+        a.actorHeroId === null &&
+        a.actionCode !== 'CHANGE_STRATEGY' &&
+        a.actionCode !== 'SWAP' &&
+        a.actionCode !== 'POWER_UP',
+    );
+  }
+
+  public getCompletionTitle(): string {
+    const outcome = this.pageState.data?.completion?.outcomeCode;
+    if (outcome === 'VICTORY') {
+      return this.translate('r9.victory', this.pageState.lang);
+    }
+    if (outcome === 'DEFEAT') {
+      return this.translate('r9.defeat', this.pageState.lang);
+    }
+    if (outcome === 'ABANDON') {
+      return this.translate('r9.abandon', this.pageState.lang);
+    }
+    return this.translate('r9.title', this.pageState.lang);
+  }
+
   public get currentHeroActions(): FinalActionGroupModel[] {
     const screen = this.pageState.data;
-    if (!screen || !this.battleService.selectedHeroId) 
-      {return []};
+    if (!screen || !this.battleService.selectedHeroId) {
+      return [];
+    }
     return screen.actions?.filter((a) => a.actorHeroId === this.battleService.selectedHeroId) || [];
   }
 
@@ -61,21 +125,24 @@ export class FinalBattleComponent implements OnInit {
   }
 
   public startBattle(): void {
-    if (this.pageState.submitting) 
-      {return};
+    if (this.pageState.submitting) {
+      return;
+    }
     this.battleService.play({ type: 'START' }).subscribe();
   }
 
   public executeAction(): void {
-    if (!this.canExecute() || this.pageState.submitting) 
-      {return};
+    if (!this.canExecute() || this.pageState.submitting) {
+      return;
+    }
     const actionId = this.battleService.selectedOption!.actionId;
     this.battleService.play({ type: 'CHOOSE_ACTION', actionId }).subscribe();
   }
 
   public abandonBattle(): void {
-    if (this.pageState.submitting) 
-      {return};
+    if (this.pageState.submitting) {
+      return;
+    }
     this.battleService.play({ type: 'ABANDON' }).subscribe();
   }
 
@@ -103,6 +170,9 @@ export class FinalBattleComponent implements OnInit {
     if (!target) {
       return this.translate('r9.noTarget', this.pageState.lang);
     }
+    if (target.targetType === 'ANTAGONIST' || target.sideCode === 'DOOM') {
+      return this.translate('r9.doom', this.pageState.lang);
+    }
     if (target.targetType === 'HERO') {
       const screen = this.pageState.data;
       const heroes = [...(screen?.player.heroes ?? []), ...(screen?.opponent.heroes ?? [])];
@@ -116,12 +186,24 @@ export class FinalBattleComponent implements OnInit {
     return target.targetId;
   }
 
+  public trackByHeroId(_index: number, hero: FinalHeroModel): string {
+    return hero.heroId;
+  }
+
+  public trackItem(_index: number, item: FinalInventoryItemModel): string {
+    return item.itemId;
+  }
+
   public trackGroup(_index: number, group: FinalActionGroupModel): string {
     return group.groupKey;
   }
 
   public trackOption(_index: number, option: FinalActionOptionModel): string {
     return option.actionId;
+  }
+
+  public trackByEvent(_index: number, event: FinalEventModel): number {
+    return event.sequence;
   }
 
   public activeHeroes(team: FinalTeamModel): FinalHeroModel[] {
@@ -136,7 +218,7 @@ export class FinalBattleComponent implements OnInit {
     if (hero.condition === 'AVAILABLE') {
       return this.i18nService.t('r11.available');
     }
-    if (hero.condition === 'KO') {
+    if (hero.condition === 'KNOCKED_OUT' || hero.condition === 'KO') {
       return this.i18nService.t('r11.knockedOut');
     }
     return hero.condition;
@@ -183,22 +265,8 @@ export class FinalBattleComponent implements OnInit {
     }
   }
 
-  public trackByHeroId(_index: number, hero: FinalHeroModel): string {
-    return hero.heroId;
-  }
-
-  private selectedGroupOptions(): FinalActionOptionModel[] {
-    return this.battleService.selectedGroup?.options ?? [];
-  }
-
-  public activePanel: SidePanel = 'abilities';
-
   public showPanel(panel: SidePanel): void {
     this.activePanel = panel;
-  }
-
-  public trackItem(_index: number, item: FinalInventoryItemModel): string {
-    return item.itemId;
   }
 
   public powerUpGroupFor(item: FinalInventoryItemModel): FinalActionGroupModel | null {
@@ -226,31 +294,28 @@ export class FinalBattleComponent implements OnInit {
     return groups.filter((group) => group.actionCode === 'CHANGE_STRATEGY');
   }
 
-    public get swapEntries(): SwapEntry[] {
-    const screen = this.pageState.data;
-    const swaps = (screen?.actions ?? []).filter((group) => group.actionCode === 'SWAP');
-    const entries: SwapEntry[] = [];
-
-    for (const group of swaps) {
-      const heroId = group.outgoingHeroId ?? '';
-      let entry = entries.find((item) => item.heroId === heroId);
-      if (!entry) {
-        const hero = screen?.player.heroes.find((item) => item.heroId === heroId);
-        entry = {
-          heroId,
-          name: hero?.name ?? heroId,
-          isLeader: hero?.isLeader ?? false,
-          groups: [],
-        };
-        entries.push(entry);
-      }
-      entry.groups.push(group);
-    }
-    return entries;
+  public swapGroupsFor(hero: FinalHeroModel): FinalActionGroupModel[] {
+    const groups = this.pageState.data?.actions ?? [];
+    return groups.filter(
+      (group) => group.actionCode === 'SWAP' && group.incomingHeroId === hero.heroId,
+    );
   }
 
-  public trackEntry(_index: number, entry: SwapEntry): string {
-    return entry.heroId;
+  public swapOutgoingName(group: FinalActionGroupModel): string {
+    const hero = this.pageState.data?.player.heroes.find(
+      (item) => item.heroId === group.outgoingHeroId,
+    );
+    return hero?.name ?? group.outgoingHeroId ?? '';
   }
 
+  public isSwapOutgoingLeader(group: FinalActionGroupModel): boolean {
+    const hero = this.pageState.data?.player.heroes.find(
+      (item) => item.heroId === group.outgoingHeroId,
+    );
+    return hero?.isLeader ?? false;
+  }
+
+  private selectedGroupOptions(): FinalActionOptionModel[] {
+    return this.battleService.selectedGroup?.options ?? [];
+  }
 }
