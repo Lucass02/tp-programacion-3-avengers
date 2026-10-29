@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { EMPTY, Observable } from 'rxjs';
+import { catchError, finalize, tap } from 'rxjs/operators';
 import { ApiService } from '../../../../core/services/api.service';
 import { BaseApiService } from '../../../../core/services/base-api.service';
 import { AppContextService } from '../../../../core/services/app-context.service';
@@ -12,6 +12,8 @@ import {
   FinalActionOptionModel,
   PlayFinalStageDto,
 } from '../model/final-battle.model';
+
+const STALE_STATE_ERROR_CODES: readonly string[] = ['INVALID_LIFECYCLE', 'INVALID_FINAL_ACTION'];
 
 @Injectable({ providedIn: 'root' })
 export class FinalBattleService extends BaseApiService {
@@ -42,11 +44,17 @@ export class FinalBattleService extends BaseApiService {
   }
 
   initialize(): void {
+    this.resetSelection();
     this.pageState.lang = this.appContextService.getCurrentLang();
     this.pageState.status = 'loading';
     this.pageState.error = null;
     this.pageState.errorCode = null;
     this.loadScreen().subscribe();
+  }
+
+  clearError(): void {
+    this.pageState.error = null;
+    this.pageState.errorCode = null;
   }
 
   private loadScreen(): Observable<FinalBattleScreenModel> {
@@ -56,14 +64,8 @@ export class FinalBattleService extends BaseApiService {
         this.pageState.status = 'data';
       }),
       catchError((apiError: ApiError) => {
-        if (apiError.messageCode === 'JOURNEY_REQUIRED') {
-          this.pageState.status = 'empty';
-        } else {
-          this.pageState.status = 'error';
-          this.pageState.error = apiError.message;
-          this.pageState.errorCode = apiError.messageCode;
-        }
-        return throwError(() => apiError);
+        this.applyBlockingError(apiError);
+        return EMPTY;
       }),
     );
   }
@@ -77,34 +79,23 @@ export class FinalBattleService extends BaseApiService {
         this.pageState.data = data;
         this.pageState.status = 'data';
         this.resetSelection();
-        this.pageState.submitting = false;
       }),
       catchError((apiError: ApiError) => {
+        this.resetSelection();
+
+        if (STALE_STATE_ERROR_CODES.includes(apiError.messageCode ?? '')) {
+          return this.loadScreen().pipe(
+            tap(() => {
+              this.pageState.error = apiError.message;
+            }),
+          );
+        }
+
+        this.applyBlockingError(apiError);
+        return EMPTY;
+      }),
+      finalize(() => {
         this.pageState.submitting = false;
-
-        if (apiError.messageCode === 'INVALID_FINAL_ACTION') {
-          this.resetSelection();
-        }
-
-        if (
-          apiError.messageCode === 'INVALID_LIFECYCLE' ||
-          apiError.messageCode === 'INVALID_FINAL_ACTION'
-        ) {
-          const errorMsg = apiError.message;
-          this.loadScreen().subscribe({
-            next: () => {
-              this.pageState.error = errorMsg;
-            },
-          });
-        } else if (apiError.messageCode === 'JOURNEY_REQUIRED') {
-          this.pageState.status = 'empty';
-        } else {
-          this.pageState.status = 'error';
-          this.pageState.error = apiError.message;
-          this.pageState.errorCode = apiError.messageCode;
-        }
-
-        return throwError(() => apiError);
       }),
     );
   }
@@ -137,5 +128,15 @@ export class FinalBattleService extends BaseApiService {
     this.selectedHeroId = null;
     this.selectedGroup = null;
     this.selectedOption = null;
+  }
+
+  private applyBlockingError(apiError: ApiError): void {
+    if (apiError.messageCode === 'JOURNEY_REQUIRED') {
+      this.pageState.status = 'empty';
+      return;
+    }
+    this.pageState.status = 'error';
+    this.pageState.error = apiError.message;
+    this.pageState.errorCode = apiError.messageCode;
   }
 }
