@@ -1,119 +1,142 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
-import { map, catchError, finalize, tap } from 'rxjs/operators';
-import { 
-  FinalBattleScreen, 
-  FinalBattleOption, 
-  FinalBattleActionGroup 
+import { EMPTY, Observable } from 'rxjs';
+import { catchError, finalize, tap } from 'rxjs/operators';
+import { ApiService } from '../../../../core/services/api.service';
+import { BaseApiService } from '../../../../core/services/base-api.service';
+import { AppContextService } from '../../../../core/services/app-context.service';
+import { ApiError } from '../../../../core/models/api-error.interface';
+import {
+  FinalBattleViewModel,
+  FinalBattleScreenModel,
+  FinalActionGroupModel,
+  FinalActionOptionModel,
+  PlayFinalStageDto,
 } from '../model/final-battle.model';
 
-interface ApiResponse<T> {
-  success: boolean;
-  data: T;
-  responseMessage?: {
-    messageCode: string;
-    message: string;
-  };
-}
+const STALE_STATE_ERROR_CODES: readonly string[] = ['INVALID_LIFECYCLE', 'INVALID_FINAL_ACTION'];
 
 @Injectable({ providedIn: 'root' })
-export class FinalBattleService {
-  private screenSubject = new BehaviorSubject<FinalBattleScreen | null>(null);
-  public screen$ = this.screenSubject.asObservable();
+export class FinalBattleService extends BaseApiService {
+  private readonly pageState: FinalBattleViewModel = {
+    status: 'loading',
+    error: null,
+    errorCode: null,
+    lang: 'en',
+    data: null,
+    submitting: false,
+  };
 
-  public isNoJourney = false;
-  public submitting = false;
-  public errorMessage: string | null = null;
-
-  // Estado de selección usando la estructura del nuevo contrato
   public selectedHeroId: string | null = null;
-  public selectedGroup: FinalBattleActionGroup | null = null;
-  public selectedOption: FinalBattleOption | null = null;
 
-  constructor(private http: HttpClient) {}
+  public selectedGroup: FinalActionGroupModel | null = null;
 
-  public get currentScreen(): FinalBattleScreen | null {
-    return this.screenSubject.value;
+  public selectedOption: FinalActionOptionModel | null = null;
+
+  constructor(
+    api: ApiService,
+    private readonly appContextService: AppContextService,
+  ) {
+    super(api);
   }
 
-  public loadScreen(): Observable<FinalBattleScreen> {
-    this.errorMessage = null;
-    return this.http.get<ApiResponse<FinalBattleScreen>>('/api/gameCore/final-stage').pipe(
-      map(res => res.data), // Desempaqueta { success, data }
-      tap(screen => {
-        this.isNoJourney = false;
-        this.screenSubject.next(screen);
+  getViewModel(): FinalBattleViewModel {
+    return this.pageState;
+  }
+
+  initialize(): void {
+    this.resetSelection();
+    this.pageState.lang = this.appContextService.getCurrentLang();
+    this.pageState.status = 'loading';
+    this.pageState.error = null;
+    this.pageState.errorCode = null;
+    this.loadScreen().subscribe();
+  }
+
+  clearError(): void {
+    this.pageState.error = null;
+    this.pageState.errorCode = null;
+  }
+
+  private loadScreen(): Observable<FinalBattleScreenModel> {
+    return this.getData<FinalBattleScreenModel>('/final-stage').pipe(
+      tap((data) => {
+        this.pageState.data = data;
+        this.pageState.status = 'data';
       }),
-      catchError((err: HttpErrorResponse) => {
-        this.handleError(err);
-        return throwError(() => err);
-      })
+      catchError((apiError: ApiError) => {
+        this.applyBlockingError(apiError);
+        return EMPTY;
+      }),
     );
   }
 
-  public play(actionId: string): Observable<FinalBattleScreen> {
-    this.submitting = true;
-    this.errorMessage = null;
+  play(command: PlayFinalStageDto): Observable<FinalBattleScreenModel> {
+    this.pageState.submitting = true;
+    this.pageState.error = null;
 
-    return this.http.post<ApiResponse<FinalBattleScreen>>(
-      '/api/gameCore/final-stage/play',
-      { actionId }
-    ).pipe(
-      map(res => res.data),
-      tap(refreshedScreen => {
-        this.screenSubject.next(refreshedScreen);
+    return this.postData<FinalBattleScreenModel>('/final-stage/play', command).pipe(
+      tap((data) => {
+        this.pageState.data = data;
+        this.pageState.status = 'data';
         this.resetSelection();
       }),
-      catchError((err: HttpErrorResponse) => {
+      catchError((apiError: ApiError) => {
         this.resetSelection();
-        const messageCode = err.error?.responseMessage?.messageCode;
-        // Solo recarga ante 409/422 si NO es JOURNEY_REQUIRED
-        if ((err.status === 409 || err.status === 422) && messageCode !== 'JOURNEY_REQUIRED') {
-          this.loadScreen().subscribe();
+
+        if (STALE_STATE_ERROR_CODES.includes(apiError.messageCode ?? '')) {
+          return this.loadScreen().pipe(
+            tap(() => {
+              this.pageState.error = apiError.message;
+            }),
+          );
         }
-        this.handleError(err);
-        return throwError(() => err);
+
+        this.applyBlockingError(apiError);
+        return EMPTY;
       }),
       finalize(() => {
-        this.submitting = false;
-      })
+        this.pageState.submitting = false;
+      }),
     );
   }
 
-  public selectHero(heroId: string): void {
-    if (this.submitting) return;
+  selectHero(heroId: string): void {
+    if (this.pageState.submitting) {
+      return;
+    }
     this.selectedHeroId = heroId;
     this.selectedGroup = null;
     this.selectedOption = null;
   }
 
-  public selectActionGroup(group: FinalBattleActionGroup): void {
-    if (this.submitting) return;
+  selectActionGroup(group: FinalActionGroupModel): void {
+    if (this.pageState.submitting) {
+      return;
+    }
     this.selectedGroup = group;
     this.selectedOption = null;
   }
 
-  public selectOption(opt: FinalBattleOption): void {
-    if (this.submitting) return;
+  selectOption(opt: FinalActionOptionModel): void {
+    if (this.pageState.submitting) {
+      return;
+    }
     this.selectedOption = opt;
   }
 
-  public resetSelection(): void {
+  resetSelection(): void {
     this.selectedHeroId = null;
     this.selectedGroup = null;
     this.selectedOption = null;
   }
 
-  private handleError(err: HttpErrorResponse): void {
-    const msg = err.error?.responseMessage?.message || err.error?.message || 'Error en la operación';
-    const code = err.error?.responseMessage?.messageCode;
-
-    if (err.status === 409 && code === 'JOURNEY_REQUIRED') {
-      this.isNoJourney = true;
-      this.errorMessage = null;
-    } else {
-      this.errorMessage = msg;
+  private applyBlockingError(apiError: ApiError): void {
+    if (apiError.messageCode === 'JOURNEY_REQUIRED') {
+      this.pageState.status = 'empty';
+      return;
     }
+    this.pageState.status = 'error';
+    this.pageState.error = apiError.message;
+    this.pageState.errorCode = apiError.messageCode;
   }
 }

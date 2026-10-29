@@ -135,7 +135,7 @@ export class KnockoutStageComponent implements OnInit {
 
   getTeamName(teamId: string | null | undefined): string {
     if (!teamId) {
-      return 'Por definir';
+      return this.translate('r4.toBeDetermined', this.pageState.lang);
     }
     return this.pageState.data?.teamNames?.[teamId] ?? teamId;
   }
