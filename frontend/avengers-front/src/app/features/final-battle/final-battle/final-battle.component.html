@@ -238,6 +238,20 @@
           <span class="status-badge">{{ screen.phaseLabel }}</span>
         </header>
 
+        <div class="doom-panel" *ngIf="screen.doom as doom">
+          <h3 class="doom-panel__title">{{ i18nService.t('r9.doom') }}</h3>
+          <meter
+            min="0"
+            [max]="doom.maximumEnergy"
+            [value]="doom.currentEnergy"
+            [attr.aria-label]="i18nService.t('r11.energy')"
+            ></meter>
+            <span class="doom-panel__value">
+              {{ doom.currentEnergy }} / {{ doom.maximumEnergy }} 
+            </span>
+            <span class="tag">{{ doom.threatLevelCode }}</span> 
+        </div>
+
         <div class="events-feed">
           <article *ngFor="let ev of screen.events" class="event-entry">
             <span class="event-code">{{ ev.eventCode }}</span>

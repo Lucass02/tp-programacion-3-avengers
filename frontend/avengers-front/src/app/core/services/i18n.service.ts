@@ -313,6 +313,7 @@ export type AppCopyKey =
   | 'r9.goPreparation'
   | 'r9.playerTeam'
   | 'r9.opponent'
+  | 'r9.doom'
   | 'r9.arena'
   | 'r9.phase'
   | 'r9.turn'
@@ -761,6 +762,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r9.goPreparation': 'OPEN FINAL PREPARATION',
     'r9.playerTeam': 'PLAYER TEAM',
     'r9.opponent': 'OPPONENT',
+    'r9.doom': 'DOCTOR DOOM',
     'r9.arena': 'BATTLE ARENA',
     'r9.phase': 'PHASE',
     'r9.turn': 'TURN',
@@ -1211,6 +1213,7 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r9.goPreparation': 'ABRIR PREPARACIÓN FINAL',
     'r9.playerTeam': 'EQUIPO DEL JUGADOR',
     'r9.opponent': 'RIVAL',
+    'r9.doom': 'DOCTOR DOOM',
     'r9.arena': 'ARENA DE COMBATE',
     'r9.phase': 'ETAPA',
     'r9.turn': 'TURNO',
