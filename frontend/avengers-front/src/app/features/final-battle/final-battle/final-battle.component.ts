@@ -56,6 +56,11 @@ export class FinalBattleComponent implements OnInit {
     );
   }
 
+  public clearError(): void {
+    this.pageState.error = null;
+    this.pageState.errorCode = null;
+  }
+
   public getCompletionTitle(): string {
     const outcome = this.pageState.data?.completion?.outcomeCode;
     if (outcome === 'VICTORY') {
@@ -67,7 +72,7 @@ export class FinalBattleComponent implements OnInit {
     if (outcome === 'ABANDON') {
       return this.translate('r9.abandon', this.pageState.lang);
     }
-    return 'BATALLA FINALIZADA'; // Fallback
+    return 'BATALLA FINALIZADA';
   }
 
   public get currentHeroActions(): FinalActionGroupModel[] {

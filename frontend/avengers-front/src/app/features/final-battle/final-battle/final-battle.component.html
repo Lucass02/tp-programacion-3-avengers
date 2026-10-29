@@ -22,6 +22,24 @@
 
   <!-- ESTADO: DATA (La batalla en sí) -->
   <ng-container *ngIf="pageState.status === 'data' && pageState.data as screen">
+    <!-- Banner de error de acción (409/422) -->
+    <div *ngIf="pageState.error" class="error-banner">
+      <span>{{ pageState.error }}</span>
+      <button
+        type="button"
+        (click)="clearError()"
+        style="
+          background: none;
+          border: none;
+          color: inherit;
+          cursor: pointer;
+          float: right;
+          font-weight: bold;
+        "
+      >
+        ✕
+      </button>
+    </div>
     <!-- Pantalla READY (Pre-batalla) -->
     <div *ngIf="screen.status === 'READY'" class="banner-ready">
       <h2>{{ translate('r9.title', pageState.lang) }}</h2>

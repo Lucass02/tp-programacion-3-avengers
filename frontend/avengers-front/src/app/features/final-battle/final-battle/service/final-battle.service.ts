@@ -57,7 +57,7 @@ export class FinalBattleService extends BaseApiService {
       }),
       catchError((apiError: ApiError) => {
         if (apiError.messageCode === 'JOURNEY_REQUIRED') {
-          this.pageState.status = 'empty'; // Sin Journey
+          this.pageState.status = 'empty';
         } else {
           this.pageState.status = 'error';
           this.pageState.error = apiError.message;
@@ -90,7 +90,12 @@ export class FinalBattleService extends BaseApiService {
           apiError.messageCode === 'INVALID_LIFECYCLE' ||
           apiError.messageCode === 'INVALID_FINAL_ACTION'
         ) {
-          this.loadScreen().subscribe();
+          const errorMsg = apiError.message;
+          this.loadScreen().subscribe({
+            next: () => {
+              this.pageState.error = errorMsg;
+            },
+          });
         } else if (apiError.messageCode === 'JOURNEY_REQUIRED') {
           this.pageState.status = 'empty';
         } else {
