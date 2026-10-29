@@ -478,6 +478,70 @@
   text-transform: uppercase;
 }
 
+/* ===== F5: intercambio en las tarjetas de Reserva ===== */
+.hero-card__swaps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-card__swaps-title {
+  margin: 0;
+  color: #94a3b8;
+  font-size: calc(10px * var(--ui-font-scale));
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-card__swaps-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-card__swap {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: #fff;
+  font-size: calc(11px * var(--ui-font-scale));
+  cursor: pointer;
+}
+
+.hero-card__swap:hover:not(:disabled) {
+  border-color: var(--color-gold);
+}
+
+.hero-card__swap.selected {
+  background: rgba(240, 192, 64, 0.12);
+  border-color: var(--color-gold);
+}
+
+.hero-card__swap:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.hero-card__swap-leader {
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.3rem;
+  background: var(--color-gold);
+  border-radius: 4px;
+  color: #161205;
+  font-size: calc(9px * var(--ui-font-scale));
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .team-actions-panel {
   display: flex;
   flex-direction: column;

@@ -253,4 +253,25 @@ export class FinalBattleComponent implements OnInit {
     return entry.heroId;
   }
 
+  public swapGroupsFor(hero: FinalHeroModel): FinalActionGroupModel[] {
+    const groups = this.pageState.data?.actions ?? [];
+    return groups.filter(
+      (group) => group.actionCode === 'SWAP' && group.incomingHeroId === hero.heroId,
+    );
+  }
+
+  public swapOutgoingName(group: FinalActionGroupModel): string {
+    const hero = this.pageState.data?.player.heroes.find(
+      (item) => item.heroId === group.outgoingHeroId,
+    );
+    return hero?.name ?? group.outgoingHeroId ?? '';
+  }
+
+  public isSwapOutgoingLeader(group: FinalActionGroupModel): boolean {
+    const hero = this.pageState.data?.player.heroes.find(
+      (item) => item.heroId === group.outgoingHeroId,
+    );
+    return hero?.isLeader ?? false;
+  }
+
 }

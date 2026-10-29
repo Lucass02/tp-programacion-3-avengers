@@ -435,6 +435,30 @@
             </dd>
           </div>
         </dl>
+
+        <div class="hero-card__swaps" *ngIf="side === 'PLAYER' && swapGroupsFor(hero).length">
+          <p class="hero-card__swaps-title">{{ i18nService.t('r9.event.swap') }}</p>
+          <ul class="hero-card__swaps-list">
+            <li *ngFor="let group of swapGroupsFor(hero); trackBy: trackGroup">
+              <button
+                type="button"
+                class="hero-card__swap"
+                [class.selected]="isGroupSelected(group)"
+                [attr.aria-pressed]="isGroupSelected(group)"
+                [attr.aria-label]="group.description"
+                [disabled]="pageState.submitting"
+                (click)="onGroupSelect(group)"
+              >
+                <span aria-hidden="true">⇄</span>
+                {{ swapOutgoingName(group) }}
+                <span class="hero-card__swap-leader" *ngIf="isSwapOutgoingLeader(group)">
+                  {{ i18nService.t('r8.leader') }}
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
       </article>
     </li>
   </ul>
