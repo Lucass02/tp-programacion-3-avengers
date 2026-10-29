@@ -60,6 +60,28 @@
           </button>
         </header>
 
+         <!-- F5: Barra de Estrategia -->
+        <section class="strategy-bar" *ngIf="screen.status === 'ACTIVE' "aria-labelledby="strategy-bar-title">
+          <h3 id="strategy-bar-title" class="strategy-bar__title">
+            {{ translate('teamConfig.combatStrategy', pageState.lang) }}
+          </h3>
+          <p class="strategy-bar__current">{{ screen.player.strategyLabel }}</p>
+          <ul class="strategy-bar__options" *ngIf="strategyGroups.length">
+            <li *ngFor="let group of strategyGroups; trackBy: trackGroup">
+              <button
+                type="button"
+                class="strategy-bar__option"
+                [class.selected]="isGroupSelected(group)"
+                [attr.aria-pressed]="isGroupSelected(group)"
+                [disabled]="pageState.submitting"
+                (click)="onGroupSelect(group)"
+              >
+                {{ group.description }}
+              </button>
+            </li>
+          </ul>
+        </section>
+
               <!-- F2: panel del Player Team -->
         <ng-container
           *ngTemplateOutlet="
