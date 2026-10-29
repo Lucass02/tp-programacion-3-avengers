@@ -42,10 +42,39 @@ export class FinalBattleComponent implements OnInit {
     return this.i18nService.translate(key, lang, params);
   }
 
+  public get teamActions(): FinalActionGroupModel[] {
+    const screen = this.pageState.data;
+    if (!screen) {
+      return [];
+    }
+    return screen.actions.filter(
+      (a) =>
+        a.actorHeroId === null &&
+        a.actionCode !== 'CHANGE_STRATEGY' &&
+        a.actionCode !== 'SWAP' &&
+        a.actionCode !== 'POWER_UP',
+    );
+  }
+
+  public getCompletionTitle(): string {
+    const outcome = this.pageState.data?.completion?.outcomeCode;
+    if (outcome === 'VICTORY') {
+      return this.translate('r9.victory', this.pageState.lang);
+    }
+    if (outcome === 'DEFEAT') {
+      return this.translate('r9.defeat', this.pageState.lang);
+    }
+    if (outcome === 'ABANDON') {
+      return this.translate('r9.abandon', this.pageState.lang);
+    }
+    return 'BATALLA FINALIZADA'; // Fallback
+  }
+
   public get currentHeroActions(): FinalActionGroupModel[] {
     const screen = this.pageState.data;
-    if (!screen || !this.battleService.selectedHeroId) 
-      {return []};
+    if (!screen || !this.battleService.selectedHeroId) {
+      return [];
+    }
     return screen.actions?.filter((a) => a.actorHeroId === this.battleService.selectedHeroId) || [];
   }
 
@@ -54,21 +83,24 @@ export class FinalBattleComponent implements OnInit {
   }
 
   public startBattle(): void {
-    if (this.pageState.submitting) 
-      {return};
+    if (this.pageState.submitting) {
+      return;
+    }
     this.battleService.play({ type: 'START' }).subscribe();
   }
 
   public executeAction(): void {
-    if (!this.canExecute() || this.pageState.submitting) 
-      {return};
+    if (!this.canExecute() || this.pageState.submitting) {
+      return;
+    }
     const actionId = this.battleService.selectedOption!.actionId;
     this.battleService.play({ type: 'CHOOSE_ACTION', actionId }).subscribe();
   }
 
   public abandonBattle(): void {
-    if (this.pageState.submitting) 
-      {return};
+    if (this.pageState.submitting) {
+      return;
+    }
     this.battleService.play({ type: 'ABANDON' }).subscribe();
   }
 
@@ -239,5 +271,4 @@ export class FinalBattleComponent implements OnInit {
     );
     return hero?.isLeader ?? false;
   }
-
 }

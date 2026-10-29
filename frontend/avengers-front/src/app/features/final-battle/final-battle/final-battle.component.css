@@ -38,6 +38,21 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.completion-banner {
+  background: rgba(22, 163, 74, 0.15);
+  border: 1px solid #16a34a;
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #4ade80;
+}
+.completion-banner h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+
 /* Botones F1 / F6 */
 .btn-execute {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);

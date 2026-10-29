@@ -198,7 +198,7 @@ export type AppCopyKey =
   | 'r6.noJourney'
   | 'r6.noJourneyCopy'
   | 'r6.simulateLink'
-  |'r6.noEncounters'
+  | 'r6.noEncounters'
   | 'r6.stages'
   | 'r6.roundOf16'
   | 'r6.quarterfinal'
@@ -305,6 +305,10 @@ export type AppCopyKey =
   | 'r8.unknownItem'
   | 'r8.chooseTarget'
   | 'r8.finalCompleted'
+  | 'r9.victory'
+  | 'r9.defeat'
+  | 'r9.abandon'
+  | 'r9.teamActions'
   | 'r9.caption'
   | 'r9.title'
   | 'r9.subtitle'
@@ -754,6 +758,10 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r8.unknownItem': 'Power-Up',
     'r8.chooseTarget': 'Choose a Hero',
     'r8.finalCompleted': 'FINAL BATTLE COMPLETED',
+    'r9.victory': 'VICTORY',
+    'r9.defeat': 'DEFEAT',
+    'r9.abandon': 'ABANDONED',
+    'r9.teamActions': 'LEGAL TEAM ACTIONS',
     'r9.caption': 'FINAL BATTLE',
     'r9.title': 'FINAL BATTLE',
     'r9.subtitle': 'Choose only actions currently offered by the Game API.',
@@ -1205,6 +1213,10 @@ const DICTIONARY: Record<AppLanguage, Record<AppCopyKey, string>> = {
     'r8.unknownItem': 'Mejora',
     'r8.chooseTarget': 'Elegí un Héroe',
     'r8.finalCompleted': 'BATALLA FINAL COMPLETADA',
+    'r9.victory': 'VICTORIA',
+    'r9.defeat': 'DERROTA',
+    'r9.abandon': 'ABANDONO',
+    'r9.teamActions': 'ACCIONES DE EQUIPO DISPONIBLES',
     'r9.caption': 'BATALLA FINAL',
     'r9.title': 'BATALLA FINAL',
     'r9.subtitle': 'Elegí únicamente acciones ofrecidas en el estado actual por Game API.',
